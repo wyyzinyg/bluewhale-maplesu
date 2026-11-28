@@ -456,7 +456,7 @@ class CapabilityCenterViewModel : ViewModel() {
         }
     }
 
-    private fun collectHealth(): List<String> {
+    private suspend fun collectHealth(): List<String> {
         val out = mutableListOf<String>()
         val state = ShizukuAccess.state()
         out += mark(state.running, "shizuku binder", if (state.running) "alive" else "down")
