@@ -240,6 +240,14 @@ def _load_32755() -> None:
 def patch_32755_settings_fix() -> None:
     _load_32755()
 
+def patch_32756_capability() -> None:
+    import runpy
+    runpy.run_path(
+        str(Path(__file__).resolve().parent / "patch_bluewhale_32756_capability.py"),
+        run_name="__main__",
+    )
+
+
 
 def main() -> int:
     patch_advisor(ROOT)
@@ -266,7 +274,8 @@ def main() -> int:
     patch_32753_theme()
     patch_32754_update_prompt()
     patch_32755_settings_fix()
-    print("32739 advisor + compile fixes + combined entry + 32753 theme + 32754 update prompt + 32755 device name/settings applied")
+    patch_32756_capability()
+    print("32739 advisor + compile fixes + combined entry + 32753 theme + 32754 update prompt + 32755 device name/settings + 32756 capability center applied")
     return 0
 
 
