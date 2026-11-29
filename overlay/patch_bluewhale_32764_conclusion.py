@@ -61,6 +61,24 @@ def patch_diag() -> None:
     print("patched: conclusion() 先看 isManager/suReadiness")
 
 
+OLD_CERT_LINE = '    appendLine("certificateSha256=${snapshot.certificateSha256}")\n'
+NEW_CERT_LINE = ('    appendLine("certificateSha256=${snapshot.certificateSha256}" +\n'
+                 '        if (snapshot.hasV2 && !snapshot.hasV3) "（v3 未开；v2 指纹见 identity.certSha256）" else "")\n')
+
+
+def patch_cert_line() -> None:
+    p = ROOT / DIAG_KT
+    t = p.read_text(encoding="utf-8")
+    if "v3 未开" in t:
+        print("skip: 证书行已标注 v2")
+        return
+    if OLD_CERT_LINE not in t:
+        raise SystemExit("FATAL: certificateSha256 行锚点漂移")
+    t = t.replace(OLD_CERT_LINE, NEW_CERT_LINE, 1)
+    p.write_text(t, encoding="utf-8")
+    print("patched: A 段证书行标注 v2 指纹来源")
+
+
 def bump() -> None:
     p = ROOT / GRADLE
     t = p.read_text(encoding="utf-8")
@@ -77,5 +95,6 @@ def bump() -> None:
 
 if __name__ == "__main__":
     patch_diag()
+    patch_cert_line()
     bump()
     print("OK: 32764 结论自洽补丁就位")
