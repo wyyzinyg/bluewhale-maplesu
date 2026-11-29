@@ -261,6 +261,14 @@ def patch_32758_manager_anchor() -> None:
         run_name="__main__",
     )
 
+def patch_32759_cert_cap() -> None:
+    import runpy
+    runpy.run_path(
+        str(Path(__file__).resolve().parent / "patch_bluewhale_32759_cert_cap.py"),
+        run_name="__main__",
+    )
+
+
 
 
 
@@ -293,6 +301,7 @@ def main() -> int:
     patch_32756_capability()
     patch_32757_capability_v2()
     patch_32758_manager_anchor()
+    patch_32759_cert_cap()
     print("32739 advisor + compile fixes + combined entry + 32753 theme + 32754 update prompt + 32755 device name/settings + 32756 capability center + 32757 capability v2 + 32758 manager anchor applied")
     return 0
 
