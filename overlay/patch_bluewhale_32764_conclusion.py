@@ -189,10 +189,89 @@ def copy_pass() -> None:
     _rewrite(EN, EN_MAP, FLASH_EN)
 
 
+
+
+
+# ---- 32764-3 Shizuku 状态实时化（断连即显示未连接/需重新授权） ----
+
+SCREEN = "manager/src/main/java/dev/maplesu/manager/capability/CapabilityCenterScreen.kt"
+CAP_ZH = "manager/src/main/res/values-zh-rCN/maplesu_capability.xml"
+CAP_EN = "manager/src/main/res/values/maplesu_capability.xml"
+
+BODY_ANCHOR = "private fun CapabilityBody(ui: CapabilityCenterUi, viewModel: CapabilityCenterViewModel) {\n"
+BODY_PATCH = BODY_ANCHOR + """    // 32764：进页即探活并每 3 秒复检，Shizuku 断连后不再显示旧的「已授权」
+    androidx.compose.runtime.LaunchedEffect(Unit) {
+        while (true) {
+            viewModel.refresh()
+            kotlinx.coroutines.delay(3_000)
+        }
+    }
+"""
+
+PERM_OLD = "            stringResource(if (ui.granted) R.string.capability_ready else R.string.capability_denied),\n"
+PERM_NEW = ("            stringResource(\n"
+            "                when {\n"
+            "                    !ui.running -> R.string.capability_permission_offline\n"
+            "                    ui.granted -> R.string.capability_ready\n"
+            "                    else -> R.string.capability_denied\n"
+            "                },\n"
+            "            ),\n")
+
+CAP_ZH_MAP = {
+    "capability_title": "Shizuku 通道",
+    "capability_entry_summary": "用 Shizuku 的 shell 权限查看设备与应用，不需要 root",
+    "capability_off": "未连接",
+    "capability_permission_offline": "服务未连接，需要重新授权",
+}
+CAP_EN_MAP = {
+    "capability_title": "Shizuku channel",
+    "capability_entry_summary": "Read devices and apps with Shizuku shell access; no root needed",
+    "capability_off": "Not connected",
+    "capability_permission_offline": "Service not connected; re-grant permission",
+}
+
+
+def _cap_rewrite(path, mapping):
+    p = ROOT / path
+    if not p.is_file():
+        print("skip: %s 不存在" % path)
+        return
+    t = p.read_text(encoding="utf-8")
+    for key, val in mapping.items():
+        if 'name="%s"' % key in t:
+            t = re.sub(r'(<string name="%s">)(.*?)(</string>)' % re.escape(key),
+                       lambda m: m.group(1) + val + m.group(3), t, count=1, flags=re.S)
+        else:
+            t = t.replace("</resources>", '    <string name="%s">%s</string>\n</resources>' % (key, val), 1)
+    p.write_text(t, encoding="utf-8")
+    print("capability copy: %s" % path)
+
+
+def patch_shizuku_live() -> None:
+    p = ROOT / SCREEN
+    if not p.is_file():
+        raise SystemExit("FATAL: CapabilityCenterScreen.kt 不存在")
+    t = p.read_text(encoding="utf-8")
+    if "capability_permission_offline" in t:
+        print("skip: 能力页已实时化")
+        return
+    if BODY_ANCHOR not in t:
+        raise SystemExit("FATAL: CapabilityBody 锚点漂移")
+    t = t.replace(BODY_ANCHOR, BODY_PATCH, 1)
+    if PERM_OLD not in t:
+        raise SystemExit("FATAL: 权限状态行锚点漂移")
+    t = t.replace(PERM_OLD, PERM_NEW, 1)
+    p.write_text(t, encoding="utf-8")
+    print("patched: Shizuku 探活每 3 秒 + 断连显示未连接/需重新授权")
+    _cap_rewrite(CAP_ZH, CAP_ZH_MAP)
+    _cap_rewrite(CAP_EN, CAP_EN_MAP)
+
+
 if __name__ == "__main__":
     patch_diag()
     patch_cert_line()
     patch_self_check()
     copy_pass()
+    patch_shizuku_live()
     bump()
-    print("OK: 32764 结论自洽 + 文案统一 + 诊断自查行 就位")
+    print("OK: 32764 结论自洽 + 文案统一 + 诊断自查行 + Shizuku 实时化 就位")
