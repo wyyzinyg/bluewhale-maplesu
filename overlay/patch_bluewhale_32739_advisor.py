@@ -292,9 +292,12 @@ def patch_32762_identity() -> None:
 
 
 
-
-
-
+def patch_32763_identity_ui() -> None:
+    import runpy
+    runpy.run_path(
+        str(Path(__file__).resolve().parent / "patch_bluewhale_32763_identity_ui.py"),
+        run_name="__main__",
+    )
 
 
 def main() -> int:
@@ -329,6 +332,7 @@ def main() -> int:
     patch_32760_manager_trace()
     patch_32761_config_crown()
     patch_32762_identity()
+    patch_32763_identity_ui()
     print("32739 advisor + compile fixes + combined entry + 32753 theme + 32754 update prompt + 32755 device name/settings + 32756 capability center + 32757 capability v2 + 32758 manager anchor applied")
     return 0
 

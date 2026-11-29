@@ -276,6 +276,33 @@ jobs:
             gh issue create --title "$TITLE" --body-file /tmp/kotlin-errors.md
           fi
 
+      - name: 32763 静态门禁（版本 / 常量 / 接线 / 身份单测）
+        if: steps.kotlin_gate.outcome == 'success'
+        run: |
+          set -euo pipefail
+          G=src/manager/build.gradle.kts
+          grep -q 'versionCode = 32763' "$G" || { echo "FATAL: versionCode 不是 32763"; exit 1; }
+          grep -q 'versionName = "3.22.24-bw"' "$G" || { echo "FATAL: versionName 不是 3.22.24-bw"; exit 1; }
+          ID=src/manager/src/main/java/dev/maplesu/manager/identity/BluefishIdentity.kt
+          grep -q 'PACKAGE_NAME = "com.blue.whale.mask"' "$ID" || { echo "FATAL: PACKAGE_NAME 常量不符"; exit 1; }
+          grep -q 'CERT_DER_LEN = 1355' "$ID" || { echo "FATAL: CERT_DER_LEN 常量不符"; exit 1; }
+          grep -q '863878da8763d51c8316a81bdec40b6f9fdee236ff00db987e09d4a3f0434581' "$ID" || { echo "FATAL: CERT_SHA256 常量不符"; exit 1; }
+          D=src/manager/src/main/java/com/maplesu/core/ui/screen/home/RootDiagnostics.kt
+          H=src/manager/src/main/java/com/maplesu/core/ui/screen/home/HomeMiuix.kt
+          grep -q 'IdentityLines.export' "$D" || { echo "FATAL: 诊断页未接 identity 六行"; exit 1; }
+          grep -q 'IdentityLines.badge' "$H" || { echo "FATAL: 首页未接身份徽标"; exit 1; }
+          grep -q 'config_crown' src/third_party/kernelsu/applied/kernel/throne_tracker.c || { echo "FATAL: B 轨 config_crown 未在 throne 中"; exit 1; }
+          grep -q 'bw_trace(' src/third_party/kernelsu/applied/kernel/throne_tracker.c || { echo "FATAL: throne 无 bw_trace 留痕"; exit 1; }
+          echo "静态门禁通过：32763 / 常量 / 诊断接线 / 首页徽标 / 内核留痕"
+          cd src
+          ./gradlew --no-daemon --max-workers=2 \
+            --dependency-verification=off \
+            -PbluewhaleSkipSdkVerify=true \
+            -PmaplesuPython="$(command -v python3)" \
+            -PmaplesuUltraviderNdk="$ANDROID_HOME/ndk/29.0.14206865" \
+            -Dorg.gradle.jvmargs="-Xmx5g -XX:MaxMetaspaceSize=1g" \
+            :manager:testReleaseUnitTest --tests '*IdentityLinesTest*' 2>&1 | tee /tmp/identity-test.log
+
       - name: 按 KMI 重编内核模块（Docker DDK）
         if: ${{ !inputs.skip_lkm && steps.kotlin_gate.outcome == 'success' }}
         run: |
@@ -351,6 +378,35 @@ jobs:
           tail -120 /tmp/gradle.log 2>/dev/null || true
           cp /tmp/gradle.log out/gradle.log 2>/dev/null || true
 
+      - name: 32763 产物门禁（证书 / gen2 资产 / ko 留痕 strings）
+        if: always()
+        run: |
+          set -euo pipefail
+          APK=$(ls src/manager/build/outputs/apk/release/*.apk 2>/dev/null | head -1 || true)
+          if [ -z "$APK" ]; then echo "无产物，跳过产物门禁"; exit 0; fi
+          BT="$ANDROID_HOME/build-tools/37.0.0"
+          "$BT/apksigner" verify --print-certs "$APK" | tee /tmp/apk-certs.txt
+          grep -qi '863878da8763d51c8316a81bdec40b6f9fdee236ff00db987e09d4a3f0434581' /tmp/apk-certs.txt || { echo "FATAL: APK 证书 SHA-256 不是发布证书"; exit 1; }
+          python3 - "$APK" <<'PY2'
+          import sys, zipfile
+          apk = sys.argv[1]
+          kmis = ["android12-5.10","android13-5.15","android14-6.1","android15-6.6","android16-6.12","android17-6.18"]
+          with zipfile.ZipFile(apk) as z:
+              names = z.namelist()
+              if "assets/ksu_manager_gen2" not in names:
+                  raise SystemExit("FATAL: APK 缺 assets/ksu_manager_gen2")
+              for kmi in kmis:
+                  path = f"assets/maplesu/l3/{kmi}/maplesu_l3.ko"
+                  if path not in names:
+                      raise SystemExit(f"FATAL: APK 缺 {path}")
+                  blob = z.read(path)
+                  for needle in (b"config_crown", b"cert_overlimit"):
+                      if needle not in blob:
+                          raise SystemExit(f"FATAL: {path} 未含留痕字串 {needle!r}")
+                  print(f"ko {kmi}: {len(blob)} B, config_crown+cert_overlimit 命中")
+          print("产物门禁通过：gen2 + 六 KMI ko 留痕 + 证书")
+          PY2
+
       - name: 生成构建回执并执行六 KMI 与 L3 硬门禁
         if: always()
         run: |
@@ -367,7 +423,7 @@ jobs:
           expected = {
               "32737": (32737, "3.20.1-bw"),
               "32738": (32738, "3.21.0-bw"),
-              "32739": (32739, "3.22.0-bw"),
+              "32739": (32763, "3.22.24-bw"),
           }.get(requested_target)
           if expected is None:
               raise SystemExit(f"FATAL: unsupported target {requested_target}")
