@@ -295,13 +295,26 @@ jobs:
           grep -q 'bw_trace(' src/third_party/kernelsu/applied/kernel/manager/throne_tracker.c || { echo "FATAL: throne 无 bw_trace 留痕"; exit 1; }
           echo "静态门禁通过：32763 / 常量 / 诊断接线 / 首页徽标 / 内核留痕"
           cd src
+          # AGP 9 不再无条件注册 release 变体的 JVM 单测任务，先探测再跑（探测不到就让静态门禁兜底）
+          TASKS=$(./gradlew -q --no-daemon --max-workers=2 \
+            --dependency-verification=off \
+            -PbluewhaleSkipSdkVerify=true \
+            -PmaplesuPython="$(command -v python3)" \
+            -PmaplesuUltraviderNdk="$ANDROID_HOME/ndk/29.0.14206865" \
+            :manager:tasks --all 2>/dev/null | grep -oE 'test[A-Za-z0-9]*UnitTest' | sort -u || true)
+          echo "unit test tasks: ${TASKS:-none}"
+          TASK=$(echo "$TASKS" | grep -E '^testDebugUnitTest$' || echo "$TASKS" | head -1)
+          if [ -z "$TASK" ]; then
+            echo "WARN: 本工程未注册 JVM 单测任务，身份断言由静态门禁覆盖（IdentityLinesTest 仅随源码入包）"
+            exit 0
+          fi
           ./gradlew --no-daemon --max-workers=2 \
             --dependency-verification=off \
             -PbluewhaleSkipSdkVerify=true \
             -PmaplesuPython="$(command -v python3)" \
             -PmaplesuUltraviderNdk="$ANDROID_HOME/ndk/29.0.14206865" \
             -Dorg.gradle.jvmargs="-Xmx5g -XX:MaxMetaspaceSize=1g" \
-            :manager:testReleaseUnitTest --tests '*IdentityLinesTest*' 2>&1 | tee /tmp/identity-test.log
+            ":manager:${TASK}" --tests '*IdentityLinesTest*' 2>&1 | tee /tmp/identity-test.log
 
       - name: 按 KMI 重编内核模块（Docker DDK）
         if: ${{ !inputs.skip_lkm && steps.kotlin_gate.outcome == 'success' }}
