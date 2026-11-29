@@ -106,7 +106,7 @@
 | 4 | 内容含非数字字符（空白、负号、`0x`、多行） |
 | 5 | uid == 0 |
 | 6 | 文件 mode 有 world-write 位（002） |
-| 7 | uid 在 `/data/system/packages.list` 中不存在，或该 uid 对应包名 ≠ `KSU_PACKAGE_NAME` |
+| 7 | `/data/system/packages.list` 中**没有** `KSU_PACKAGE_NAME`（未安装/已被移除） |
 
 ### 判定顺序
 
@@ -129,7 +129,18 @@
 | `candidate_gen` | `ksu_manager_apk_gen` 返回值 | `KSU_MANAGER_MIN_GEN` |
 | `crowned` | crown 后 `ksu_manager_appid` | 0 |
 
-判读规则：trace 里**有 `config_*` 且最后一行 `config_crown`** → B 轨生效；**没有 `config_*`** → 这份 ko 不含 B 轨（如 32759/32760）；**有 `config_reject`** → 按代号查上表。
+### 代号 7 与 `config_uid_mismatch` 的边界（脚本按这个判）
+
+| 现象 | trace 记录 | 含义 |
+|---|---|---|
+| 文件 uid 指向的包不在 `packages.list` | `config_reject a=7` | 本包没装好/被移除，与 uid 无关 |
+| 本包在表里，但文件 uid ≠ 本包 uid | `config_uid_mismatch a=<文件uid> b=<本包uid>` | **文件没同步**（旧 uid 残留、克隆/多用户） |
+| 文件 uid == 本包 uid | `config_crown a=<uid> b=<本包uid>` | 命中，直接 crown |
+
+所以 K60 这台机器重装后的旧值残留（10332 → 10272）走的是 **`config_uid_mismatch`**，不是代号 7；看到代号 7 只说明本包不在 `packages.list`。
+两端都会继续回落 A 轨，A 轨 trace 紧随其后，可据此区分"文件没同步"与"内核拒绝"。
+
+判读规则：trace 里**有 `config_*` 且最后出现 `config_crown`** → B 轨生效；**完全没有 `config_*`** → 这份 ko 不含 B 轨（32759 即如此；32760 起才有 trace）；**只有 `config_reject`** → 按代号查上表。
 
 ### uid 变更策略
 
@@ -147,4 +158,5 @@
 - 回执校验：CI 的 `out/build-receipt.json` 需含 `identity`、六 KMI `OK`；版本白名单门禁当前固定 failure（expected 只认 32737/32738/32739），属已知，产物照出
 - 发布：CloudBase `serviceName=bluewhale-release`；正式 `update.json`，dev `dev/update.json`
 - 交付：APK 文件本体，不给裸链接
-- 现状：**dev 渠道尚未开启**（M1 才落地）。在此之前只有 release 渠道有效；32759/32760 都不含 B 轨，写入 `manager.uid` 不生效属预期。
+- 现状：dev 渠道已落地（2026-11-29）。`inputs.variant=dev` 时 CI 注入 `BW_ALLOW_CONFIG_CROWN=1`，版本名带 `-dev`，APK 名带 `-dev`；release 变体该宏为 0，B 轨整段不编译。
+- 查询方式（只认这两条）：`GET /repos/wyyzinyg/bluewhale-maplesu/actions/runs?branch=feat/32739-bluefishsu` 取最新 `build-bluewhale-native` 的 run id；或按版本名 `3.22.22-bw-dev` 查 CloudBase `dev/update.json`。
