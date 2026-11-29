@@ -314,6 +314,10 @@ jobs:
           grep -q 'shizuku_permission=' "$D2" || { echo "FATAL: 诊断无 shizuku 行"; exit 1; }
           UP=src/manager/src/main/java/com/maplesu/core/ui/util/ManagerUpdatePrompt.kt
           grep -q 'BuildConfig.VERSION_CODE' "$UP" || { echo "FATAL: 更新弹窗未按版本号判新"; exit 1; }
+          SU=src/manager/src/main/java/com/maplesu/core/ui/screen/superuser
+          grep -q '官方 KernelSU 管理器基线' "$SU/SuperUserMaterial.kt" || { echo "FATAL: 超级用户页不是官方基线"; exit 1; }
+          grep -q 'refreshSuState()' "$SU/SuperUserScreen.kt" || { echo "FATAL: 官方页缺 refreshSuState 适配"; exit 1; }
+          grep -q 'val onEnableSu: () -> Unit = {}' "$SU/SuperUserUiState.kt" || { echo "FATAL: actions 缺默认值"; exit 1; }
           echo "静态门禁通过：32763 / 常量 / 诊断接线 / 首页徽标 / 内核留痕"
           # 上游 test 源集本身编不过（PairedStartupPolicyTest / ModeSwitchViewModelTest 等
           # 与当前 API 漂移），无法作为门禁；身份断言改由静态计数 + 实机诊断六行兜底。
