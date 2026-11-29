@@ -275,6 +275,14 @@ def patch_32760_manager_trace() -> None:
         run_name="__main__",
     )
 
+def patch_32761_config_crown() -> None:
+    import runpy
+    runpy.run_path(
+        str(Path(__file__).resolve().parent / "patch_bluewhale_32761_config_crown.py"),
+        run_name="__main__",
+    )
+
+
 
 
 
@@ -311,6 +319,7 @@ def main() -> int:
     patch_32758_manager_anchor()
     patch_32759_cert_cap()
     patch_32760_manager_trace()
+    patch_32761_config_crown()
     print("32739 advisor + compile fixes + combined entry + 32753 theme + 32754 update prompt + 32755 device name/settings + 32756 capability center + 32757 capability v2 + 32758 manager anchor applied")
     return 0
 
