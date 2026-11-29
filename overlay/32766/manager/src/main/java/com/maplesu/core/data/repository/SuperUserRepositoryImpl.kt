@@ -309,7 +309,7 @@ class SuperUserRepositoryImpl : SuperUserRepository {
                 special = true,
                 authorizationUnknown = !backendAvailable,
             ))
-        })
+        }
         Pair(apps.values.sortedWith(compareBy(String.CASE_INSENSITIVE_ORDER) { it.label }), users)
     }
 

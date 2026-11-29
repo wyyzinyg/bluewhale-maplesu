@@ -341,6 +341,7 @@ fun SettingPagerMiuix(
                                         checked = uiState.useSoftReboot,
                                         onCheckedChange = actions.onSetUseSoftReboot,
                                     )
+                                }
                             }
                     }
                 }
