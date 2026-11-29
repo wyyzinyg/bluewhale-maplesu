@@ -306,6 +306,8 @@ jobs:
           grep -q 'onOpenCapability' "$SM" && { echo "FATAL: 设置页仍有 Shizuku 入口（material）"; exit 1; }
           grep -q 'capability-entry' "$SX" && { echo "FATAL: 设置页仍有 Shizuku 入口（miuix）"; exit 1; }
           grep -q 'CapabilityCenterScreen' "$MA" && { echo "FATAL: MainActivity 仍注册能力页"; exit 1; }
+          SS=src/manager/src/main/java/com/maplesu/core/ui/screen/settings/SettingsScreen.kt
+          grep -q 'Route.CapabilityCenter' "$SS" && { echo "FATAL: 设置页仍接线能力页"; exit 1; }
           test ! -f src/manager/src/main/java/dev/maplesu/manager/capability/CapabilityCenterScreen.kt || { echo "FATAL: 能力页文件未删除"; exit 1; }
           test ! -f src/manager/src/main/java/dev/maplesu/manager/capability/CapabilityCenterViewModel.kt || { echo "FATAL: 能力页 VM 未删除"; exit 1; }
           D2=src/manager/src/main/java/com/maplesu/core/ui/screen/home/RootDiagnostics.kt

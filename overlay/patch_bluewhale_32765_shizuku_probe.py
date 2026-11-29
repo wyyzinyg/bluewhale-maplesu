@@ -281,6 +281,8 @@ MAIN_ENTRY = """                            entry<Route.CapabilityCenter>(swipeD
                             }
 """
 
+ACTION_WIRE = "        onOpenCapability = dropUnlessResumed { navigator.push(Route.CapabilityCenter) },\n"
+
 CONFIG_UID_TAIL = """    appendLine("config_uid_file=" + runCatching {
         val f = File("/data/local/tmp/bluewhale/manager.uid")
         if (f.exists()) "exists size=${f.length()}" else "missing"
@@ -321,6 +323,14 @@ def drop_independent_page() -> None:
         print("patched: 移除 MainActivity 能力页 entry")
     elif "CapabilityCenterScreen" in t:
         raise SystemExit("FATAL: 导航 entry 锚点漂移")
+
+    p = ROOT / SETTINGS_SCREEN
+    t = p.read_text(encoding="utf-8")
+    if ACTION_WIRE in t:
+        p.write_text(t.replace(ACTION_WIRE, "", 1), encoding="utf-8")
+        print("patched: 移除设置页到能力页的跳转接线")
+    elif "Route.CapabilityCenter" in t:
+        raise SystemExit("FATAL: 设置页跳转接线锚点漂移")
 
     for rel in (
         "manager/src/main/java/dev/maplesu/manager/capability/CapabilityCenterScreen.kt",
