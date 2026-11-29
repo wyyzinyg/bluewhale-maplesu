@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="root_diagnostics_title">Root 诊断</string>
+    <string name="root_diagnostics_summary">内核模块 · 管理器认主 · SU 守护 · 授权通道</string>
+    <string name="root_diagnostics_recheck">重新检测</string>
+    <string name="root_diagnostics_copy">复制诊断报告</string>
+    <string name="root_diagnostics_close">关闭</string>
+    <string name="root_diagnostics_loading">正在采集诊断…</string>
+    <string name="root_diagnostics_failed">诊断采集失败：%1$s</string>
+    <string name="root_diagnostics_copied">报告已复制，并保存到 Download/BluefishSU-diagnostics-*.txt</string>
+    <string name="root_diagnostics_export_failed">报告已复制到剪贴板；保存到 Download 失败。</string>
+    <string name="root_diag_manager">A. 管理器身份</string>
+    <string name="root_diag_kernel">B. 内核 / 提权层</string>
+    <string name="root_diag_runtime">C. 运行态</string>
+    <string name="root_diag_events">E. 最近 Root 检测事件</string>
+    <string name="root_diag_conclusion">D. 结论建议</string>
+    <string name="root_diagnostics_red_hint">外部工具提权完成后，先强制停止并重开本应用，或点「重新检测」。</string>
+</resources>
