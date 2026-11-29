@@ -12,7 +12,6 @@ import android.os.Looper
 import android.os.SystemClock
 import android.util.Log
 import com.topjohnwu.superuser.Shell
-import com.topjohnwu.superuser.ShellUtils
 import com.topjohnwu.superuser.ipc.RootService
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.suspendCancellableCoroutine
@@ -316,7 +315,7 @@ class SuperUserRepositoryImpl : SuperUserRepository {
     private data class RootPackageRow(val packageName: String, val path: String, val uid: Int)
 
     private fun shellLines(command: String): List<String> =
-        runCatching { ShellUtils.fastCmdResult(KsuCli.SHELL, command).out }.getOrDefault(emptyList())
+        runCatching { KsuCli.SHELL.newJob().add(command).exec().out }.getOrDefault(emptyList())
 
     private fun rootUsers(): List<Int> {
         val lines = shellLines("cmd user list") + shellLines("pm list users")
