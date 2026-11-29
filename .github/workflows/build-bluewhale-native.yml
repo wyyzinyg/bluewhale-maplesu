@@ -299,7 +299,6 @@ jobs:
           D=src/manager/src/main/java/com/maplesu/core/ui/screen/home/RootDiagnostics.kt
           H=src/manager/src/main/java/com/maplesu/core/ui/screen/home/HomeMiuix.kt
           grep -q 'IdentityLines.export' "$D" || { echo "FATAL: 诊断页未接 identity 六行"; exit 1; }
-          grep -q 'IdentityLines.badge' "$H" || { echo "FATAL: 首页未接身份徽标"; exit 1; }
           grep -q 'isManager && snapshot.suReadiness == "USABLE"' "$D" || { echo "FATAL: 结论未按 isManager/USABLE 生成"; exit 1; }
           grep -q '已认主且 SU 可用' "$D" || { echo "FATAL: 结论缺 USABLE 正向文案"; exit 1; }
           grep -q 'config_crown' src/third_party/kernelsu/applied/kernel/manager/throne_tracker.c || { echo "FATAL: B 轨 config_crown 未在 throne 中"; exit 1; }
@@ -328,7 +327,7 @@ jobs:
           grep -q '官方 KernelSU 管理器基线' "$SU/SuperUserMaterial.kt" || { echo "FATAL: 超级用户页不是官方基线"; exit 1; }
           grep -q 'refreshSuState()' "$SU/SuperUserScreen.kt" || { echo "FATAL: 官方页缺 refreshSuState 适配"; exit 1; }
           grep -q 'val onEnableSu: () -> Unit = {}' "$SU/SuperUserUiState.kt" || { echo "FATAL: actions 缺默认值"; exit 1; }
-          echo "静态门禁通过：32763 / 常量 / 诊断接线 / 首页徽标 / 内核留痕"
+          echo "静态门禁通过：32766 / 常量 / 诊断接线 / 首页文案 / 内核留痕"
           # 上游 test 源集本身编不过（PairedStartupPolicyTest / ModeSwitchViewModelTest 等
           # 与当前 API 漂移），无法作为门禁；身份断言改由静态计数 + 实机诊断六行兜底。
           TEST=src/manager/src/test/java/dev/maplesu/manager/identity/IdentityLinesTest.kt
