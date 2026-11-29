@@ -243,6 +243,7 @@ def bump() -> None:
 SETTINGS_MATERIAL = "manager/src/main/java/com/maplesu/core/ui/screen/settings/SettingsMaterial.kt"
 SETTINGS_MIUIX = "manager/src/main/java/com/maplesu/core/ui/screen/settings/SettingsMiuix.kt"
 MAIN = "manager/src/main/java/com/maplesu/core/ui/MainActivity.kt"
+SETTINGS_SCREEN = "manager/src/main/java/com/maplesu/core/ui/screen/settings/SettingsScreen.kt"
 DIAG = "manager/src/main/java/com/maplesu/core/ui/screen/home/RootDiagnostics.kt"
 
 MATERIAL_ROW = """                if (modePolicy.shows(SettingsSection.CAPABILITY)) {
