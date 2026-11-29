@@ -310,6 +310,8 @@ jobs:
           test ! -f src/manager/src/main/java/dev/maplesu/manager/capability/CapabilityCenterViewModel.kt || { echo "FATAL: 能力页 VM 未删除"; exit 1; }
           D2=src/manager/src/main/java/com/maplesu/core/ui/screen/home/RootDiagnostics.kt
           grep -q 'shizuku_permission=' "$D2" || { echo "FATAL: 诊断无 shizuku 行"; exit 1; }
+          UP=src/manager/src/main/java/com/maplesu/core/ui/util/ManagerUpdatePrompt.kt
+          grep -q 'BuildConfig.VERSION_CODE' "$UP" || { echo "FATAL: 更新弹窗未按版本号判新"; exit 1; }
           echo "静态门禁通过：32763 / 常量 / 诊断接线 / 首页徽标 / 内核留痕"
           # 上游 test 源集本身编不过（PairedStartupPolicyTest / ModeSwitchViewModelTest 等
           # 与当前 API 漂移），无法作为门禁；身份断言改由静态计数 + 实机诊断六行兜底。

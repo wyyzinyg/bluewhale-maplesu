@@ -350,11 +350,40 @@ def diag_shizuku_line() -> None:
     print("patched: 诊断追加 shizuku= / shizuku_permission= / shell= 行")
 
 
+
+PROMPT = "manager/src/main/java/com/maplesu/core/ui/util/ManagerUpdatePrompt.kt"
+
+PROMPT_OLD = "        if (info.versionCode <= 0 || info.downloadUrl.isBlank()) return@LaunchedEffect\n"
+PROMPT_NEW = "        if (info.versionCode <= com.maplesu.core.BuildConfig.VERSION_CODE || info.downloadUrl.isBlank()) return@LaunchedEffect\n"
+PROMPT_IMPORT_OLD = "import com.maplesu.core.R\n"
+PROMPT_IMPORT_NEW = "import com.maplesu.core.BuildConfig\nimport com.maplesu.core.R\n"
+
+
+def patch_update_prompt_gate() -> None:
+    """KSU 式：只有远端版本号高于本机才弹；同版本/更低版本一律静默。"""
+    p = ROOT / PROMPT
+    if not p.is_file():
+        raise SystemExit("FATAL: ManagerUpdatePrompt.kt 不存在")
+    t = p.read_text(encoding="utf-8")
+    if "BuildConfig.VERSION_CODE" in t:
+        print("skip: 更新弹窗已按版本号判新")
+        return
+    if PROMPT_OLD not in t:
+        raise SystemExit("FATAL: 更新弹窗版本守卫锚点漂移")
+    t = t.replace(PROMPT_OLD, PROMPT_NEW, 1)
+    if PROMPT_IMPORT_OLD not in t:
+        raise SystemExit("FATAL: 更新弹窗 import 锚点漂移")
+    t = t.replace(PROMPT_IMPORT_OLD, PROMPT_IMPORT_NEW, 1)
+    p.write_text(t, encoding="utf-8")
+    print("patched: 更新弹窗只在远端版本更高时弹（无更新静默）")
+
+
 if __name__ == "__main__":
     patch_access()
     patch_vm()
     patch_poll()
     drop_independent_page()
     diag_shizuku_line()
+    patch_update_prompt_gate()
     bump()
     print("OK: 32765 Shizuku 真实探活 + 1s 复检 + 体检真实事务 + C 方案（删独立页，只留诊断行） 就位")
