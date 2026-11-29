@@ -86,3 +86,65 @@
 1. 装 32760（构建中）→ 月虹跑一轮 → `cat /data/local/tmp/bw-trace.log` 发回。这一份定 A 轨死点。
 2. 预置 B 轨输入：`mkdir -p /data/local/tmp/bluewhale && pm list packages -U | grep com.blue.whale.mask` 取 uid，写入 `manager.uid`（内容只要数字）。32761 会读。
 3. 固化 Shizuku 拉起命令与 pid 变化记录（`setsid app_process` 的完整命令行 + 端口/包名），供 M3 做"掉线自愈"。
+
+## 七、配置认主（B 轨）契约
+
+### 文件与格式
+
+- 路径：`/data/local/tmp/bluewhale/manager.uid`
+- 内容：UTF-8，**单行十进制 uid**，4–6 位数字，行尾允许一个 `\n`；不允许空格、注释、包名、`0x` 前缀、负号。示例：`10272`
+- 权限：目录 `/data/local/tmp/bluewhale` 0755；文件 0644，属主 shell:shell 或 root:root
+- 写入方式：写 `manager.uid.tmp` 后 `mv` 覆盖（原子替换，避免内核读到半行）
+
+### 内核侧硬性拒绝条件（任一命中即不 crown）
+
+| 代号 | 条件 |
+|---|---|
+| 1 | 打不开文件（ENOENT / EACCES 等，errno 记入日志） |
+| 2 | 不是普通文件（目录、FIFO、符号链接） |
+| 3 | 文件大小 > 16 字节 |
+| 4 | 内容含非数字字符（空白、负号、`0x`、多行） |
+| 5 | uid == 0 |
+| 6 | 文件 mode 有 world-write 位（002） |
+| 7 | uid 在 `/data/system/packages.list` 中不存在，或该 uid 对应包名 ≠ `KSU_PACKAGE_NAME` |
+
+### 判定顺序
+
+1. dev 构建（`BW_ALLOW_CONFIG_CROWN`）先判 B 轨；B 轨 reject 后**回落 A 轨**，两条路的 trace 都记。
+2. release 构建整段编译掉，行为与 A 轨一致。
+
+### trace 字段（`/data/local/tmp/bw-trace.log`，格式 `[tag] path a=<int> b=<int>`）
+
+| tag | a | b |
+|---|---|---|
+| `config_open` | `-errno` | 0 |
+| `config_parse` | 解析出的 uid | 原始字节长度 |
+| `config_reject` | 拒绝代号 1–7 | 原始内容（超长截断为前 8 字节） |
+| `config_uid_mismatch` | 文件里的 uid | 0 |
+| `config_crown` | 生效 uid | 当时 gen |
+| `search_start` / `candidate` | 0 | 0 |
+| `cert_size` | 实际证书长度 | 期望长度 |
+| `cert_overlimit` | 实际证书长度 | `CERT_MAX_LENGTH` |
+| `cert_sha` | 1=匹配 / 0=不匹配 | 0 |
+| `candidate_gen` | `ksu_manager_apk_gen` 返回值 | `KSU_MANAGER_MIN_GEN` |
+| `crowned` | crown 后 `ksu_manager_appid` | 0 |
+
+判读规则：trace 里**有 `config_*` 且最后一行 `config_crown`** → B 轨生效；**没有 `config_*`** → 这份 ko 不含 B 轨（如 32759/32760）；**有 `config_reject`** → 按代号查上表。
+
+### uid 变更策略
+
+- 内核**不缓存**配置结果：每次 late-load 的 `throne_tracker` 都重读文件，文件是唯一权威。
+- 应用自身（如 uid 10272）**无法写** `/data/local/tmp`（归 shell:shell），只能读。发现 `文件 uid ≠ 自身 uid` 时，诊断页显示：`配置认主 uid 不一致：文件 10332 / 实际 10272`，并给出一行让 shell 重写的命令。
+- 重装、克隆、多用户导致 uid 变化 → 由设备侧脚本在**安装后**重写，流程固定为：写 → `cat` 校验内容 → `stat -c %a` 校验 0644 且不带 world-write → 与 `pm list packages -U` 的 uid 对比。
+- 旧文件不删，直接原子覆盖；内核遇到空文件/半行按代号 4 拒绝，不会误 crown。
+
+## 八、构建与获取渠道（正式，唯一口径）
+
+- 分支：`feat/32739-bluefishsu`
+- 工作流：`.github/workflows/build-bluewhale-native.yml`（`workflow_dispatch`，`inputs.target=32739`）
+- 变体：`inputs.variant` ∈ {`release`（默认）, `dev`}
+  - `dev` 定义：编译追加 `-DBW_ALLOW_CONFIG_CROWN=1`，`versionName` 后缀 `-dev`，APK 名 `bluewhale-manager-v<ver>-dev.apk`，只发 `dev/` 子路径，**不进正式 `update.json`**
+- 回执校验：CI 的 `out/build-receipt.json` 需含 `identity`、六 KMI `OK`；版本白名单门禁当前固定 failure（expected 只认 32737/32738/32739），属已知，产物照出
+- 发布：CloudBase `serviceName=bluewhale-release`；正式 `update.json`，dev `dev/update.json`
+- 交付：APK 文件本体，不给裸链接
+- 现状：**dev 渠道尚未开启**（M1 才落地）。在此之前只有 release 渠道有效；32759/32760 都不含 B 轨，写入 `manager.uid` 不生效属预期。
