@@ -93,8 +93,106 @@ def bump() -> None:
     print("bump 32763 -> 32764/3.22.25-bw")
 
 
+# ---- 32764-2 文案统一（八页范围内中文口径） ----
+
+ZH = "manager/src/main/res/values-zh-rCN/strings.xml"
+EN = "manager/src/main/res/values/strings.xml"
+
+ZH_MAP = {
+    "jailbreak_mode": "临时 root 模式",
+    "home_jailbreak": "临时 root 模式",
+    "jailbreak_timeout": "临时 root 激活失败，请查看日志",
+    "jailbreak_reboot_warning": "当前是临时 root 模式，重启后会失去 root，开机后需要重新激活。确定重启？",
+    "settings_sucompat": "经典 su 兼容",
+    "settings_sucompat_summary": "让应用通过 /system/bin/su 取得 root（只对新启动的进程生效）",
+    "settings_adb_root_summary": "以 root 身份运行 ADB",
+    "module_runtime_late_completed": "本次开机的延后脚本已执行完",
+    "module_runtime_late_pending": "延后脚本待执行 · 解锁后运行",
+    "home_can_install_summary": "已有 root：点这里安装内核，装完重启",
+    "home_manager_not_recognized": "尚未被内核识别，点此查看处理办法",
+    "home_no_root_entry_summary": "开始准备临时 root 环境",
+    "home_working_version": "当前版本 %s",
+}
+
+EN_MAP = {
+    "jailbreak_mode": "Temporary root",
+    "home_jailbreak": "Temporary root",
+    "jailbreak_timeout": "Temporary root activation failed. Check the log.",
+    "jailbreak_reboot_warning": "Temporary root is active. Rebooting removes root; activate again after boot. Reboot now?",
+    "settings_sucompat": "Classic su support",
+    "settings_sucompat_summary": "Let apps gain root through /system/bin/su (new processes only)",
+    "settings_adb_root_summary": "Run ADB as root",
+    "module_runtime_late_completed": "Boot script finished for this session",
+    "module_runtime_late_pending": "Boot script pending · runs after unlock",
+    "home_can_install_summary": "Root is ready: tap to install the kernel, then reboot",
+    "home_manager_not_recognized": "Not recognized by the kernel yet. Tap for options",
+    "home_no_root_entry_summary": "Prepare the temporary root environment",
+    "home_working_version": "Current version %s",
+}
+
+FLASH_ZH = ("当前是临时 root 模式。在未解锁 Bootloader 的设备上刷写分区会破坏 "
+            "Android 验证启动，可能导致设备无法开机。请先解锁 Bootloader 再操作。")
+FLASH_EN = ("Temporary root is active. Flashing partitions on a locked bootloader breaks "
+            "verified boot and may make the device unbootable. Unlock the bootloader first.")
+
+
+def _rewrite(path, mapping, flash):
+    p = ROOT / path
+    if not p.is_file():
+        print("skip: %s 不存在" % path)
+        return
+    text = p.read_text(encoding="utf-8")
+    changed = 0
+    for key, val in mapping.items():
+        pat = re.compile(r'(<string name="%s">)(.*?)(</string>)' % re.escape(key), re.S)
+        new, n = pat.subn(lambda m: m.group(1) + val + m.group(3), text, count=1)
+        if n:
+            text = new
+            changed += 1
+    pat = re.compile(r'(<string name="jailbreak_flash_warning">)(.*?)(</string>)', re.S)
+    new, n = pat.subn(lambda m: m.group(1) + flash + m.group(3), text, count=1)
+    if n:
+        text = new
+        changed += 1
+    p.write_text(text, encoding="utf-8")
+    print("copy: %s 改 %d 条" % (path, changed))
+
+
+SELF_CHECK = (
+    '    appendLine("bw_trace=" + runCatching {\n'
+    '        val f = File("/data/local/tmp/bw-trace.log")\n'
+    '        if (f.exists()) "exists size=${f.length()}" else "missing"\n'
+    '    }.getOrDefault("error"))\n'
+    '    appendLine("config_uid_file=" + runCatching {\n'
+    '        val f = File("/data/local/tmp/bluewhale/manager.uid")\n'
+    '        if (f.exists()) "exists size=${f.length()}" else "missing"\n'
+    '    }.getOrDefault("error"))\n'
+)
+
+
+def patch_self_check() -> None:
+    p = ROOT / DIAG_KT
+    t = p.read_text(encoding="utf-8")
+    if 'appendLine("bw_trace=' in t:
+        print("skip: 诊断已含 bw_trace 自查行")
+        return
+    marker = '        appendLine("identity.badge=" + dev.maplesu.manager.identity.IdentityLines.badge(identity))\n'
+    if marker not in t:
+        raise SystemExit("FATAL: identity.badge 锚点漂移")
+    t = t.replace(marker, marker + SELF_CHECK, 1)
+    p.write_text(t, encoding="utf-8")
+    print("patched: 诊断追加 bw_trace / config_uid_file 自查行")
+
+
+def copy_pass() -> None:
+    _rewrite(ZH, ZH_MAP, FLASH_ZH)
+    _rewrite(EN, EN_MAP, FLASH_EN)
+
+
 if __name__ == "__main__":
     patch_diag()
     patch_cert_line()
+    patch_self_check()
+    copy_pass()
     bump()
-    print("OK: 32764 结论自洽补丁就位")
+    print("OK: 32764 结论自洽 + 文案统一 + 诊断自查行 就位")
