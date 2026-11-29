@@ -40,10 +40,11 @@ import rikka.shizuku.Shizuku
  * `shizuku_server` 进程被杀后依旧返回 true，导致能力页与每日体检长期误报「运行中」。
  *
  * 现在的判据：
- *  1. pingBinder() 必须为真（必要条件，不单独作为判据）；
- *  2. `Shizuku.checkSelfPermission()` 必须真实返回一个整数（binder 事务；服务死必抛异常）；
- *  3. `Shizuku.getVersion()` 必须真实返回版本号（第二次事务，双确认）。
- * 任一事务抛出非 SecurityException 的异常，一律判「未连接」，并把原因带出去。
+ *  1. pingBinder() 必须为真（必要条件；它只证明管理器 Provider 进程还在）；
+ *  2. `checkSelfPermission()` 必须真实回到一个整数（binder 事务）；
+ *  3. 决定性证据：`Shizuku.newProcess("sh -c exit 0")` 必须成功（或抛 SecurityException，
+ *     说明服务活着但不给授权）；抛 DeadObject/其它异常一律判「未连接」。
+ * 原因码写进 State.reason，诊断报告原样带出，便于事后定位。
  */
 internal object ShizukuAccess {
     data class State(
@@ -69,19 +70,19 @@ internal object ShizukuAccess {
             return State(false, false, "permission_rpc_failed:" + t::class.java.simpleName)
         }
 
-        val version = try {
-            Shizuku.getVersion()
+        // 决定性证据：起一个空 shell（服务端真实 newProcess）。进程死亡必抛 DeadObjectException，
+        // 未授权则抛 SecurityException（说明服务还在，只是不给我们用）。两者可区分。
+        val handshake = try {
+            val proc = Shizuku.newProcess(arrayOf("sh", "-c", "exit 0"), null, null)
+            runCatching { proc.destroy() }
+            "shell_handshake_ok"
         } catch (t: SecurityException) {
-            0
+            "shell_handshake_denied"
         } catch (t: Throwable) {
-            return State(false, false, "version_rpc_failed:" + t::class.java.simpleName)
+            return State(false, false, "shell_rpc_failed:" + t::class.java.simpleName)
         }
 
-        return State(
-            true,
-            granted,
-            if (granted) "granted/v" + version else "denied/v" + version,
-        )
+        return State(true, granted, if (granted) handshake + "/granted" else handshake + "/denied")
     }
 
     /**
