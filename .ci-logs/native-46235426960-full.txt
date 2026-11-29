@@ -1,0 +1,1080 @@
+run=46235426960
+native	Set up job	﻿2026-11-29T06:52:40.8844645Z Current runner version: '2.338.2'
+native	Set up job	2026-11-29T06:52:40.8871374Z ##[group]Runner Image Provisioner
+native	Set up job	2026-11-29T06:52:40.8872095Z Hosted Compute Agent
+native	Set up job	2026-11-29T06:52:40.8872646Z Version: 20261111.635
+native	Set up job	2026-11-29T06:52:40.8873210Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+native	Set up job	2026-11-29T06:52:40.8873797Z Build Date: 2026-11-11T01:49:01Z
+native	Set up job	2026-11-29T06:52:40.8874730Z Worker ID: {0194ee7a-bd06-493d-a9d2-9d6010d35039}
+native	Set up job	2026-11-29T06:52:40.8875340Z Region: westus2
+native	Set up job	2026-11-29T06:52:40.8875817Z Cloud: Azure
+native	Set up job	2026-11-29T06:52:40.8876299Z ##[endgroup]
+native	Set up job	2026-11-29T06:52:40.8877414Z ##[group]Operating System
+native	Set up job	2026-11-29T06:52:40.8877974Z Ubuntu
+native	Set up job	2026-11-29T06:52:40.8878410Z 26.04.1
+native	Set up job	2026-11-29T06:52:40.8878815Z LTS
+native	Set up job	2026-11-29T06:52:40.8879317Z ##[endgroup]
+native	Set up job	2026-11-29T06:52:40.8879769Z ##[group]Runner Image
+native	Set up job	2026-11-29T06:52:40.8880275Z Image: ubuntu-26.04
+native	Set up job	2026-11-29T06:52:40.8880948Z Version: 20261122.9.1
+native	Set up job	2026-11-29T06:52:40.8881788Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261122.9/images/ubuntu/Ubuntu2604-Readme.md
+native	Set up job	2026-11-29T06:52:40.8883236Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261122.9
+native	Set up job	2026-11-29T06:52:40.8884028Z ##[endgroup]
+native	Set up job	2026-11-29T06:52:40.8885037Z ##[group]GITHUB_TOKEN Permissions
+native	Set up job	2026-11-29T06:52:40.8886946Z Contents: write
+native	Set up job	2026-11-29T06:52:40.8887456Z Issues: write
+native	Set up job	2026-11-29T06:52:40.8887978Z Metadata: read
+native	Set up job	2026-11-29T06:52:40.8888494Z ##[endgroup]
+native	Set up job	2026-11-29T06:52:40.8890184Z Secret source: Actions
+native	Set up job	2026-11-29T06:52:40.8891289Z Cache mode: write
+native	Set up job	2026-11-29T06:52:40.8892036Z Prepare workflow directory
+native	Set up job	2026-11-29T06:52:40.9350444Z Prepare all required actions
+native	Set up job	2026-11-29T06:52:40.9388724Z Getting action download info
+native	Set up job	2026-11-29T06:52:41.2805408Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+native	Set up job	2026-11-29T06:52:41.4021470Z Download action repository 'actions/setup-java@v4' (SHA:cf277c60eb25467037889841efdb72551f06f6c3)
+native	Set up job	2026-11-29T06:52:41.7420480Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+native	Set up job	2026-11-29T06:52:41.9554092Z Complete job name: native
+native	取本仓库	﻿2026-11-29T06:52:42.0292241Z ##[group]Run actions/checkout@v4
+native	取本仓库	2026-11-29T06:52:42.0293120Z with:
+native	取本仓库	2026-11-29T06:52:42.0293598Z   repository: wyyzinyg/bluewhale-maplesu
+native	取本仓库	2026-11-29T06:52:42.0297693Z   token: ***
+native	取本仓库	2026-11-29T06:52:42.0298158Z   ssh-strict: true
+native	取本仓库	2026-11-29T06:52:42.0298675Z   ssh-user: git
+native	取本仓库	2026-11-29T06:52:42.0299155Z   persist-credentials: true
+native	取本仓库	2026-11-29T06:52:42.0299700Z   clean: true
+native	取本仓库	2026-11-29T06:52:42.0300223Z   sparse-checkout-cone-mode: true
+native	取本仓库	2026-11-29T06:52:42.0300917Z   fetch-depth: 1
+native	取本仓库	2026-11-29T06:52:42.0301413Z   fetch-tags: false
+native	取本仓库	2026-11-29T06:52:42.0301928Z   show-progress: true
+native	取本仓库	2026-11-29T06:52:42.0302481Z   lfs: false
+native	取本仓库	2026-11-29T06:52:42.0303081Z   submodules: false
+native	取本仓库	2026-11-29T06:52:42.0303580Z   set-safe-directory: true
+native	取本仓库	2026-11-29T06:52:42.0304153Z   allow-unsafe-pr-checkout: false
+native	取本仓库	2026-11-29T06:52:42.0304992Z env:
+native	取本仓库	2026-11-29T06:52:42.0305485Z   KSU_PACKAGE_NAME: com.blue.whale.mask
+native	取本仓库	2026-11-29T06:52:42.0306164Z   KSU_EXPECTED_SIZE: 1355
+native	取本仓库	2026-11-29T06:52:42.0307040Z   KSU_EXPECTED_HASH: 863878da8763d51c8316a81bdec40b6f9fdee236ff00db987e09d4a3f0434581
+native	取本仓库	2026-11-29T06:52:42.0308060Z   DDK_RELEASE: 20260828
+native	取本仓库	2026-11-29T06:52:42.0308570Z   RUSTUP_TOOLCHAIN: 1.99.1
+native	取本仓库	2026-11-29T06:52:42.0309195Z   MAPLESU_RUST_TOOLCHAIN: 1.99.1
+native	取本仓库	2026-11-29T06:52:42.0309769Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+native	取本仓库	2026-11-29T06:52:42.0310945Z   KMI_MATRIX: android12-5.10 android13-5.15 android14-6.1 android15-6.6 android16-6.12 android17-6.18
+native	取本仓库	2026-11-29T06:52:42.0311981Z   BW_VARIANT: dev
+native	取本仓库	2026-11-29T06:52:42.0312465Z   BW_ALLOW_CONFIG_CROWN: 1
+native	取本仓库	2026-11-29T06:52:42.0313000Z ##[endgroup]
+native	取本仓库	2026-11-29T06:52:42.3563443Z Syncing repository: wyyzinyg/bluewhale-maplesu
+native	取本仓库	2026-11-29T06:52:42.3565791Z ##[group]Getting Git version info
+native	取本仓库	2026-11-29T06:52:42.3566692Z Working directory is '/home/runner/work/bluewhale-maplesu/bluewhale-maplesu'
+native	取本仓库	2026-11-29T06:52:42.3568292Z [command]/usr/bin/git version
+native	取本仓库	2026-11-29T06:52:42.3569572Z git version 2.56.1
+native	取本仓库	2026-11-29T06:52:42.3578351Z ##[endgroup]
+native	取本仓库	2026-11-29T06:52:42.3590379Z Temporarily overriding HOME='/home/runner/work/_temp/d573bb19-5e71-4f3c-86ca-444eafe462a4' before making global git config changes
+native	取本仓库	2026-11-29T06:52:42.3623195Z Adding repository directory to the temporary git global config as a safe directory
+native	取本仓库	2026-11-29T06:52:42.3625329Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/bluewhale-maplesu/bluewhale-maplesu
+native	取本仓库	2026-11-29T06:52:42.3690315Z Deleting the contents of '/home/runner/work/bluewhale-maplesu/bluewhale-maplesu'
+native	取本仓库	2026-11-29T06:52:42.3693374Z ##[group]Initializing the repository
+native	取本仓库	2026-11-29T06:52:42.3696503Z [command]/usr/bin/git init /home/runner/work/bluewhale-maplesu/bluewhale-maplesu
+native	取本仓库	2026-11-29T06:52:42.3789098Z hint: Using 'master' as the name for the initial branch. This default branch name
+native	取本仓库	2026-11-29T06:52:42.3791134Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+native	取本仓库	2026-11-29T06:52:42.3792281Z hint: to use in all of your new repositories, which will suppress this warning,
+native	取本仓库	2026-11-29T06:52:42.3793193Z hint: call:
+native	取本仓库	2026-11-29T06:52:42.3793681Z hint:
+native	取本仓库	2026-11-29T06:52:42.3794410Z hint: 	git config --global init.defaultBranch <name>
+native	取本仓库	2026-11-29T06:52:42.3795123Z hint:
+native	取本仓库	2026-11-29T06:52:42.3795747Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+native	取本仓库	2026-11-29T06:52:42.3796923Z hint: 'development'. The just-created branch can be renamed via this command:
+native	取本仓库	2026-11-29T06:52:42.3797767Z hint:
+native	取本仓库	2026-11-29T06:52:42.3798205Z hint: 	git branch -m <name>
+native	取本仓库	2026-11-29T06:52:42.3798918Z hint:
+native	取本仓库	2026-11-29T06:52:42.3799933Z hint: Disable this message with "git config set advice.defaultBranchName false"
+native	取本仓库	2026-11-29T06:52:42.3804034Z Initialized empty Git repository in /home/runner/work/bluewhale-maplesu/bluewhale-maplesu/.git/
+native	取本仓库	2026-11-29T06:52:42.3814473Z [command]/usr/bin/git remote add origin https://github.com/wyyzinyg/bluewhale-maplesu
+native	取本仓库	2026-11-29T06:52:42.3955780Z ##[endgroup]
+native	取本仓库	2026-11-29T06:52:42.3956861Z ##[group]Disabling automatic garbage collection
+native	取本仓库	2026-11-29T06:52:42.3960853Z [command]/usr/bin/git config --local gc.auto 0
+native	取本仓库	2026-11-29T06:52:42.3994048Z ##[endgroup]
+native	取本仓库	2026-11-29T06:52:42.3994713Z ##[group]Setting up auth
+native	取本仓库	2026-11-29T06:52:42.4000422Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+native	取本仓库	2026-11-29T06:52:42.4039160Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+native	取本仓库	2026-11-29T06:52:42.4444170Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+native	取本仓库	2026-11-29T06:52:42.4475374Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+native	取本仓库	2026-11-29T06:52:42.4733882Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+native	取本仓库	2026-11-29T06:52:42.4766952Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+native	取本仓库	2026-11-29T06:52:42.5001983Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+native	取本仓库	2026-11-29T06:52:42.5035945Z ##[endgroup]
+native	取本仓库	2026-11-29T06:52:42.5036910Z ##[group]Fetching the repository
+native	取本仓库	2026-11-29T06:52:42.5044079Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +871cdeab7b93301d1f71e84c200c410867b8f6be:refs/remotes/origin/feat/32739-bluefishsu
+native	取本仓库	2026-11-29T06:52:44.3580836Z From https://github.com/wyyzinyg/bluewhale-maplesu
+native	取本仓库	2026-11-29T06:52:44.3581824Z  * [new ref]         871cdeab7b93301d1f71e84c200c410867b8f6be -> origin/feat/32739-bluefishsu
+native	取本仓库	2026-11-29T06:52:44.3585455Z ##[endgroup]
+native	取本仓库	2026-11-29T06:52:44.3586098Z ##[group]Determining the checkout info
+native	取本仓库	2026-11-29T06:52:44.3588408Z ##[endgroup]
+native	取本仓库	2026-11-29T06:52:44.3594061Z [command]/usr/bin/git sparse-checkout disable
+native	取本仓库	2026-11-29T06:52:44.3645248Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+native	取本仓库	2026-11-29T06:52:44.3673519Z ##[group]Checking out the ref
+native	取本仓库	2026-11-29T06:52:44.3676134Z [command]/usr/bin/git checkout --progress --force -B feat/32739-bluefishsu refs/remotes/origin/feat/32739-bluefishsu
+native	取本仓库	2026-11-29T06:52:44.5120923Z Switched to a new branch 'feat/32739-bluefishsu'
+native	取本仓库	2026-11-29T06:52:44.5124038Z branch 'feat/32739-bluefishsu' set up to track 'origin/feat/32739-bluefishsu'.
+native	取本仓库	2026-11-29T06:52:44.5137694Z ##[endgroup]
+native	取本仓库	2026-11-29T06:52:44.5183019Z [command]/usr/bin/git log -1 --format=%H
+native	取本仓库	2026-11-29T06:52:44.5205982Z 871cdeab7b93301d1f71e84c200c410867b8f6be
+native	应用 DSH 32739 源码（排除 workflow）	﻿2026-11-29T06:52:44.5402505Z ##[group]Run set -euo pipefail
+native	应用 DSH 32739 源码（排除 workflow）	2026-11-29T06:52:44.5402936Z ^[[36;1mset -euo pipefail^[[0m
+native	应用 DSH 32739 源码（排除 workflow）	2026-11-29T06:52:44.5403371Z ^[[36;1mcurl -fsSL -o /tmp/32739-dsh.patch https://aka.doubaocdn.com/s/MmSBQklfMU^[[0m
+native	应用 DSH 32739 源码（排除 workflow）	2026-11-29T06:52:44.5403997Z ^[[36;1mecho "ea8f4d00f7a6088298e4d44646070604d340d7395f17c54b8ffd924c4dc1dc24  /tmp/32739-dsh.patch" | sha256sum -c -^[[0m
+native	应用 DSH 32739 源码（排除 workflow）	2026-11-29T06:52:44.5404616Z ^[[36;1mgit apply --whitespace=nowarn --exclude='.github/**' /tmp/32739-dsh.patch^[[0m
+native	应用 DSH 32739 源码（排除 workflow）	2026-11-29T06:52:44.5438605Z shell: /usr/bin/bash -e {0}
+native	应用 DSH 32739 源码（排除 workflow）	2026-11-29T06:52:44.5438885Z env:
+native	应用 DSH 32739 源码（排除 workflow）	2026-11-29T06:52:44.5439110Z   KSU_PACKAGE_NAME: com.blue.whale.mask
+native	应用 DSH 32739 源码（排除 workflow）	2026-11-29T06:52:44.5439392Z   KSU_EXPECTED_SIZE: 1355
+native	应用 DSH 32739 源码（排除 workflow）	2026-11-29T06:52:44.5439764Z   KSU_EXPECTED_HASH: 863878da8763d51c8316a81bdec40b6f9fdee236ff00db987e09d4a3f0434581
+native	应用 DSH 32739 源码（排除 workflow）	2026-11-29T06:52:44.5440134Z   DDK_RELEASE: 20260828
+native	应用 DSH 32739 源码（排除 workflow）	2026-11-29T06:52:44.5440360Z   RUSTUP_TOOLCHAIN: 1.99.1
+native	应用 DSH 32739 源码（排除 workflow）	2026-11-29T06:52:44.5440810Z   MAPLESU_RUST_TOOLCHAIN: 1.99.1
+native	应用 DSH 32739 源码（排除 workflow）	2026-11-29T06:52:44.5441066Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+native	应用 DSH 32739 源码（排除 workflow）	2026-11-29T06:52:44.5441526Z   KMI_MATRIX: android12-5.10 android13-5.15 android14-6.1 android15-6.6 android16-6.12 android17-6.18
+native	应用 DSH 32739 源码（排除 workflow）	2026-11-29T06:52:44.5441947Z   BW_VARIANT: dev
+native	应用 DSH 32739 源码（排除 workflow）	2026-11-29T06:52:44.5442185Z   BW_ALLOW_CONFIG_CROWN: 1
+native	应用 DSH 32739 源码（排除 workflow）	2026-11-29T06:52:44.5442413Z ##[endgroup]
+native	应用 DSH 32739 源码（排除 workflow）	2026-11-29T06:52:46.6962696Z /tmp/32739-dsh.patch: OK
+native	解析目标版本（push 触发读 .ci-trigger/target）	﻿2026-11-29T06:52:46.7040509Z ##[group]Run if [ -f .ci-trigger/target ]; then
+native	解析目标版本（push 触发读 .ci-trigger/target）	2026-11-29T06:52:46.7041479Z ^[[36;1mif [ -f .ci-trigger/target ]; then^[[0m
+native	解析目标版本（push 触发读 .ci-trigger/target）	2026-11-29T06:52:46.7041759Z ^[[36;1m  TARGET=$(tr -d '[:space:]' < .ci-trigger/target)^[[0m
+native	解析目标版本（push 触发读 .ci-trigger/target）	2026-11-29T06:52:46.7042007Z ^[[36;1melse^[[0m
+native	解析目标版本（push 触发读 .ci-trigger/target）	2026-11-29T06:52:46.7042176Z ^[[36;1m  TARGET="32739"^[[0m
+native	解析目标版本（push 触发读 .ci-trigger/target）	2026-11-29T06:52:46.7042361Z ^[[36;1mfi^[[0m
+native	解析目标版本（push 触发读 .ci-trigger/target）	2026-11-29T06:52:46.7042531Z ^[[36;1mcase "$TARGET" in^[[0m
+native	解析目标版本（push 触发读 .ci-trigger/target）	2026-11-29T06:52:46.7042732Z ^[[36;1m  32737|32738|32739) ;;^[[0m
+native	解析目标版本（push 触发读 .ci-trigger/target）	2026-11-29T06:52:46.7042972Z ^[[36;1m  *) echo "FATAL: invalid target=$TARGET"; exit 1 ;;^[[0m
+native	解析目标版本（push 触发读 .ci-trigger/target）	2026-11-29T06:52:46.7043224Z ^[[36;1mesac^[[0m
+native	解析目标版本（push 触发读 .ci-trigger/target）	2026-11-29T06:52:46.7043401Z ^[[36;1mecho "resolved target=$TARGET"^[[0m
+native	解析目标版本（push 触发读 .ci-trigger/target）	2026-11-29T06:52:46.7043653Z ^[[36;1mecho "target=$TARGET" >> "$GITHUB_OUTPUT"^[[0m
+native	解析目标版本（push 触发读 .ci-trigger/target）	2026-11-29T06:52:46.7072780Z shell: /usr/bin/bash -e {0}
+native	解析目标版本（push 触发读 .ci-trigger/target）	2026-11-29T06:52:46.7073007Z env:
+native	解析目标版本（push 触发读 .ci-trigger/target）	2026-11-29T06:52:46.7073195Z   KSU_PACKAGE_NAME: com.blue.whale.mask
+native	解析目标版本（push 触发读 .ci-trigger/target）	2026-11-29T06:52:46.7073443Z   KSU_EXPECTED_SIZE: 1355
+native	解析目标版本（push 触发读 .ci-trigger/target）	2026-11-29T06:52:46.7073756Z   KSU_EXPECTED_HASH: 863878da8763d51c8316a81bdec40b6f9fdee236ff00db987e09d4a3f0434581
+native	解析目标版本（push 触发读 .ci-trigger/target）	2026-11-29T06:52:46.7074147Z   DDK_RELEASE: 20260828
+native	解析目标版本（push 触发读 .ci-trigger/target）	2026-11-29T06:52:46.7074334Z   RUSTUP_TOOLCHAIN: 1.99.1
+native	解析目标版本（push 触发读 .ci-trigger/target）	2026-11-29T06:52:46.7074529Z   MAPLESU_RUST_TOOLCHAIN: 1.99.1
+native	解析目标版本（push 触发读 .ci-trigger/target）	2026-11-29T06:52:46.7074741Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+native	解析目标版本（push 触发读 .ci-trigger/target）	2026-11-29T06:52:46.7075101Z   KMI_MATRIX: android12-5.10 android13-5.15 android14-6.1 android15-6.6 android16-6.12 android17-6.18
+native	解析目标版本（push 触发读 .ci-trigger/target）	2026-11-29T06:52:46.7075467Z   BW_VARIANT: dev
+native	解析目标版本（push 触发读 .ci-trigger/target）	2026-11-29T06:52:46.7075655Z   BW_ALLOW_CONFIG_CROWN: 1
+native	解析目标版本（push 触发读 .ci-trigger/target）	2026-11-29T06:52:46.7075843Z ##[endgroup]
+native	解析目标版本（push 触发读 .ci-trigger/target）	2026-11-29T06:52:46.7152935Z resolved target=32739
+native	取上游 MapleSU 源码	﻿2026-11-29T06:52:46.7198704Z ##[group]Run set -euo pipefail
+native	取上游 MapleSU 源码	2026-11-29T06:52:46.7198964Z ^[[36;1mset -euo pipefail^[[0m
+native	取上游 MapleSU 源码	2026-11-29T06:52:46.7199167Z ^[[36;1mmkdir -p src^[[0m
+native	取上游 MapleSU 源码	2026-11-29T06:52:46.7199422Z ^[[36;1mUPSTREAM_COMMIT=ff3aa44850ea22717fa811a17831155a85f43445^[[0m
+native	取上游 MapleSU 源码	2026-11-29T06:52:46.7199739Z ^[[36;1mecho "upstream commit=$UPSTREAM_COMMIT"^[[0m
+native	取上游 MapleSU 源码	2026-11-29T06:52:46.7200326Z ^[[36;1mcurl -sSL -o /tmp/maplesu.tar.gz "https://codeload.github.com/FengQiuFQ/MapleSU/tar.gz/${UPSTREAM_COMMIT}"^[[0m
+native	取上游 MapleSU 源码	2026-11-29T06:52:46.7201010Z ^[[36;1mtar xzf /tmp/maplesu.tar.gz -C src --strip-components=1^[[0m
+native	取上游 MapleSU 源码	2026-11-29T06:52:46.7201316Z ^[[36;1mecho "上游体积: $(du -sh src | cut -f1)"^[[0m
+native	取上游 MapleSU 源码	2026-11-29T06:52:46.7227704Z shell: /usr/bin/bash -e {0}
+native	取上游 MapleSU 源码	2026-11-29T06:52:46.7227908Z env:
+native	取上游 MapleSU 源码	2026-11-29T06:52:46.7228085Z   KSU_PACKAGE_NAME: com.blue.whale.mask
+native	取上游 MapleSU 源码	2026-11-29T06:52:46.7228311Z   KSU_EXPECTED_SIZE: 1355
+native	取上游 MapleSU 源码	2026-11-29T06:52:46.7228619Z   KSU_EXPECTED_HASH: 863878da8763d51c8316a81bdec40b6f9fdee236ff00db987e09d4a3f0434581
+native	取上游 MapleSU 源码	2026-11-29T06:52:46.7228941Z   DDK_RELEASE: 20260828
+native	取上游 MapleSU 源码	2026-11-29T06:52:46.7229167Z   RUSTUP_TOOLCHAIN: 1.99.1
+native	取上游 MapleSU 源码	2026-11-29T06:52:46.7229363Z   MAPLESU_RUST_TOOLCHAIN: 1.99.1
+native	取上游 MapleSU 源码	2026-11-29T06:52:46.7229570Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+native	取上游 MapleSU 源码	2026-11-29T06:52:46.7229927Z   KMI_MATRIX: android12-5.10 android13-5.15 android14-6.1 android15-6.6 android16-6.12 android17-6.18
+native	取上游 MapleSU 源码	2026-11-29T06:52:46.7230292Z   BW_VARIANT: dev
+native	取上游 MapleSU 源码	2026-11-29T06:52:46.7230472Z   BW_ALLOW_CONFIG_CROWN: 1
+native	取上游 MapleSU 源码	2026-11-29T06:52:46.7230827Z ##[endgroup]
+native	取上游 MapleSU 源码	2026-11-29T06:52:46.7297850Z upstream commit=ff3aa44850ea22717fa811a17831155a85f43445
+native	取上游 MapleSU 源码	2026-11-29T06:53:21.7291594Z 上游体积: 703M
+native	覆盖 Ultra SDK archive（本仓库 32739 分支）	﻿2026-11-29T06:53:21.7326682Z ##[group]Run set -euo pipefail
+native	覆盖 Ultra SDK archive（本仓库 32739 分支）	2026-11-29T06:53:21.7326963Z ^[[36;1mset -euo pipefail^[[0m
+native	覆盖 Ultra SDK archive（本仓库 32739 分支）	2026-11-29T06:53:21.7327270Z ^[[36;1mSRC=runtime/maplesu-sdk/lib/arm64-v8a/libkernel_module_kit_static.a^[[0m
+native	覆盖 Ultra SDK archive（本仓库 32739 分支）	2026-11-29T06:53:21.7327695Z ^[[36;1mDST=src/runtime/maplesu-sdk/lib/arm64-v8a/libkernel_module_kit_static.a^[[0m
+native	覆盖 Ultra SDK archive（本仓库 32739 分支）	2026-11-29T06:53:21.7328082Z ^[[36;1mtest -s "$SRC" || { echo "FATAL: 本仓库缺少 SDK archive: $SRC"; exit 1; }^[[0m
+native	覆盖 Ultra SDK archive（本仓库 32739 分支）	2026-11-29T06:53:21.7328385Z ^[[36;1mmkdir -p "$(dirname "$DST")"^[[0m
+native	覆盖 Ultra SDK archive（本仓库 32739 分支）	2026-11-29T06:53:21.7328609Z ^[[36;1mcp "$SRC" "$DST"^[[0m
+native	覆盖 Ultra SDK archive（本仓库 32739 分支）	2026-11-29T06:53:21.7328807Z ^[[36;1msha256sum "$SRC" "$DST"^[[0m
+native	覆盖 Ultra SDK archive（本仓库 32739 分支）	2026-11-29T06:53:21.7357050Z shell: /usr/bin/bash -e {0}
+native	覆盖 Ultra SDK archive（本仓库 32739 分支）	2026-11-29T06:53:21.7357288Z env:
+native	覆盖 Ultra SDK archive（本仓库 32739 分支）	2026-11-29T06:53:21.7357470Z   KSU_PACKAGE_NAME: com.blue.whale.mask
+native	覆盖 Ultra SDK archive（本仓库 32739 分支）	2026-11-29T06:53:21.7357706Z   KSU_EXPECTED_SIZE: 1355
+native	覆盖 Ultra SDK archive（本仓库 32739 分支）	2026-11-29T06:53:21.7358017Z   KSU_EXPECTED_HASH: 863878da8763d51c8316a81bdec40b6f9fdee236ff00db987e09d4a3f0434581
+native	覆盖 Ultra SDK archive（本仓库 32739 分支）	2026-11-29T06:53:21.7358352Z   DDK_RELEASE: 20260828
+native	覆盖 Ultra SDK archive（本仓库 32739 分支）	2026-11-29T06:53:21.7358540Z   RUSTUP_TOOLCHAIN: 1.99.1
+native	覆盖 Ultra SDK archive（本仓库 32739 分支）	2026-11-29T06:53:21.7358774Z   MAPLESU_RUST_TOOLCHAIN: 1.99.1
+native	覆盖 Ultra SDK archive（本仓库 32739 分支）	2026-11-29T06:53:21.7358984Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+native	覆盖 Ultra SDK archive（本仓库 32739 分支）	2026-11-29T06:53:21.7359343Z   KMI_MATRIX: android12-5.10 android13-5.15 android14-6.1 android15-6.6 android16-6.12 android17-6.18
+native	覆盖 Ultra SDK archive（本仓库 32739 分支）	2026-11-29T06:53:21.7359708Z   BW_VARIANT: dev
+native	覆盖 Ultra SDK archive（本仓库 32739 分支）	2026-11-29T06:53:21.7359890Z   BW_ALLOW_CONFIG_CROWN: 1
+native	覆盖 Ultra SDK archive（本仓库 32739 分支）	2026-11-29T06:53:21.7360090Z ##[endgroup]
+native	覆盖 Ultra SDK archive（本仓库 32739 分支）	2026-11-29T06:53:21.8537114Z 713853d546f359e234c7a7fec2f7042a32b44a4deceed8aeeda74f9f3cb929c6  runtime/maplesu-sdk/lib/arm64-v8a/libkernel_module_kit_static.a
+native	覆盖 Ultra SDK archive（本仓库 32739 分支）	2026-11-29T06:53:21.8662053Z 713853d546f359e234c7a7fec2f7042a32b44a4deceed8aeeda74f9f3cb929c6  src/runtime/maplesu-sdk/lib/arm64-v8a/libkernel_module_kit_static.a
+native	按 32739 完整链打补丁	﻿2026-11-29T06:53:21.8696826Z ##[group]Run set -euo pipefail
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.8697142Z ^[[36;1mset -euo pipefail^[[0m
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.8697372Z ^[[36;1mpython3 overlay/apply_bluewhale.py src^[[0m
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.8697653Z ^[[36;1mpython3 overlay/patch_runtime_targets.py src^[[0m
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.8697932Z ^[[36;1mpython3 overlay/patch_brand_skin_tail.py src^[[0m
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.8698189Z ^[[36;1mpython3 overlay/patch_bluewhale_320.py src^[[0m
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.8698446Z ^[[36;1mpython3 overlay/patch_bluewhale_321.py src^[[0m
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.8698697Z ^[[36;1mpython3 overlay/patch_bluewhale_323.py src^[[0m
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.8698960Z ^[[36;1mif [ "32739" = "32738" ] || [ "32739" = "32739" ]; then^[[0m
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.8699239Z ^[[36;1m  python3 overlay/patch_bluewhale_3210.py src^[[0m
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.8699472Z ^[[36;1melse^[[0m
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.8699650Z ^[[36;1m  echo "target=32739：跳过 3210"^[[0m
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.8699865Z ^[[36;1mfi^[[0m
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.8700181Z ^[[36;1mif [ "32739" = "32739" ]; then^[[0m
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.8700449Z ^[[36;1m  python3 overlay/patch_bluewhale_322.py src^[[0m
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.8700946Z ^[[36;1m  python3 overlay/patch_bluewhale_32739.py src^[[0m
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.8701228Z ^[[36;1m  python3 overlay/patch_bluewhale_32739_root.py src^[[0m
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.8701534Z ^[[36;1m  python3 overlay/patch_bluewhale_32739_advisor.py src^[[0m
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.8701834Z ^[[36;1m  python3 overlay/patch_bluewhale_32740_update.py src^[[0m
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.8702103Z ^[[36;1mpython3 - <<'PY'^[[0m
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.8702306Z ^[[36;1mfrom pathlib import Path^[[0m
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.8702616Z ^[[36;1mkeep = "import androidx.compose.foundation.layout.fillMaxWidth\n"^[[0m
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.8702925Z ^[[36;1mfor rel in (^[[0m
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.8703215Z ^[[36;1m    "manager/src/main/java/com/maplesu/core/ui/screen/home/AdvisorWall.kt",^[[0m
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.8703645Z ^[[36;1m    "manager/src/main/java/com/maplesu/core/ui/screen/home/RootAccessCardMiuix.kt",^[[0m
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.8704086Z ^[[36;1m    "manager/src/main/java/com/maplesu/core/ui/component/LimitedBottomBar.kt",^[[0m
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.8704393Z ^[[36;1m):^[[0m
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.8704567Z ^[[36;1m    p = Path("src") / rel^[[0m
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.8704776Z ^[[36;1m    if not p.is_file():^[[0m
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.8704983Z ^[[36;1m        continue^[[0m
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.8705198Z ^[[36;1m    t = p.read_text(encoding="utf-8")^[[0m
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.8705475Z ^[[36;1m    if "fillMaxWidth()" not in t or keep in t:^[[0m
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.8705723Z ^[[36;1m        continue^[[0m
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.8705917Z ^[[36;1m    for anchor in (^[[0m
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.8706178Z ^[[36;1m        "import androidx.compose.foundation.layout.Box\n",^[[0m
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.8706537Z ^[[36;1m        "import androidx.compose.foundation.layout.Arrangement\n",^[[0m
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.8706888Z ^[[36;1m        "import androidx.compose.foundation.background\n",^[[0m
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.8707153Z ^[[36;1m    ):^[[0m
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.8707328Z ^[[36;1m        if anchor in t:^[[0m
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.8707578Z ^[[36;1m            t = t.replace(anchor, anchor + keep, 1)^[[0m
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.8707830Z ^[[36;1m            break^[[0m
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.8708088Z ^[[36;1m    else:^[[0m
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.8708304Z ^[[36;1m        idx = t.find("\nimport ")^[[0m
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.8708523Z ^[[36;1m        if idx >= 0:^[[0m
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.8708744Z ^[[36;1m            t = t[: idx + 1] + keep + t[idx + 1 :]^[[0m
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.8709000Z ^[[36;1m    p.write_text(t, encoding="utf-8")^[[0m
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.8709268Z ^[[36;1m    print(f"import guard: {rel} <- fillMaxWidth")^[[0m
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.8709502Z ^[[36;1mPY^[[0m
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.8709655Z ^[[36;1mfi^[[0m
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.8709823Z ^[[36;1mecho "== 关键身份确认 =="^[[0m
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.8710025Z ^[[36;1mpython3 - <<'PY'^[[0m
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.8710215Z ^[[36;1mimport json^[[0m
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.8710467Z ^[[36;1mm = json.load(open('src/third_party/kernelsu/manifest.json'))^[[0m
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.8710979Z ^[[36;1mident = m['identity']^[[0m
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.8711320Z ^[[36;1massert ident['packageName'] == ident['managerPackage'] == 'com.blue.whale.mask', ident^[[0m
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.8711856Z ^[[36;1mident['expectedSize'] = 1355^[[0m
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.8712238Z ^[[36;1mident['expectedHash'] = '863878da8763d51c8316a81bdec40b6f9fdee236ff00db987e09d4a3f0434581'^[[0m
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.8712672Z ^[[36;1mident['expectedNote'] = 'BlueWhale release cert DER (1355 bytes)'^[[0m
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.8712954Z ^[[36;1mimport sys^[[0m
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.8713144Z ^[[36;1mfrom pathlib import Path^[[0m
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.8713406Z ^[[36;1msys.path.insert(0, 'src/third_party/kernelsu/scripts')^[[0m
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.8713681Z ^[[36;1mimport ksu_common as C^[[0m
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.8713938Z ^[[36;1mm['applied']['treeSha256'] = C.tree_sha256(C.APPLIED_DIR)^[[0m
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.8714276Z ^[[36;1mm['applied']['fileCount'] = len(C.iter_tree_files(C.APPLIED_DIR))^[[0m
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.8714611Z ^[[36;1mm['upstream']['treeSha256'] = C.tree_sha256(C.UPSTREAM_DIR)^[[0m
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.8715052Z ^[[36;1mm['upstream']['fileCount'] = len(C.iter_tree_files(C.UPSTREAM_DIR))^[[0m
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.8715406Z ^[[36;1mpj = Path('src/third_party/kernelsu/patches/7k/patches.json')^[[0m
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.8715702Z ^[[36;1mpt = pj.read_text(encoding='utf-8')^[[0m
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.8715990Z ^[[36;1mpt = pt.replace('"KSU_MANAGER_PACKAGE ?= dev.maplesu.manager"',^[[0m
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.8716315Z ^[[36;1m                '"KSU_MANAGER_PACKAGE ?= com.blue.whale.mask"')^[[0m
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.8716663Z ^[[36;1mpt = pt.replace('"cargo:rustc-env=KSU_PACKAGE_NAME=dev.maplesu.manager"',^[[0m
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.8717046Z ^[[36;1m                '"cargo:rustc-env=KSU_PACKAGE_NAME=com.blue.whale.mask"')^[[0m
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.8717342Z ^[[36;1mpj.write_text(pt, encoding='utf-8')^[[0m
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.8717672Z ^[[36;1mopen('src/third_party/kernelsu/manifest.json', 'w', encoding='utf-8').write(^[[0m
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.8718038Z ^[[36;1m    json.dumps(m, ensure_ascii=False, indent=2) + '\n')^[[0m
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.8718433Z ^[[36;1mprint('identity ok:', ident['packageName'], ident['expectedSize'], ident['expectedHash'][:16])^[[0m
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.8718919Z ^[[36;1mprint('appliedTreeSha256:', m['applied']['treeSha256'], 'files:', m['applied']['fileCount'])^[[0m
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.8719273Z ^[[36;1mPY^[[0m
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.8747536Z shell: /usr/bin/bash -e {0}
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.8747747Z env:
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.8747936Z   KSU_PACKAGE_NAME: com.blue.whale.mask
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.8748166Z   KSU_EXPECTED_SIZE: 1355
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.8748474Z   KSU_EXPECTED_HASH: 863878da8763d51c8316a81bdec40b6f9fdee236ff00db987e09d4a3f0434581
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.8748811Z   DDK_RELEASE: 20260828
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.8748999Z   RUSTUP_TOOLCHAIN: 1.99.1
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.8749197Z   MAPLESU_RUST_TOOLCHAIN: 1.99.1
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.8749404Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.8749760Z   KMI_MATRIX: android12-5.10 android13-5.15 android14-6.1 android15-6.6 android16-6.12 android17-6.18
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.8750117Z   BW_VARIANT: dev
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.8750300Z   BW_ALLOW_CONFIG_CROWN: 1
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.8750490Z ##[endgroup]
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.9066120Z 改好 manager/build.gradle.kts
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.9066579Z 改好 manager/build.gradle.kts
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.9066845Z 改好 manager/build.gradle.kts
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.9067278Z 改好 manager/src/main/res/values/maplesu_strings.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.9067891Z 改好 manager/src/main/java/com/maplesu/core/data/repository/SettingsRepositoryImpl.kt
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.9068475Z 插入 BLUEWHALE_KEY_COLOR 常量
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.9068838Z 改好 manager/src/main/res/values/colors.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.9069227Z 移除位图 drawable-xxhdpi
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.9069520Z 移除位图 drawable-hdpi
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.9069796Z 移除位图 drawable-mdpi
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.9070079Z 移除位图 drawable-xxxhdpi
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.9070369Z 移除位图 drawable-xhdpi
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.9070789Z 放入矢量图标
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.9071076Z 改好 manager/build.gradle.kts
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.9071378Z 修好 build.py: cmake 可执行名跨平台
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.9071631Z 修好 build.py: ninja 可执行名跨平台
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.9071902Z 修好 build.py: ir spec 路径反斜杠归一（带 basename 回退）
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.9072390Z 修好 build.py: L3 构建保留完整门禁日志
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.9072626Z 修好 build.py: 附加 KMI 的 L3 失败回传主日志
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.9072863Z 修好 build.py: L3 全 KMI 诊断后统一失败
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.9073112Z 改好 build.gradle.kts: policy bundle 固定 ultra
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.9073388Z 改好 build.gradle.kts: bundle 同源校验随自检开关跳过
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.9073645Z policy bundle 自检：18 个源，缺 0，漂 0
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.9073904Z 修好 prepare_host_dependencies.py: 插入 _retry_urlopen
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.9074201Z 修好 prepare_host_dependencies.py: 下载走重试
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.9074478Z 改好 jailbreak-providers/root-loader/legacy_cfi.py
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.9074796Z 改好 jailbreak-providers/root-loader/legacy_cfi.py
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.9075071Z 改好 jailbreak-providers/root-loader/legacy_cfi.py
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.9075352Z 改好 jailbreak-providers/root-loader/legacy_cfi.py
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.9075521Z 
+native	按 32739 完整链打补丁	2026-11-29T06:53:21.9075627Z 蓝鱼品牌化补丁已全部应用。
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.1168533Z 改好 build.gradle.kts: runtime 目标集按开关决定 bridge
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.1169348Z 改好 manager/build.gradle.kts: @get:InputFile abstract val ultraBridgeLibrary: 
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.1170063Z 改好 manager/build.gradle.kts: ultraBridgeLibrary.get().asFile.copyTo(jniDirect
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.1170922Z 改好 manager/build.gradle.kts: ultraBridgeLibrary.set(runtimeBuild.map { it.fil
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.1171411Z 改好 build.gradle.kts: bridge 不再作为硬性输出
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.1171695Z 改好 product.py: cached_jar 缺缓存时从 Maven 补拉
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.1171978Z 改好 build.gradle.kts: Ultra claim 门槛随跳过开关放行
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.1172278Z 改好 gradle.properties: 落 bluewhaleSkipUltraBridge
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.1172706Z 改好 manager/src/main/AndroidManifest.xml: android:authorities="dev.maplesu.manager.soter"
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.1173361Z 改好 manager/src/main/java/dev/maplesu/manager/soter/SoterTargetProvider.kt: const val AUTHORITY = "dev.maplesu.manager.soter
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.1173871Z 还原蓝鱼图标与启动页位图: 6 个文件，与 3.16 逐字节一致
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.1174308Z 改好 manager/src/main/res/mipmap-anydpi/ic_launcher.xml: <foreground android:drawable="@drawable/ic_launc
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.1174880Z 改好 manager/src/main/res/values/colors.xml: <color name="ic_launcher_background">#FF08101F</
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.1175393Z 改好 manager/src/main/res/values/colors.xml: <color name="ic_splash_background">#FF774F6F</co
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.1175934Z 改好 manager/src/main/res/values/themes.xml: <item name="windowSplashScreenBackground">@color
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.1176461Z 改好 manager/src/main/res/values/themes.xml: <item name="windowSplashScreenAnimatedIcon">@dra
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.1177023Z 改好 manager/src/main/res/values-night/themes.xml: <item name="windowSplashScreenBackground">@color
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.1177575Z 改好 manager/src/main/res/values-night/themes.xml: <item name="windowSplashScreenAnimatedIcon">@dra
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.1177975Z 还原启动页: ic_app_brand 位图 + 白底 + 主题指向
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.1178575Z 改好 manager/src/main/java/com/maplesu/core/data/repository/SettingsRepositoryImpl.kt: get() = if (ThemeLock.ENABLED) ThemeLock.THEME_M
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.1179214Z 改好 manager/src/main/java/com/maplesu/core/ui/viewmodel/MainActivityViewModel.kt: init {
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.1179586Z         prefs.registerOnSharedPreferenceC
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.1180024Z 改好 manager/src/main/java/com/maplesu/core/ui/util/AppearancePrefsPolicy.kt: "snow_enabled" to enabled,
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.1180811Z 改好 manager/src/main/java/com/maplesu/core/ui/MainActivity.kt: if ((skin.appliedScene && uiState.snowEnabled) |
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.1181720Z 改好 manager/src/main/java/com/maplesu/core/ui/screen/home/HomeBetaBanner.kt: internal const val MAPLESU_FEEDBACK_URL = "https
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.1182543Z 改好 manager/src/main/java/com/maplesu/core/ui/screen/home/AboutMapleDialogMiuix.kt: Text(
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.1183016Z             text = aboutCommunityText(stri
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.1183770Z 改好 manager/src/main/java/com/maplesu/core/ui/screen/home/AboutMapleDialogMiuix.kt: AdvisorWallMiuix(Modifier.padding(top = 4.dp))
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.1184821Z 改好 manager/src/main/java/com/maplesu/core/ui/screen/home/AboutMapleDialogMiuix.kt: kind = BrandBannerKind.MAPLE,
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.1186075Z 改好 manager/src/main/java/com/maplesu/core/ui/screen/home/AboutMapleDialogMaterial.kt: Text(
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.1186705Z             text = aboutCommunityText(stri
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.1187567Z 改好 manager/src/main/java/com/maplesu/core/ui/screen/home/AboutMapleDialogMaterial.kt: AdvisorWallMaterial(Modifier.padding(top = 4.dp)
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.1188745Z 改好 manager/src/main/java/com/maplesu/core/ui/screen/home/AboutMapleDialogMaterial.kt: kind = BrandBannerKind.MAPLE,
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.1189730Z 改好 manager/src/main/res/values/themes.xml: <style name="Theme.KernelSU" parent="android:The
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.1190745Z 改好 manager/src/main/res/values/themes.xml: <item name="android:windowLightStatusBar">true</
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.1191607Z 改好 manager/src/main/res/values/themes.xml: <item name="android:windowLightNavigationBar">tr
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.1192665Z 改好 manager/src/main/res/values/colors.xml: <color name="maple_window_background">#FFF7F7F7<
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.1193560Z 改好 manager/src/main/res/values-night/colors.xml: <color name="maple_window_background">#FF000000<
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.1194261Z 改好 manager/build.gradle.kts: versionCode = 32731
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.1194748Z 改好 manager/build.gradle.kts: versionName = "3.17.0-bw"
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.1195526Z 改好 manager/src/main/res/values/maplesu_release_strings.xml: <string name="home_public_beta_notice">公测版本非正式版本
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.1196484Z 改好 manager/src/main/res/values/maplesu_about.xml: <string name="about_maple_title">About MapleSU</
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.1197346Z 改好 manager/src/main/res/values/maplesu_about.xml: <string name="about_maple_entry_summary">Develop
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.1198199Z 改好 manager/src/main/res/values/maplesu_about.xml: <string name="about_maple_overview">Overview: an
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.1199057Z 改好 manager/src/main/res/values/maplesu_about.xml: <string name="about_maple_overview_plain">Overvi
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.1199621Z 改好 manager/src/main/res/values/maplesu_about.xml: <string name="about_maple_developers">Developer:
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.1200200Z 改好 manager/src/main/res/values-zh-rCN/maplesu_about.xml: <string name="about_maple_title">关于 MapleSU</str
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.1200993Z 改好 manager/src/main/res/values-zh-rCN/maplesu_about.xml: <string name="about_maple_entry_summary">开发者、开源致
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.1201558Z 改好 manager/src/main/res/values-zh-rCN/maplesu_about.xml: <string name="about_maple_overview">简介：一款 Androi
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.1202109Z 改好 manager/src/main/res/values-zh-rCN/maplesu_about.xml: <string name="about_maple_overview_plain">简介：一款 
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.1202663Z 改好 manager/src/main/res/values-zh-rCN/maplesu_about.xml: <string name="about_maple_developers">开发者：MapleA
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.1203233Z 改好 manager/src/main/res/values/home_environment_check.xml: <string name="home_environment_check_failed">Env
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.1203810Z 改好 manager/src/main/res/values/home_environment_check.xml: <string name="home_environment_check_timeout_sum
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.1204403Z 改好 manager/src/main/res/values/home_environment_check.xml: <string name="home_environment_check_failed_summ
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.1204989Z 改好 manager/src/main/res/values/home_environment_check.xml: <string name="home_environment_check_unconfirmed
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.1205597Z 改好 manager/src/main/res/values-zh-rCN/home_environment_check.xml: <string name="home_environment_check_failed">环境检
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.1206201Z 改好 manager/src/main/res/values-zh-rCN/home_environment_check.xml: <string name="home_environment_check_timeout_sum
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.1206796Z 改好 manager/src/main/res/values-zh-rCN/home_environment_check.xml: <string name="home_environment_check_failed_summ
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.1207394Z 改好 manager/src/main/res/values-zh-rCN/home_environment_check.xml: <string name="home_environment_check_unconfirmed
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.1207987Z 改好 manager/src/main/res/values/strings_workmode.xml: <string name="work_mode_superuser_unresolved">Th
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.1208580Z 改好 manager/src/main/res/values-zh-rCN/strings_workmode.xml: <string name="work_mode_superuser_unresolved">还没
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.1209345Z 改好 manager/src/main/res/values-zh-rCN/strings_workmode.xml: <string name="work_mode_superuser_unavailable">当
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.1209910Z 改好 manager/src/main/res/values/maplesu_strings.xml: <string name="module_load_failed">Failed to load
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.1210494Z 改好 manager/src/main/res/values-zh-rCN/maplesu_strings.xml: <string name="module_load_failed">加载模块失败，请重试</st
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.1211045Z 品牌皮肤已应用：深色默认 + 去枫叶 + 蓝鱼文案
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.1211263Z 构建期修补已全部应用。
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.3041642Z 改好 manager/src/main/java/com/maplesu/core/data/repository/SettingsRepositoryImpl.kt: appearance.getBoolean("snow_enabled", true)
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.3042533Z 改好 manager/src/main/java/com/maplesu/core/ui/viewmodel/MainActivityViewModel.kt: 2 处 AppearancePreferences.INTRO_COMIC, t
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.3043210Z 改好 manager/src/main/java/com/maplesu/core/ui/util/AppearancePrefsPolicy.kt: "snow_enabled" to false,
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.3044087Z 改好 manager/src/main/res/values-zh-rCN/strings_ui_d.xml: <string name="ui_d_appearance_summary">界面风格 
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.3044645Z 改好 manager/src/main/res/values-zh-rCN/strings_ui_d.xml: <string name="ui_d_fall_title">枫叶飘落</string>
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.3045201Z 改好 manager/src/main/res/values-zh-rCN/strings_ui_d.xml: <string name="ui_d_fall_summary">让枫叶轻轻飘落，可随时
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.3045735Z 改好 manager/src/main/res/values/strings_ui_d.xml: <string name="ui_d_appearance_summary">Style
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.3046250Z 改好 manager/src/main/res/values/strings_ui_d.xml: <string name="ui_d_fall_title">Falling maple
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.3046737Z 改好 manager/src/main/res/values/strings_ui_d.xml: <string name="ui_d_fall_summary">Gentle fall
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.3047275Z 改好 manager/src/main/res/values-zh-rCN/maplesu_strings.xml: <string name="maplesu_backend_version">Maple
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.3047843Z 改好 manager/src/main/res/values/maplesu_strings.xml: <string name="maplesu_backend_version">Maple
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.3048489Z 改好 manager/src/main/java/com/maplesu/core/ui/component/maple/BrandDialogMaterial.kt: internal fun BrandDialogMaterial(
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.3048921Z     kind: 
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.3049387Z 改好 manager/src/main/java/com/maplesu/core/ui/component/maple/BrandDialogMaterial.kt: icon = { BrandBanner(kind = kind, accent = M
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.3049878Z 文案统一完成: 346 条
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.3050107Z 文案总清已应用，版本 3.18.1-bw (32733)。
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.3050347Z 删掉启动页上游人物位图: 5 个
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.3050875Z 改好 manager/src/main/java/com/maplesu/core/ui/MainActivity.kt: if (uiState.snowEnabled) {
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.3051466Z 改好 manager/src/main/java/com/maplesu/core/ui/MainActivity.kt: if (skin.appliedScene && uiState.trollRainEnab
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.3052220Z 删掉 manager/src/main/java/com/maplesu/core/ui/screen/settings/AppearanceSettingsBody.kt: AppearanceGroup(stringResource(R.string.theme_section_effect
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.3053018Z 改好 manager/src/main/java/com/maplesu/core/ui/viewmodel/MainActivityViewModel.kt: .putBoolean("snow_enabled", false).apply()
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.3053853Z 改好 manager/src/main/res/values-zh-rCN/strings_ui_d.xml: <string name="ui_d_appearance_summary">界面风格 · 
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.3054395Z 改好 manager/src/main/res/values/strings_ui_d.xml: <string name="ui_d_appearance_summary">Style ·
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.3054802Z 改好 manager/build.gradle.kts: versionCode = 32733
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.3055118Z 改好 manager/build.gradle.kts: versionName = "3.18.1-bw"
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.3055410Z 特效收口已应用，版本 3.18.2-bw (32734)。
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.3055888Z 更新通道 → 蓝鱼 update.json（CloudBase 主站 + GitHub raw 兜底）
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.3056232Z 文案总清：改写 35 个资源文件
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.3056469Z 版本 → 3.19.0-bw / 32735
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.3056714Z 3.19.0 收口已应用。
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.3056952Z 皮肤收尾已应用。
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.3735925Z 版本 → 3.20.0-bw / 32736
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.3736720Z 改好 manager/src/main/java/com/maplesu/core/ui/screen/home/HomeMiuix.kt: 内测横幅移到 InfoCard 之前（状态卡前置）
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.3737468Z 无 Root 口径：改写 19 个资源文件
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.3737904Z 改好 manager/src/main/java/com/maplesu/core/ui/util/ManagerUpdate.kt: 更新通道加 Tiana 备用镜像位（默认留空=跳过）
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.3738187Z 
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.3738303Z 3.20.0 补丁已应用：改动 22 个文件。
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.3738539Z   · manager/build.gradle.kts
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.3738875Z   · manager/src/main/java/com/maplesu/core/ui/screen/home/HomeMiuix.kt
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.3739257Z   · manager/src/main/res/values/hook_environment_strings.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.3739575Z   · manager/src/main/res/values/jailbreak_logs.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.3739874Z   · manager/src/main/res/values/jailbreak_workmode.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.3740181Z   · manager/src/main/res/values/maplesu_93260.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.3740476Z   · manager/src/main/res/values/maplesu_jailbreak.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.3740987Z   · manager/src/main/res/values/strings.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.3741274Z   · manager/src/main/res/values-fr/strings.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.3741572Z   · manager/src/main/res/values-in/strings.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.3741842Z   · manager/src/main/res/values-tr/strings.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.3742102Z   · manager/src/main/res/values-vi/strings.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.3742433Z   · manager/src/main/res/values-zh-rCN/hook_environment_strings.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.3742784Z   · manager/src/main/res/values-zh-rCN/hook_su_strings.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.3743107Z   · manager/src/main/res/values-zh-rCN/jailbreak_logs.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.3743444Z   · manager/src/main/res/values-zh-rCN/jailbreak_workmode.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.3743775Z   · manager/src/main/res/values-zh-rCN/maplesu_93260.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.3744095Z   · manager/src/main/res/values-zh-rCN/maplesu_jailbreak.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.3744405Z   · manager/src/main/res/values-zh-rCN/strings.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.3744689Z   · manager/src/main/res/values-zh-rHK/strings.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.3744941Z   · …… 其余 2 个
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.4158267Z 改好 third_party/kernelsu/manifest.json: 身份 / sources / checks / 摘要 共 7 处包名
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.4158850Z 改好 third_party/kernelsu/applied/kernel/Kbuild: KSU_MANAGER_PACKAGE 默认值
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.4159310Z 改好 third_party/kernelsu/applied/kernel/Kbuild: KSU_PACKAGE_NAME 的 .pr 变体
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.4159733Z 改好 third_party/kernelsu/applied/userspace/ksud/build.rs: ksud 的包名兜底默认值
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.4160214Z 改好 third_party/kernelsu/applied/userspace/ksud/src/late_load.rs: late-load 重启管理器的 Activity
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.4160775Z 版本 → 3.20.1-bw / 32737
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.4161227Z 改好 manager/src/main/java/com/maplesu/core/ui/screen/home/HomeMiuix.kt: 内测横幅移到 About7kCard 之后（首屏不再出现）
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.4161790Z 改好 manager/src/main/java/com/maplesu/core/ui/screen/home/HomeMiuix.kt: 加「无 Root 模式」入口卡与参数
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.4162296Z 改好 manager/src/main/java/com/maplesu/core/ui/screen/home/HomeScreen.kt: 计算并传入无 Root 入口可见性
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.4162726Z 改好 manager/src/main/res/values/strings.xml: 加 home_no_root_entry_*
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.4163129Z 改好 manager/src/main/res/values-zh-rCN/strings.xml: 加 home_no_root_entry_*
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.4163552Z 改好 manager/src/main/res/values-zh-rHK/strings.xml: 加 home_no_root_entry_*
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.4163999Z 
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.4164117Z 3.20.1 补丁已应用：改动 10 个文件。
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.4164361Z   · third_party/kernelsu/manifest.json
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.4164632Z   · third_party/kernelsu/applied/kernel/Kbuild
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.4164944Z   · third_party/kernelsu/applied/userspace/ksud/build.rs
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.4165294Z   · third_party/kernelsu/applied/userspace/ksud/src/late_load.rs
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.4165602Z   · manager/build.gradle.kts
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.4165907Z   · manager/src/main/java/com/maplesu/core/ui/screen/home/HomeMiuix.kt
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.4166323Z   · manager/src/main/java/com/maplesu/core/ui/screen/home/HomeScreen.kt
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.4166654Z   · manager/src/main/res/values/strings.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.4166939Z   · manager/src/main/res/values-zh-rCN/strings.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.4167239Z   · manager/src/main/res/values-zh-rHK/strings.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.4375362Z fixed no-root entry condition
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.4375780Z removed beta banner: HomeMiuix.kt
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.4376109Z removed beta banner: HomeMaterial.kt
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.4376897Z 32738 UI hotfix applied: manager/src/main/java/com/maplesu/core/ui/screen/home/HomeScreen.kt, manager/src/main/java/com/maplesu/core/ui/screen/home/HomeMiuix.kt, manager/src/main/java/com/maplesu/core/ui/screen/home/HomeMaterial.kt
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.4589061Z 版本 → 3.21.0-bw / 32738
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.4589880Z 改好 manager/src/main/java/com/maplesu/core/ui/util/module/LatestVersionInfo.kt: 加 versionName / sha256 / sizeBytes / source
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.4591001Z 改好 manager/src/main/java/com/maplesu/core/ui/util/ManagerUpdate.kt: 三渠道兜底 + 来源 + 版本元数据
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.4591928Z 改好 manager/src/test/java/com/maplesu/core/ui/util/ManagerUpdateTest.kt: 端点改成 MANAGER_UPDATE_URL，期望值带上 source
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.4592280Z 
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.4592401Z 3.21.0 数据层补丁已应用：改动 4 个文件。
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.4592674Z   · manager/build.gradle.kts
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.4593035Z   · manager/src/main/java/com/maplesu/core/ui/util/module/LatestVersionInfo.kt
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.4593492Z   · manager/src/main/java/com/maplesu/core/ui/util/ManagerUpdate.kt
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.4593905Z   · manager/src/test/java/com/maplesu/core/ui/util/ManagerUpdateTest.kt
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.4856711Z BlueWhale 32738 SU-log evidence export applied.
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6077796Z patched manager/build.gradle.kts: versionCode -> 32739
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6078438Z patched manager/build.gradle.kts: versionName -> 3.22.0-bw
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6079200Z patched manager/src/main/java/com/maplesu/core/ui/component/maple/BrandBanner.kt: BrandBannerKind.MAPLE -> BLUEFISH
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6080151Z patched manager/src/main/java/com/maplesu/core/ui/component/maple/BrandBanner.kt: brand banner fish tokens
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6081152Z patched manager/src/main/java/com/maplesu/core/ui/component/maple/BrandBannerArt.kt: Bluefish Canvas banner
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6081835Z patched manager/src/main/java/com/maplesu/core/ui/screen/about/AboutScreen.kt: about advisor banner -> BLUEFISH (2)
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6082432Z patched manager/src/main/java/com/maplesu/core/ui/component/T3Dialogs.kt: T3 banner -> BLUEFISH
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6082916Z patched manager/src/main/java/com/maplesu/core/ui/component/T3Dialogs.kt: T3 comment brand
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6083333Z brand sweep: manager/src/main/res/values/install_boot_flow_strings.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6083690Z brand sweep: manager/src/main/res/values/install_sources.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6084025Z brand sweep: manager/src/main/res/values/installer_lifecycle_strings.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6084371Z brand sweep: manager/src/main/res/values/maple_appearance.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6084684Z brand sweep: manager/src/main/res/values/maple_market.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6085000Z brand sweep: manager/src/main/res/values/maple_market_runtime.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6085318Z brand sweep: manager/src/main/res/values/maplesu_93260.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6085618Z brand sweep: manager/src/main/res/values/maplesu_about.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6086381Z brand sweep: manager/src/main/res/values/maplesu_advisors.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6086797Z brand sweep: manager/src/main/res/values/maplesu_jailbreak.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6087214Z brand sweep: manager/src/main/res/values/maplesu_litehidden.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6087639Z brand sweep: manager/src/main/res/values/maplesu_migration.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6088076Z brand sweep: manager/src/main/res/values/maplesu_modules.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6088515Z brand sweep: manager/src/main/res/values/maplesu_release_strings.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6088941Z brand sweep: manager/src/main/res/values/maplesu_status.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6089337Z brand sweep: manager/src/main/res/values/maplesu_strings.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6089664Z brand sweep: manager/src/main/res/values/module_install_choice.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6089970Z brand sweep: manager/src/main/res/values/strings.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6090892Z brand sweep: manager/src/main/res/values/strings_comic_preset.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6091236Z brand sweep: manager/src/main/res/values/strings_normal_hidden.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6091552Z brand sweep: manager/src/main/res/values/strings_theme.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6091850Z brand sweep: manager/src/main/res/values/strings_ui_b.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6092135Z brand sweep: manager/src/main/res/values/strings_ui_d.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6092425Z brand sweep: manager/src/main/res/values/strings_workmode.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6092720Z brand sweep: manager/src/main/res/values-ar/strings.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6092996Z brand sweep: manager/src/main/res/values-az/strings.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6093259Z brand sweep: manager/src/main/res/values-bg/strings.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6093535Z brand sweep: manager/src/main/res/values-bn/strings.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6093827Z brand sweep: manager/src/main/res/values-bn-rBD/strings.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6094124Z brand sweep: manager/src/main/res/values-bs/strings.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6094401Z brand sweep: manager/src/main/res/values-da/strings.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6094672Z brand sweep: manager/src/main/res/values-de/strings.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6094937Z brand sweep: manager/src/main/res/values-es/strings.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6095203Z brand sweep: manager/src/main/res/values-et/strings.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6095469Z brand sweep: manager/src/main/res/values-fa/strings.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6095747Z brand sweep: manager/src/main/res/values-fil/strings.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6096029Z brand sweep: manager/src/main/res/values-fr/strings.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6096293Z brand sweep: manager/src/main/res/values-gl/strings.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6096557Z brand sweep: manager/src/main/res/values-hi/strings.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6096823Z brand sweep: manager/src/main/res/values-hr/strings.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6097090Z brand sweep: manager/src/main/res/values-hu/strings.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6097356Z brand sweep: manager/src/main/res/values-in/strings.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6097628Z brand sweep: manager/src/main/res/values-it/strings.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6097900Z brand sweep: manager/src/main/res/values-iw/strings.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6098169Z brand sweep: manager/src/main/res/values-ja/strings.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6098442Z brand sweep: manager/src/main/res/values-km/strings.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6098705Z brand sweep: manager/src/main/res/values-kn/strings.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6098971Z brand sweep: manager/src/main/res/values-ko/strings.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6099236Z brand sweep: manager/src/main/res/values-lt/strings.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6099500Z brand sweep: manager/src/main/res/values-lv/strings.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6099766Z brand sweep: manager/src/main/res/values-mr/strings.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6100032Z brand sweep: manager/src/main/res/values-ms/strings.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6100296Z brand sweep: manager/src/main/res/values-my/strings.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6100666Z brand sweep: manager/src/main/res/values-nl/strings.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6100947Z brand sweep: manager/src/main/res/values-pl/strings.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6101355Z brand sweep: manager/src/main/res/values-pt/strings.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6101639Z brand sweep: manager/src/main/res/values-pt-rBR/strings.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6101921Z brand sweep: manager/src/main/res/values-ro/strings.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6102188Z brand sweep: manager/src/main/res/values-ru/strings.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6102457Z brand sweep: manager/src/main/res/values-sl/strings.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6102725Z brand sweep: manager/src/main/res/values-sr/strings.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6102986Z brand sweep: manager/src/main/res/values-te/strings.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6103256Z brand sweep: manager/src/main/res/values-th/strings.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6103529Z brand sweep: manager/src/main/res/values-tl/strings.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6103797Z brand sweep: manager/src/main/res/values-tr/strings.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6104066Z brand sweep: manager/src/main/res/values-uk/strings.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6104436Z brand sweep: manager/src/main/res/values-vi/strings.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6104772Z brand sweep: manager/src/main/res/values-zh-rCN/install_boot_flow_strings.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6105146Z brand sweep: manager/src/main/res/values-zh-rCN/install_sources.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6105524Z brand sweep: manager/src/main/res/values-zh-rCN/installer_lifecycle_strings.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6105898Z brand sweep: manager/src/main/res/values-zh-rCN/maple_appearance.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6106230Z brand sweep: manager/src/main/res/values-zh-rCN/maple_market.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6106576Z brand sweep: manager/src/main/res/values-zh-rCN/maple_market_runtime.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6106919Z brand sweep: manager/src/main/res/values-zh-rCN/maplesu_93260.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6107239Z brand sweep: manager/src/main/res/values-zh-rCN/maplesu_about.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6107563Z brand sweep: manager/src/main/res/values-zh-rCN/maplesu_advisors.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6107904Z brand sweep: manager/src/main/res/values-zh-rCN/maplesu_jailbreak.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6108260Z brand sweep: manager/src/main/res/values-zh-rCN/maplesu_litehidden.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6108602Z brand sweep: manager/src/main/res/values-zh-rCN/maplesu_migration.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6108936Z brand sweep: manager/src/main/res/values-zh-rCN/maplesu_modules.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6109265Z brand sweep: manager/src/main/res/values-zh-rCN/maplesu_status.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6109591Z brand sweep: manager/src/main/res/values-zh-rCN/maplesu_strings.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6109932Z brand sweep: manager/src/main/res/values-zh-rCN/module_install_choice.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6110267Z brand sweep: manager/src/main/res/values-zh-rCN/strings.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6110696Z brand sweep: manager/src/main/res/values-zh-rCN/strings_comic_preset.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6111061Z brand sweep: manager/src/main/res/values-zh-rCN/strings_normal_hidden.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6111413Z brand sweep: manager/src/main/res/values-zh-rCN/strings_theme.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6111736Z brand sweep: manager/src/main/res/values-zh-rCN/strings_ui_b.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6112049Z brand sweep: manager/src/main/res/values-zh-rCN/strings_ui_d.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6112368Z brand sweep: manager/src/main/res/values-zh-rCN/strings_workmode.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6112681Z brand sweep: manager/src/main/res/values-zh-rHK/strings.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6112989Z brand sweep: manager/src/main/res/values-zh-rTW/maplesu_modules.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6113312Z brand sweep: manager/src/main/res/values-zh-rTW/maplesu_status.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6113632Z brand sweep: manager/src/main/res/values-zh-rTW/maplesu_strings.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6113947Z brand sweep: manager/src/main/res/values-zh-rTW/strings.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6114283Z set manager/src/main/res/values-zh-rCN/maplesu_about.xml: about_maple_title
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6114670Z set manager/src/main/res/values-zh-rCN/maplesu_about.xml: about_view_advisors
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6115063Z set manager/src/main/res/values-zh-rCN/maplesu_about.xml: about_maple_overview
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6115599Z set manager/src/main/res/values-zh-rCN/maplesu_about.xml: about_maple_developers
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6115988Z set manager/src/main/res/values-zh-rCN/maplesu_advisors.xml: advisors_title
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6116373Z added manager/src/main/java/com/maplesu/core/ui/screen/home/RootDiagnostics.kt
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6116776Z added manager/src/main/java/com/maplesu/core/ui/screen/home/RootDiagnosticsUi.kt
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6117136Z added manager/src/main/res/values/root_diagnostics.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6117533Z added manager/src/main/res/values-zh-rCN/root_diagnostics.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6118162Z patched manager/src/main/java/com/maplesu/core/ui/screen/home/HomeMiuix.kt: insert Miuix Root diagnostics entry
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6119045Z patched manager/src/main/java/com/maplesu/core/ui/screen/home/HomeMaterial.kt: insert Material Root diagnostics entry
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6119807Z red-card hint: manager/src/main/res/values-zh-rCN/home_environment_check.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6120462Z red-card hint: manager/src/main/res/values-zh-rCN/maplesu_litehidden.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6121006Z red-card hint: manager/src/main/res/values/home_environment_check.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6121361Z red-card hint: manager/src/main/res/values/maplesu_litehidden.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6121843Z patched manager/src/main/java/com/maplesu/core/ui/viewmodel/HomeViewModel.kt: HomeViewModel: import diagnostics events
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6122471Z patched manager/src/main/java/com/maplesu/core/ui/viewmodel/HomeViewModel.kt: HomeViewModel: record root probe start
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6123077Z patched manager/src/main/java/com/maplesu/core/ui/viewmodel/HomeViewModel.kt: HomeViewModel: record root probe result
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6123629Z patched manager/src/main/java/dev/maplesu/manager/jailbreak/IrImages.kt: IrImages.HELPER_PATH
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6124149Z patched client/src/main/java/dev/maplesu/client/CooperativeSuClient.kt: CooperativeSuClient doc brand
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6124691Z patched client/src/main/java/dev/maplesu/client/CooperativeSuClient.kt: CooperativeSuClient defaults
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6125260Z patched manager/src/main/java/dev/maplesu/manager/runtime/NativeSuDiscovery.java: NativeSuDiscovery package/action
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6125889Z patched manager/src/main/java/dev/maplesu/manager/runtime/NativeSuBrokerService.kt: NativeSuBrokerService PEEK_ACTION
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6126534Z patched manager/src/main/java/dev/maplesu/manager/runtime/NativeSuBootstrapReceiver.kt: NativeSuBootstrapReceiver ACTION
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6127206Z patched manager/src/main/java/dev/maplesu/manager/runtime/NativeSuDirectoryProvider.kt: NativeSuDirectoryProvider AUTHORITY
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6127877Z patched manager/src/main/java/dev/maplesu/manager/runtime/authorization/SuperuserControl.kt: SuperuserControl root_directory URI
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6128512Z patched manager/src/main/java/dev/maplesu/manager/runtime/RootRequestClient.kt: RootRequestClient default package
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6129143Z patched manager/src/main/java/dev/maplesu/manager/liteweb/daemon/DaemonManagerUninstall.kt: DaemonManagerUninstall PACKAGE
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6129826Z patched manager/src/main/java/dev/maplesu/manager/liteweb/daemon/DaemonNormalSuperuserPort.kt: DaemonNormalSuperuserPort protected
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6130487Z patched manager/src/main/java/dev/maplesu/manager/liteweb/daemon/DaemonSuperuserPort.kt: DaemonSuperuserPort default
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6131325Z patched manager/src/main/java/dev/maplesu/manager/liteweb/daemon/UltraSdkSuAuthRevoke.kt: UltraSdkSuAuthRevoke defaults (2)
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6131976Z patched manager/src/main/java/dev/maplesu/manager/recovery/RecoveryRestoreService.kt: RecoveryRestoreService default
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6132584Z patched manager/src/main/java/dev/maplesu/manager/workmode/migration/MigrationPaths.kt: MigrationPaths.SELF_PACKAGE
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6133191Z patched manager/src/main/java/dev/maplesu/manager/workmode/superuser/IdentityRules.kt: IdentityRules.MANAGER_PACKAGE
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6133956Z patched manager/src/main/java/dev/maplesu/manager/workmode/service/ModeSwitchRootLaunch.kt: ModeSwitchRootLaunch.PACKAGE
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6134640Z patched manager/src/main/java/dev/maplesu/manager/litehidden/ProductionHiddenModeBackend.kt: ProductionHiddenModeBackend default
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6135288Z patched manager/src/main/java/dev/maplesu/manager/litehidden/HiddenHostPolicy.kt: HiddenHostPolicy self packages
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6135955Z patched manager/src/main/java/dev/maplesu/manager/runtime/authorization/UltraAllowlistMirror.kt: UltraAllowlistMirror protected package
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6136629Z patched manager/src/main/java/dev/maplesu/manager/runtime/ultra/UltraReinstallPolicy.kt: UltraReinstallPolicy package
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6137252Z patched manager/src/main/java/dev/maplesu/manager/recovery/HiddenModeBackends.kt: HiddenModeBackends uninstall package
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6137851Z patched manager/src/main/java/dev/maplesu/manager/liteweb/daemon/LiteWebDaemonMain.kt: LiteWebDaemonMain pm path
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6138533Z patched manager/src/main/java/dev/maplesu/manager/liteweb/daemon/LiteWebDaemonMain.kt: LiteWebDaemonMain pm list
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6139126Z patched manager/src/main/java/dev/maplesu/manager/liteweb/daemon/LiteWebDaemonMain.kt: LiteWebDaemonMain package match
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6139727Z patched manager/src/main/java/dev/maplesu/manager/jailbreak/JailbreakStatus.kt: JailbreakStatus command package
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6140313Z patched manager/src/main/java/dev/maplesu/manager/litehidden/ParasiteScripts.kt: ParasiteScripts base.apk glob
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6141058Z patched manager/src/main/java/dev/maplesu/manager/liteweb/RecoveryWebUiControl.kt: RecoveryWebUiControl base.apk glob
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6141674Z patched manager/src/main/java/dev/maplesu/manager/runtime/ultra/UltraBugreportDiagnostics.kt: UltraBugreport pm path
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6142279Z patched manager/src/main/java/dev/maplesu/manager/runtime/ultra/UltraBugreportDiagnostics.kt: UltraBugreport pm list
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6142935Z patched manager/src/main/java/dev/maplesu/manager/runtime/ultra/UltraBugreportDiagnostics.kt: UltraBugreport resolve-activity
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6143458Z patched consumer/src/main/AndroidManifest.xml: consumer package query
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6143951Z patched third_party/kernelsu/applied/userspace/ksud/src/late_load.rs: late_load handover: am start without force-stop
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6144362Z 32739 applied: 46 changed files.
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6144819Z   · manager/build.gradle.kts
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6145171Z   · manager/src/main/java/com/maplesu/core/ui/component/maple/BrandBanner.kt
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6145645Z   · manager/src/main/java/com/maplesu/core/ui/component/maple/BrandBannerArt.kt
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6146077Z   · manager/src/main/java/com/maplesu/core/ui/screen/about/AboutScreen.kt
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6146476Z   · manager/src/main/java/com/maplesu/core/ui/component/T3Dialogs.kt
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6146850Z   · manager/src/main/res/values-zh-rCN/maplesu_about.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6147190Z   · manager/src/main/res/values-zh-rCN/maplesu_advisors.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6147570Z   · manager/src/main/java/com/maplesu/core/ui/screen/home/RootDiagnostics.kt
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6148003Z   · manager/src/main/java/com/maplesu/core/ui/screen/home/RootDiagnosticsUi.kt
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6148370Z   · manager/src/main/res/values/root_diagnostics.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6148693Z   · manager/src/main/res/values-zh-rCN/root_diagnostics.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6149058Z   · manager/src/main/java/com/maplesu/core/ui/screen/home/HomeMiuix.kt
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6149460Z   · manager/src/main/java/com/maplesu/core/ui/screen/home/HomeMaterial.kt
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6149848Z   · manager/src/main/res/values-zh-rCN/home_environment_check.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6150206Z   · manager/src/main/res/values-zh-rCN/maplesu_litehidden.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6150548Z   · manager/src/main/res/values/home_environment_check.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6151002Z   · manager/src/main/res/values/maplesu_litehidden.xml
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6151484Z   · manager/src/main/java/com/maplesu/core/ui/viewmodel/HomeViewModel.kt
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6151878Z   · manager/src/main/java/dev/maplesu/manager/jailbreak/IrImages.kt
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6152254Z   · client/src/main/java/dev/maplesu/client/CooperativeSuClient.kt
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6152656Z   · manager/src/main/java/dev/maplesu/manager/runtime/NativeSuDiscovery.java
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6153091Z   · manager/src/main/java/dev/maplesu/manager/runtime/NativeSuBrokerService.kt
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6153551Z   · manager/src/main/java/dev/maplesu/manager/runtime/NativeSuBootstrapReceiver.kt
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6154016Z   · manager/src/main/java/dev/maplesu/manager/runtime/NativeSuDirectoryProvider.kt
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6154489Z   · manager/src/main/java/dev/maplesu/manager/runtime/authorization/SuperuserControl.kt
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6154937Z   · manager/src/main/java/dev/maplesu/manager/runtime/RootRequestClient.kt
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6155492Z   · manager/src/main/java/dev/maplesu/manager/liteweb/daemon/DaemonManagerUninstall.kt
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6155998Z   · manager/src/main/java/dev/maplesu/manager/liteweb/daemon/DaemonNormalSuperuserPort.kt
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6156483Z   · manager/src/main/java/dev/maplesu/manager/liteweb/daemon/DaemonSuperuserPort.kt
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6156951Z   · manager/src/main/java/dev/maplesu/manager/liteweb/daemon/UltraSdkSuAuthRevoke.kt
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6330106Z patched manager/src/main/java/dev/maplesu/manager/ksu/KsuRootChannel.kt: KsuRootChannel sucompat-first
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6331088Z patched manager/src/main/java/dev/maplesu/manager/ksu/KsuRootChannel.kt: KsuRootChannel lastFailure
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6331942Z patched manager/src/ksu/java/dev/maplesu/manager/ksu/KsuCommandBackend.kt: KsuCommands SUCOMPAT_PATH
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6332465Z patched manager/src/ksu/java/dev/maplesu/manager/ksu/KsuCommandBackend.kt: KsuCommands.suCompat
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6333033Z patched manager/src/main/java/dev/maplesu/manager/runtime/SuRootCandidates.kt: SuRootCandidates SUCOMPAT_PATH
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6333627Z patched manager/src/main/java/dev/maplesu/manager/runtime/SuRootCandidates.kt: SuRootCandidates sucompat candidate
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6334233Z patched manager/src/main/java/dev/maplesu/manager/runtime/SuRootCandidates.kt: SuRootCandidates avoid ksu-su duplicate
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6334856Z patched manager/src/main/java/com/maplesu/core/ui/screen/home/RootDiagnostics.kt: RootDiagnostics imports Ksu channel
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6335429Z patched manager/src/main/java/com/maplesu/core/ui/screen/home/RootDiagnostics.kt: snapshot sucompat fields
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6335948Z patched manager/src/main/java/com/maplesu/core/ui/screen/home/RootDiagnostics.kt: probeSucompat
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6336454Z patched manager/src/main/java/com/maplesu/core/ui/screen/home/RootDiagnostics.kt: call sucompat probe
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6336978Z patched manager/src/main/java/com/maplesu/core/ui/screen/home/RootDiagnostics.kt: snapshot sucompat values
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6337515Z patched manager/src/main/java/com/maplesu/core/ui/screen/home/RootDiagnostics.kt: report sucompat fields
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6338046Z patched manager/src/main/java/com/maplesu/core/ui/screen/home/RootDiagnosticsUi.kt: UI sucompat fields
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6338511Z patched gradle.properties: build and package libmaplesu_ultra_bridge.so
+native	按 32739 完整链打补丁	2026-11-29T06:53:30.6338821Z 32739 root fix applied: 6 changed files.
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0480158Z patched manager/src/main/java/com/maplesu/core/ui/screen/home/AdvisorWall.kt: empty advisor state -> BluefishSU icon
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0481402Z patched manager/src/main/java/com/maplesu/core/ui/component/maple/BrandBannerArt.kt: addOval direction
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0482292Z patched manager/src/main/java/com/maplesu/core/ui/screen/home/RootDiagnostics.kt: seccomp int comparison
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0483189Z patched manager/src/main/java/com/maplesu/core/ui/screen/home/RootDiagnostics.kt: v3 block id Int comparison
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0483753Z patched manager/build.gradle.kts: legacy claim assets allowed (bridge remains real)
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0484484Z patched manager/src/main/java/com/maplesu/core/ui/screen/home/HomeMiuix.kt: combined root entry card
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0484941Z patched manager/src/main/res/values/strings.xml: combined root entry strings
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0485375Z patched manager/src/main/res/values-zh-rCN/strings.xml: combined root entry strings
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0485858Z patched jailbreak-providers/dirtyfrag/adapter/bootstrap.c: native package -> com.blue.whale.mask
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0486508Z patched jailbreak-providers/android/src/main/java/dev/maplesu/manager/jailbreak/DirtyfragAttempt.java: native package -> com.blue.whale.mask
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0487056Z 32739-r3: combined home root entry + native package applied
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0487371Z patched MainNavigationPolicy.kt: limited Home + Settings
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0487675Z patched MainNavigationPolicyTest.kt: limited page bounds
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0488104Z patched MainActivity.kt: two-page limited navigation
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0488386Z patched HomeMiuix: removed Root diagnostics card
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0488660Z patched HomeMaterial: removed Root diagnostics card
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0488932Z patched SettingsScreen.kt: diagnostics parameters
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0489201Z patched SettingsMiuix.kt: Root diagnostics at top
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0489476Z patched SettingsMaterial.kt: Root diagnostics at top
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0489734Z added LimitedBottomBar.kt
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0489982Z 32739-r4: limited Home + Settings, diagnostics moved to Settings
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0490261Z bumped version to 32740/3.22.1-bw
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0490721Z wrote manager/src/main/java/com/maplesu/core/ui/util/ManagerUpdateNotifier.kt
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0491163Z patched HomeViewModel: refreshUpdate -> ManagerUpdateNotifier
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0491531Z 32740 update-push patch done: 32740/3.22.1-bw, notify-once notifier wired
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0491887Z patched EnvironmentProbeDeadline.kt: retryable probe queue
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0492174Z bumped manager version -> 32741/3.22.2-bw
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0493116Z renamed label in manager/src/main/res/values-zh-rCN/root_diagnostics.xml: 复制诊断报告 -> 保存诊断报告
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0493591Z renamed label in manager/src/main/res/values/root_diagnostics.xml: Copy report -> Save report
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0493992Z patched RootDiagnostics.kt: extra device/mount/kernel fields
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0494310Z patched RootDiagnosticsUi.kt: recheck buttons removed (2)
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0494616Z patched RootDiagnostics.kt: per-resume recheck removed
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0494904Z patched RootDiagnostics.kt: save-only report delivery
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0495275Z patched HomeMiuix.kt: KSU-shaped root entry (tap-to-patch + 越狱)
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0495566Z bumped manager version -> 32742/3.22.3-bw
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0495804Z patched: home environment notice card
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0496033Z patched: settings send-log (miuix)
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0496280Z patched: settings send-log (material)
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0496515Z bumped manager version -> 32743/3.22.4-bw
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0496735Z patched: section onSendLog
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0496929Z patched: miuix card call
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0497119Z patched: material card call
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0497316Z patched: miuix card sig
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0497508Z patched: material card sig
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0497708Z patched: miuix send-log button
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0497929Z patched: material send-log button
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0498158Z patched: systemProp helper
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0498354Z patched: extra report fields
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0498550Z patched: nextStep line
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0498747Z patched: settings miuix send-log wiring
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0498994Z patched: settings material send-log wiring
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0499214Z patched: zh title
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0499383Z added zh sendlog string
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0499558Z patched: zh hint
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0499727Z patched: en title
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0499904Z added en sendlog string
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0500225Z patched: en hint
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0500402Z bumped manager version -> 32744/3.22.5-bw
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0500815Z patched: root card checking param + headline
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0501049Z patched: root card call site
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0501273Z skip: HomeMiuix environment notice card (no marker)
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0501566Z dropped: HomeMaterial environment notice card (803 chars)
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0501833Z patched: entry visible while checking
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0502200Z patched: manager/src/main/res/values-zh-rCN/home_environment_check.xml (removed dead re-check tail)
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0502700Z patched: manager/src/main/res/values-zh-rCN/maplesu_litehidden.xml (removed dead re-check tail)
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0503170Z patched: manager/src/main/res/values/home_environment_check.xml (removed dead re-check tail)
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0503619Z patched: manager/src/main/res/values/maplesu_litehidden.xml (removed dead re-check tail)
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0504239Z patched: report section F (avc / seccomp / hook evidence / modules / pstore)
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0504576Z bumped manager version -> 32745/3.22.6-bw
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0504903Z patched: showEnvironmentStatusCard no longer keeps a finished probe on screen
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0505228Z bumped manager version -> 32746/3.22.7-bw
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0505527Z patched: report section G (provider attempt + lite evidence)
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0505807Z patched: ROOT_RETRY_ATTEMPTS 2 -> 1
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0506030Z bumped manager version -> 32747/3.22.8-bw
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0506339Z patched: RootAccessCardMiuix -> SukiSU shape (badge + headline + two buttons)
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0506713Z patched: selinuxStatus via android.os.SELinux + file fallback
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0506998Z bumped manager version -> 32748/3.22.9-bw
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0507251Z patched: SELinux via reflection (no @hide reference)
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0507514Z patched: removed duplicate no-root entry card
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0507764Z bumped manager version -> 32749/3.22.10-bw
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0508013Z 32750: bluefishsu stops shipping self-jailbreak
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0508266Z patched: removed jailbreak button
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0508485Z patched: rewrote root card hint strings
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0508737Z patched: jailbreak dialog block (176 chars removed)
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0508993Z bumped manager version -> 32750/3.22.11-bw
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0509223Z 32751: onboarding brand cleanup + own artwork
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0509476Z patched: intro kt hardcoded title (1 replacements)
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0509733Z patched: zh preview copy (3 replacements)
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0509962Z patched: en preview copy (4 replacements)
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0510227Z patched: art_default.jpg -> 19690 bytes (deep-sea backdrop)
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0510503Z bumped manager version -> 32751/3.22.12-bw
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0510880Z 32752: stop relaying upstream notice, drop no-root wording
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0511143Z patched: t3 call content=null (1)
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0511359Z patched: t3 dialog title (1)
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0511573Z patched: about announcement constants (3)
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0511791Z patched: zh no-root wording (2)
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0511996Z patched: en no-root wording (2)
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0512231Z patched: art_default.jpg -> 55911 bytes (mascot portrait)
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0512496Z patched: default theme identity 7/7
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0512726Z bumped manager version -> 32752/3.22.13-bw
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0512953Z 32753: bluefish theme catalog + 10 presets
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0513179Z patched: theme store source (3)
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0513381Z patched: theme store default (1)
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0513589Z patched: theme store picker (3)
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0513786Z patched: zh catalog string (1)
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0513988Z patched: en catalog string (1)
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0514191Z bumped manager version -> 32753/3.22.14-bw
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0514398Z 32753 done
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0514683Z created: manager/src/main/java/com/maplesu/core/ui/util/ManagerUpdatePrompt.kt (2475 B)
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0515236Z patched: HomeScreen 调用点 (1)
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0515454Z patched: zh 文案 (1)
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0515640Z patched: en 文案 (1)
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0515821Z bumped manager version -> 32754/3.22.15-bw
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0516033Z OK
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0516220Z [1/7] DeviceNameHelper 重写
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0516515Z [2/7] HomeViewModel：设备名初始值与兜底都走 resolveDeviceName()
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0516801Z   命中 deviceName-fallback
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0517010Z   命中 systemInfo-initial
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0517246Z [3/7] SettingsModePolicy：新增 MANAGER_UPDATE
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0517486Z   命中 section-enum
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0517676Z   命中 row-enum
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0517852Z   命中 rows-of
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0518040Z   命中 data-sources-empty
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0518253Z   命中 common-sections
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0518500Z [4/7] SettingsMaterial：加「检查管理器更新」卡（最前）
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0518750Z   命中 material-manager-update
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0519154Z [5/7] SettingsMiuix：加「检查管理器更新」卡（最前）
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0519391Z   命中 miuix-manager-update
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0519600Z [6/7] 字符串
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0519773Z   命中 zh-string
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0519943Z   命中 en-string
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0520117Z [7/7] 版本 bump
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0520294Z   bump 32754/3.22.15-bw -> 32755/3.22.16-bw
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0520446Z 
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0520538Z OK: 32755 补丁全部命中
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0520810Z patched: Routes: CapabilityCenter
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0521026Z patched: MainActivity: entry
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0521226Z patched: policy: section
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0521413Z patched: policy: row
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0521590Z patched: policy: rowsOf
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0521780Z patched: policy: dataSources empty
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0522001Z patched: policy: common sections
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0522217Z patched: state: action field
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0522424Z patched: settings screen: action wiring
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0522659Z patched: material: capability row
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0522891Z patched: miuix: capability row
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0523259Z created: manager/src/main/java/dev/maplesu/manager/capability/CapabilityCenterScreen.kt (10965 B)
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0523797Z created: manager/src/main/java/dev/maplesu/manager/capability/CapabilityCenterViewModel.kt (3361 B)
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0524258Z created: manager/src/main/res/values-zh-rCN/maplesu_capability.xml (1459 B)
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0524626Z created: manager/src/main/res/values/maplesu_capability.xml (1487 B)
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0524913Z bump 32755/3.22.16-bw -> 32756/3.22.17-bw
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0525058Z 
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0525172Z OK: 32756 无 Root 能力中心补丁全部命中
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0525510Z created: manager/src/main/java/dev/maplesu/manager/capability/CapabilityCenterScreen.kt (12487 B)
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0526020Z created: manager/src/main/java/dev/maplesu/manager/capability/CapabilityCenterViewModel.kt (6229 B)
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0526530Z patched: manager/src/main/res/values-zh-rCN/maplesu_capability.xml 体检/展开文案
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0526940Z patched: manager/src/main/res/values/maplesu_capability.xml 体检/展开文案
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0527305Z created: manager/src/main/res/values-zh-rCN/maplesu_install_lock.xml (899 B)
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0527673Z created: manager/src/main/res/values/maplesu_install_lock.xml (939 B)
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0527968Z patched: home state: bootloaderLocked
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0528187Z patched: home vm: bootloaderLocked
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0528412Z patched: home screen: locked install dialog
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0528635Z patched: miuix: locked copy
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0528835Z patched: material: locked title
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0529051Z patched: material: locked summary
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0529259Z bump 32756/3.22.17-bw -> 32757/3.22.18-bw
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0529391Z 
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0529516Z OK: 32757 能力中心 v2 + BL 锁安装降级 全部命中
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0529720Z patched: kbuild: EXPECTED_SIZE2/HASH2
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0529931Z bump 32757/3.22.18-bw -> 32758/3.22.19-bw
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0530076Z 
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0530170Z OK: 32758 认主锚点修复命中
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0530383Z patched: apk_sign: 证书缓冲改动态分配
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0530791Z bump 32758/3.22.19-bw -> 32759/3.22.20-bw
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0530931Z 
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0531033Z OK: 32759 证书长度修复命中
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0531231Z created: 新增 bw_trace.h
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0531423Z patched: apk_sign: include bw_trace.h
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0531645Z patched: throne: include bw_trace.h
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0531895Z patched: apk_sign: 留痕尺寸与上限
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0532123Z patched: apk_sign: 留痕 SHA 结论
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0532355Z patched: apk_sign: 留痕读取/计算失败
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0532579Z patched: apk_sign: 留痕包名/v2/世代
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0532810Z patched: throne: 留痕扫描入口
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0533022Z patched: throne: 留痕候选世代
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0533230Z patched: throne: 留痕 crown 结果
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0533429Z bump 32759/3.22.20-bw -> 32760/3.22.21-bw
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0533574Z 
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0533671Z OK: 32760 认主轨迹留痕命中
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0533876Z patched: throne: 插入 B 轨读取函数
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0534206Z patched: throne: B 轨判定块
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0534408Z patched: Kbuild: BW_ALLOW_CONFIG_CROWN
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0534653Z patched: build_lkm: 读取开关
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0534861Z patched: build_lkm: 透传开关
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0535063Z bump 32760 -> 32761/3.22.22-bw-dev (variant=dev)
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0535227Z 
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0535312Z OK: 32761 B 轨命中
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0535831Z 32739 advisor + compile fixes + combined entry + 32753 theme + 32754 update prompt + 32755 device name/settings + 32756 capability center + 32757 capability v2 + 32758 manager anchor applied
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0727308Z FATAL: expected versionCode = 32739 in manager/build.gradle.kts, got none
+native	按 32739 完整链打补丁	2026-11-29T06:53:31.0768101Z ##[error]Process completed with exit code 1.
+native	失败时打印 jailbreak 与 Gradle 日志	﻿2026-11-29T06:53:31.0857967Z ##[group]Run mkdir -p out
+native	失败时打印 jailbreak 与 Gradle 日志	2026-11-29T06:53:31.0858223Z ^[[36;1mmkdir -p out^[[0m
+native	失败时打印 jailbreak 与 Gradle 日志	2026-11-29T06:53:31.0858407Z ^[[36;1mecho "== java =="^[[0m
+native	失败时打印 jailbreak 与 Gradle 日志	2026-11-29T06:53:31.0858624Z ^[[36;1mjava -version 2>&1 || true^[[0m
+native	失败时打印 jailbreak 与 Gradle 日志	2026-11-29T06:53:31.0858866Z ^[[36;1mecho "== gradle version =="^[[0m
+native	失败时打印 jailbreak 与 Gradle 日志	2026-11-29T06:53:31.0859119Z ^[[36;1m(cd src && ./gradlew --version) 2>&1 | head -30 || true^[[0m
+native	失败时打印 jailbreak 与 Gradle 日志	2026-11-29T06:53:31.0859404Z ^[[36;1mecho "== jailbreakProviders/build.log =="^[[0m
+native	失败时打印 jailbreak 与 Gradle 日志	2026-11-29T06:53:31.0859751Z ^[[36;1mcat src/manager/build/jailbreakProviders/build.log 2>/dev/null || true^[[0m
+native	失败时打印 jailbreak 与 Gradle 日志	2026-11-29T06:53:31.0860093Z ^[[36;1mecho "== jailbreakProviders/build.json =="^[[0m
+native	失败时打印 jailbreak 与 Gradle 日志	2026-11-29T06:53:31.0860431Z ^[[36;1mcat src/manager/build/jailbreakProviders/build.json 2>/dev/null || true^[[0m
+native	失败时打印 jailbreak 与 Gradle 日志	2026-11-29T06:53:31.0860956Z ^[[36;1mecho "== gradle tail =="^[[0m
+native	失败时打印 jailbreak 与 Gradle 日志	2026-11-29T06:53:31.0861207Z ^[[36;1mtail -120 /tmp/gradle.log 2>/dev/null || true^[[0m
+native	失败时打印 jailbreak 与 Gradle 日志	2026-11-29T06:53:31.0861495Z ^[[36;1mcp /tmp/gradle.log out/gradle.log 2>/dev/null || true^[[0m
+native	失败时打印 jailbreak 与 Gradle 日志	2026-11-29T06:53:31.0890016Z shell: /usr/bin/bash -e {0}
+native	失败时打印 jailbreak 与 Gradle 日志	2026-11-29T06:53:31.0890219Z env:
+native	失败时打印 jailbreak 与 Gradle 日志	2026-11-29T06:53:31.0890399Z   KSU_PACKAGE_NAME: com.blue.whale.mask
+native	失败时打印 jailbreak 与 Gradle 日志	2026-11-29T06:53:31.0890781Z   KSU_EXPECTED_SIZE: 1355
+native	失败时打印 jailbreak 与 Gradle 日志	2026-11-29T06:53:31.0891110Z   KSU_EXPECTED_HASH: 863878da8763d51c8316a81bdec40b6f9fdee236ff00db987e09d4a3f0434581
+native	失败时打印 jailbreak 与 Gradle 日志	2026-11-29T06:53:31.0891458Z   DDK_RELEASE: 20260828
+native	失败时打印 jailbreak 与 Gradle 日志	2026-11-29T06:53:31.0891640Z   RUSTUP_TOOLCHAIN: 1.99.1
+native	失败时打印 jailbreak 与 Gradle 日志	2026-11-29T06:53:31.0891834Z   MAPLESU_RUST_TOOLCHAIN: 1.99.1
+native	失败时打印 jailbreak 与 Gradle 日志	2026-11-29T06:53:31.0892039Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+native	失败时打印 jailbreak 与 Gradle 日志	2026-11-29T06:53:31.0892392Z   KMI_MATRIX: android12-5.10 android13-5.15 android14-6.1 android15-6.6 android16-6.12 android17-6.18
+native	失败时打印 jailbreak 与 Gradle 日志	2026-11-29T06:53:31.0892750Z   BW_VARIANT: dev
+native	失败时打印 jailbreak 与 Gradle 日志	2026-11-29T06:53:31.0892922Z   BW_ALLOW_CONFIG_CROWN: 1
+native	失败时打印 jailbreak 与 Gradle 日志	2026-11-29T06:53:31.0893118Z ##[endgroup]
+native	失败时打印 jailbreak 与 Gradle 日志	2026-11-29T06:53:31.0965842Z == java ==
+native	失败时打印 jailbreak 与 Gradle 日志	2026-11-29T06:53:33.9406232Z openjdk version "25.0.5.1" 2026-11-17 LTS
+native	失败时打印 jailbreak 与 Gradle 日志	2026-11-29T06:53:33.9406703Z OpenJDK Runtime Environment Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS)
+native	失败时打印 jailbreak 与 Gradle 日志	2026-11-29T06:53:33.9407288Z OpenJDK 64-Bit Server VM Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS, mixed mode, sharing)
+native	失败时打印 jailbreak 与 Gradle 日志	2026-11-29T06:53:34.0181444Z == gradle version ==
+native	失败时打印 jailbreak 与 Gradle 日志	2026-11-29T06:53:41.4957161Z Fetching distribution.
+native	失败时打印 jailbreak 与 Gradle 日志	2026-11-29T06:53:41.4958686Z Downloading https://services.gradle.org/distributions/gradle-9.8.1-bin.zip
+native	失败时打印 jailbreak 与 Gradle 日志	2026-11-29T06:53:41.4959784Z ..............10%..............20%...............30%..............40%...............50%..............60%...............70%..............80%...............90%..............100%
+native	失败时打印 jailbreak 与 Gradle 日志	2026-11-29T06:53:41.4960856Z WARNING: A restricted method in java.lang.System has been called
+native	失败时打印 jailbreak 与 Gradle 日志	2026-11-29T06:53:41.4967386Z WARNING: java.lang.System::load has been called by net.rubygrapefruit.platform.internal.NativeLibraryLoader in an unnamed module (file:/home/runner/.gradle/wrapper/dists/gradle-9.8.1-bin/a2l6ltp3k1vth6lwipzm5p2jp/gradle-9.8.1/lib/native-platform-0.22-milestone-29.jar)
+native	失败时打印 jailbreak 与 Gradle 日志	2026-11-29T06:53:41.4970046Z WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+native	失败时打印 jailbreak 与 Gradle 日志	2026-11-29T06:53:41.4971035Z WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+native	失败时打印 jailbreak 与 Gradle 日志	2026-11-29T06:53:41.4971632Z 
+native	失败时打印 jailbreak 与 Gradle 日志	2026-11-29T06:53:41.4971696Z 
+native	失败时打印 jailbreak 与 Gradle 日志	2026-11-29T06:53:41.4980890Z Welcome to Gradle 9.8.1!
+native	失败时打印 jailbreak 与 Gradle 日志	2026-11-29T06:53:41.4981072Z 
+native	失败时打印 jailbreak 与 Gradle 日志	2026-11-29T06:53:41.4981182Z Here are the highlights of this release:
+native	失败时打印 jailbreak 与 Gradle 日志	2026-11-29T06:53:41.4981411Z  - Java 27 support
+native	失败时打印 jailbreak 与 Gradle 日志	2026-11-29T06:53:41.4981600Z  - Maven mirror settings reuse
+native	失败时打印 jailbreak 与 Gradle 日志	2026-11-29T06:53:41.4981821Z  - Linked problem locations in build output
+native	失败时打印 jailbreak 与 Gradle 日志	2026-11-29T06:53:41.4981983Z 
+native	失败时打印 jailbreak 与 Gradle 日志	2026-11-29T06:53:41.4982140Z For more details see https://docs.gradle.org/9.8.1/release-notes.html
+native	失败时打印 jailbreak 与 Gradle 日志	2026-11-29T06:53:41.4982366Z 
+native	失败时打印 jailbreak 与 Gradle 日志	2026-11-29T06:53:41.4982369Z 
+native	失败时打印 jailbreak 与 Gradle 日志	2026-11-29T06:53:41.4982486Z ------------------------------------------------------------
+native	失败时打印 jailbreak 与 Gradle 日志	2026-11-29T06:53:41.4982722Z Gradle 9.8.1
+native	失败时打印 jailbreak 与 Gradle 日志	2026-11-29T06:53:41.4982917Z ------------------------------------------------------------
+native	失败时打印 jailbreak 与 Gradle 日志	2026-11-29T06:53:41.4983080Z 
+native	失败时打印 jailbreak 与 Gradle 日志	2026-11-29T06:53:41.4983167Z Build time:    2026-10-07 16:57:46 UTC
+native	失败时打印 jailbreak 与 Gradle 日志	2026-11-29T06:53:41.4983796Z Revision:      39daf39feb60a18b1b6ddccde53366522fef516f
+native	失败时打印 jailbreak 与 Gradle 日志	2026-11-29T06:53:41.4983975Z 
+native	失败时打印 jailbreak 与 Gradle 日志	2026-11-29T06:53:41.4984040Z Kotlin:        2.4.10
+native	失败时打印 jailbreak 与 Gradle 日志	2026-11-29T06:53:41.4984220Z Groovy:        4.0.33
+native	失败时打印 jailbreak 与 Gradle 日志	2026-11-29T06:53:41.4984438Z Ant:           Apache Ant(TM) version 1.10.17 compiled on April 6 2026
+native	失败时打印 jailbreak 与 Gradle 日志	2026-11-29T06:53:41.4984749Z Launcher JVM:  25.0.5.1 (Eclipse Adoptium 25.0.5.1+2-LTS)
+native	失败时打印 jailbreak 与 Gradle 日志	2026-11-29T06:53:41.5074954Z == jailbreakProviders/build.log ==
+native	失败时打印 jailbreak 与 Gradle 日志	2026-11-29T06:53:41.5105096Z == jailbreakProviders/build.json ==
+native	失败时打印 jailbreak 与 Gradle 日志	2026-11-29T06:53:41.5132935Z == gradle tail ==
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	﻿2026-11-29T06:53:41.5212840Z ##[group]Run set -euo pipefail
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T06:53:41.5213156Z ^[[36;1mset -euo pipefail^[[0m
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T06:53:41.5213355Z ^[[36;1mmkdir -p out^[[0m
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T06:53:41.5213669Z ^[[36;1mAPK=$(ls src/manager/build/outputs/apk/release/*.apk 2>/dev/null | head -1 || true)^[[0m
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T06:53:41.5214060Z ^[[36;1mif [ -z "$APK" ]; then echo "没有产物，跳过回执"; exit 0; fi^[[0m
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T06:53:41.5214307Z ^[[36;1mcp "$APK" out/^[[0m
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T06:53:41.5214594Z ^[[36;1mpython3 tools/bluewhale_receipt.py "$APK" -o out/build-receipt.json^[[0m
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T06:53:41.5214916Z ^[[36;1mpython3 - "$APK" "32739" <<'PY'^[[0m
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T06:53:41.5215170Z ^[[36;1mimport json, sys, zipfile, hashlib^[[0m
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T06:53:41.5215413Z ^[[36;1mapk_path = sys.argv[1]^[[0m
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T06:53:41.5215643Z ^[[36;1mrequested_target = sys.argv[2] or "32737"^[[0m
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T06:53:41.5215878Z ^[[36;1mexpected = {^[[0m
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T06:53:41.5216063Z ^[[36;1m    "32737": (32737, "3.20.1-bw"),^[[0m
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T06:53:41.5216275Z ^[[36;1m    "32738": (32738, "3.21.0-bw"),^[[0m
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T06:53:41.5216517Z ^[[36;1m    "32739": (32739, "3.22.0-bw"),^[[0m
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T06:53:41.5216728Z ^[[36;1m}.get(requested_target)^[[0m
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T06:53:41.5216932Z ^[[36;1mif expected is None:^[[0m
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T06:53:41.5217222Z ^[[36;1m    raise SystemExit(f"FATAL: unsupported target {requested_target}")^[[0m
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T06:53:41.5217572Z ^[[36;1mreceipt = json.load(open("out/build-receipt.json"))^[[0m
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T06:53:41.5217839Z ^[[36;1mnative = receipt["native"]^[[0m
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T06:53:41.5218234Z ^[[36;1mrequired = ["android12-5.10", "android13-5.15", "android14-6.1", "android15-6.6", "android16-6.12", "android17-6.18"]^[[0m
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T06:53:41.5218825Z ^[[36;1mso_old = native.get("soOldPackageCount", 0)^[[0m
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T06:53:41.5219071Z ^[[36;1mrows = native["kmis"]^[[0m
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T06:53:41.5219389Z ^[[36;1mbad = [row for row in rows if row["oldPackageCount"] > 0 or row["newPackageCount"] == 0]^[[0m
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T06:53:41.5219804Z ^[[36;1midentity_ok = (receipt.get("packageName") == "com.blue.whale.mask"^[[0m
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T06:53:41.5220150Z ^[[36;1m               and receipt.get("versionCode") == expected[0]^[[0m
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T06:53:41.5220458Z ^[[36;1m               and receipt.get("versionName") == expected[1])^[[0m
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T06:53:41.5221161Z ^[[36;1mprint(f"identity={identity_ok} coverageOk={native['coverageOk']} soOldPackageCount={so_old} 主KO异常={len(bad)}")^[[0m
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T06:53:41.5221698Z ^[[36;1mprovider = json.load(open("src/manager/build/jailbreakProviders/build.json"))^[[0m
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T06:53:41.5222053Z ^[[36;1mif provider.get("exitCode") != 0:^[[0m
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T06:53:41.5222321Z ^[[36;1m    raise SystemExit("FATAL: jailbreak provider 非零退出")^[[0m
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T06:53:41.5222618Z ^[[36;1mwith zipfile.ZipFile(apk_path) as apk:^[[0m
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T06:53:41.5222921Z ^[[36;1m    bridge = apk.read("lib/arm64-v8a/libmaplesu_ultra_bridge.so")^[[0m
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T06:53:41.5223208Z ^[[36;1m    if len(bridge) < 1024:^[[0m
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T06:53:41.5223500Z ^[[36;1m        raise SystemExit("FATAL: Ultra bridge missing or empty in APK")^[[0m
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T06:53:41.5223927Z ^[[36;1m    print(f"Ultra bridge: {len(bridge)} bytes SHA256={hashlib.sha256(bridge).hexdigest()}")^[[0m
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T06:53:41.5224272Z ^[[36;1m    for kmi in required:^[[0m
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T06:53:41.5224522Z ^[[36;1m        path = f"assets/maplesu/l3/{kmi}/maplesu_l3.ko"^[[0m
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T06:53:41.5224825Z ^[[36;1m        actual = hashlib.sha256(apk.read(path)).hexdigest()^[[0m
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T06:53:41.5225112Z ^[[36;1m        module = provider["l3"]["modules"][kmi]^[[0m
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T06:53:41.5225381Z ^[[36;1m        gate_ok = module["gateResult"]["ok"] is True^[[0m
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T06:53:41.5225687Z ^[[36;1m        print(f"L3 {kmi}: gate={gate_ok} packagedSha256={actual}")^[[0m
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T06:53:41.5226004Z ^[[36;1m        if not gate_ok or module["sha256"] != actual:^[[0m
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T06:53:41.5226290Z ^[[36;1m            raise SystemExit(f"FATAL: {kmi} L3 门禁或入包哈希不一致")^[[0m
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T06:53:41.5226612Z ^[[36;1mif not identity_ok or not native["coverageOk"] or so_old or bad:^[[0m
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T06:53:41.5226955Z ^[[36;1m    print("FATAL: native 身份、六 KMI 覆盖或包名门禁未通过", file=sys.stderr)^[[0m
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T06:53:41.5227398Z ^[[36;1m    sys.exit(1)^[[0m
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T06:53:41.5227579Z ^[[36;1mPY^[[0m
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T06:53:41.5227774Z ^[[36;1m(cd out && sha256sum *.apk > SHA256SUMS.txt)^[[0m
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T06:53:41.5228027Z ^[[36;1mhead -40 out/build-receipt.json^[[0m
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T06:53:41.5257445Z shell: /usr/bin/bash -e {0}
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T06:53:41.5257662Z env:
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T06:53:41.5257845Z   KSU_PACKAGE_NAME: com.blue.whale.mask
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T06:53:41.5258080Z   KSU_EXPECTED_SIZE: 1355
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T06:53:41.5258391Z   KSU_EXPECTED_HASH: 863878da8763d51c8316a81bdec40b6f9fdee236ff00db987e09d4a3f0434581
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T06:53:41.5258751Z   DDK_RELEASE: 20260828
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T06:53:41.5258939Z   RUSTUP_TOOLCHAIN: 1.99.1
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T06:53:41.5259130Z   MAPLESU_RUST_TOOLCHAIN: 1.99.1
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T06:53:41.5259337Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T06:53:41.5259697Z   KMI_MATRIX: android12-5.10 android13-5.15 android14-6.1 android15-6.6 android16-6.12 android17-6.18
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T06:53:41.5260059Z   BW_VARIANT: dev
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T06:53:41.5260246Z   BW_ALLOW_CONFIG_CROWN: 1
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T06:53:41.5260444Z ##[endgroup]
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T06:53:41.5371663Z 没有产物，跳过回执
+native	上传产物与回执	﻿2026-11-29T06:53:41.5421040Z ##[group]Run actions/upload-artifact@v4
+native	上传产物与回执	2026-11-29T06:53:41.5421302Z with:
+native	上传产物与回执	2026-11-29T06:53:41.5421490Z   name: bluewhale-native-59
+native	上传产物与回执	2026-11-29T06:53:41.5422105Z   path: out/
+native	上传产物与回执	/tmp/payload-gate.log
+native	上传产物与回执	/tmp/userland.log
+native	上传产物与回执	/tmp/jni.log
+native	上传产物与回执	src/manager/build/jailbreakProviders/build.log
+native	上传产物与回执	src/manager/build/jailbreakProviders/build.json
+native	上传产物与回执	src/third_party/kernelsu/lkm/*.log
+native	上传产物与回执	
+native	上传产物与回执	2026-11-29T06:53:41.5422736Z   if-no-files-found: warn
+native	上传产物与回执	2026-11-29T06:53:41.5423096Z   retention-days: 14
+native	上传产物与回执	2026-11-29T06:53:41.5423278Z   compression-level: 6
+native	上传产物与回执	2026-11-29T06:53:41.5423461Z   overwrite: false
+native	上传产物与回执	2026-11-29T06:53:41.5423639Z   include-hidden-files: false
+native	上传产物与回执	2026-11-29T06:53:41.5423835Z env:
+native	上传产物与回执	2026-11-29T06:53:41.5424005Z   KSU_PACKAGE_NAME: com.blue.whale.mask
+native	上传产物与回执	2026-11-29T06:53:41.5424225Z   KSU_EXPECTED_SIZE: 1355
+native	上传产物与回执	2026-11-29T06:53:41.5424534Z   KSU_EXPECTED_HASH: 863878da8763d51c8316a81bdec40b6f9fdee236ff00db987e09d4a3f0434581
+native	上传产物与回执	2026-11-29T06:53:41.5424863Z   DDK_RELEASE: 20260828
+native	上传产物与回执	2026-11-29T06:53:41.5425051Z   RUSTUP_TOOLCHAIN: 1.99.1
+native	上传产物与回执	2026-11-29T06:53:41.5425277Z   MAPLESU_RUST_TOOLCHAIN: 1.99.1
+native	上传产物与回执	2026-11-29T06:53:41.5425481Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+native	上传产物与回执	2026-11-29T06:53:41.5425840Z   KMI_MATRIX: android12-5.10 android13-5.15 android14-6.1 android15-6.6 android16-6.12 android17-6.18
+native	上传产物与回执	2026-11-29T06:53:41.5426192Z   BW_VARIANT: dev
+native	上传产物与回执	2026-11-29T06:53:41.5426365Z   BW_ALLOW_CONFIG_CROWN: 1
+native	上传产物与回执	2026-11-29T06:53:41.5426545Z ##[endgroup]
+native	上传产物与回执	2026-11-29T06:53:41.6864613Z (node:2334) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+native	上传产物与回执	2026-11-29T06:53:41.6865250Z (Use `node --trace-deprecation ...` to show where the warning was created)
+native	上传产物与回执	2026-11-29T06:53:41.6960926Z Multiple search paths detected. Calculating the least common ancestor of all paths
+native	上传产物与回执	2026-11-29T06:53:41.6963556Z The least common ancestor is /. This will be the root directory of the artifact
+native	上传产物与回执	2026-11-29T06:53:41.6977220Z ##[warning]No files were found with the provided path: out/
+native	上传产物与回执	/tmp/payload-gate.log
+native	上传产物与回执	/tmp/userland.log
+native	上传产物与回执	/tmp/jni.log
+native	上传产物与回执	src/manager/build/jailbreakProviders/build.log
+native	上传产物与回执	src/manager/build/jailbreakProviders/build.json
+native	上传产物与回执	src/third_party/kernelsu/lkm/*.log. No artifacts will be uploaded.
+native	Post 取本仓库	﻿2026-11-29T06:53:41.7361865Z Post job cleanup.
+native	Post 取本仓库	2026-11-29T06:53:41.8054260Z [command]/usr/bin/git version
+native	Post 取本仓库	2026-11-29T06:53:41.8093021Z git version 2.56.1
+native	Post 取本仓库	2026-11-29T06:53:41.8126296Z Temporarily overriding HOME='/home/runner/work/_temp/1cff4af4-a582-4fc9-bd45-a151a3d871cc' before making global git config changes
+native	Post 取本仓库	2026-11-29T06:53:41.8127602Z Adding repository directory to the temporary git global config as a safe directory
+native	Post 取本仓库	2026-11-29T06:53:41.8131859Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/bluewhale-maplesu/bluewhale-maplesu
+native	Post 取本仓库	2026-11-29T06:53:41.8174618Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+native	Post 取本仓库	2026-11-29T06:53:41.8209637Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+native	Post 取本仓库	2026-11-29T06:53:41.8515747Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+native	Post 取本仓库	2026-11-29T06:53:41.8544565Z http.https://github.com/.extraheader
+native	Post 取本仓库	2026-11-29T06:53:41.8555869Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+native	Post 取本仓库	2026-11-29T06:53:41.8647425Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+native	Post 取本仓库	2026-11-29T06:53:41.8935220Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+native	Post 取本仓库	2026-11-29T06:53:41.8976235Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+native	Complete job	﻿2026-11-29T06:53:41.9374784Z Cleaning up orphan processes
+native	Complete job	2026-11-29T06:53:41.9735907Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
