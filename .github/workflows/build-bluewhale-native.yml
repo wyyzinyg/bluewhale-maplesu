@@ -281,8 +281,8 @@ jobs:
         run: |
           set -euo pipefail
           G=src/manager/build.gradle.kts
-          grep -q 'versionCode = 32764' "$G" || { echo "FATAL: versionCode 不是 32764"; exit 1; }
-          grep -q 'versionName = "3.22.25-bw"' "$G" || { echo "FATAL: versionName 不是 3.22.25-bw"; exit 1; }
+          grep -q 'versionCode = 32765' "$G" || { echo "FATAL: versionCode 不是 32765"; exit 1; }
+          grep -q 'versionName = "3.22.26-bw"' "$G" || { echo "FATAL: versionName 不是 3.22.26-bw"; exit 1; }
           ID=src/manager/src/main/java/dev/maplesu/manager/identity/BluefishIdentity.kt
           grep -q 'PACKAGE_NAME = "com.blue.whale.mask"' "$ID" || { echo "FATAL: PACKAGE_NAME 常量不符"; exit 1; }
           grep -q 'CERT_DER_LEN = 1355' "$ID" || { echo "FATAL: CERT_DER_LEN 常量不符"; exit 1; }
@@ -295,6 +295,15 @@ jobs:
           grep -q '已认主且 SU 可用' "$D" || { echo "FATAL: 结论缺 USABLE 正向文案"; exit 1; }
           grep -q 'config_crown' src/third_party/kernelsu/applied/kernel/manager/throne_tracker.c || { echo "FATAL: B 轨 config_crown 未在 throne 中"; exit 1; }
           grep -q 'bw_trace(' src/third_party/kernelsu/applied/kernel/manager/throne_tracker.c || { echo "FATAL: throne 无 bw_trace 留痕"; exit 1; }
+          SA=src/manager/src/main/java/dev/maplesu/manager/jailbreak/ShizukuAccess.kt
+          grep -q 'checkSelfPermission()' "$SA" || { echo "FATAL: ShizukuAccess 无真实事务 checkSelfPermission"; exit 1; }
+          grep -q 'Shizuku.getVersion()' "$SA" || { echo "FATAL: ShizukuAccess 无第二次事务 getVersion"; exit 1; }
+          grep -q 'permission_rpc_failed' "$SA" || { echo "FATAL: ShizukuAccess 无失败原因留痕"; exit 1; }
+          grep -q 'serverProcessVisible' "$SA" || { echo "FATAL: ShizukuAccess 无进程旁证（非判据）"; exit 1; }
+          CS=src/manager/src/main/java/dev/maplesu/manager/capability/CapabilityCenterScreen.kt
+          grep -q 'delay(1_000)' "$CS" || { echo "FATAL: 能力页无 1 秒复检"; exit 1; }
+          CV=src/manager/src/main/java/dev/maplesu/manager/capability/CapabilityCenterViewModel.kt
+          grep -q 'ShizukuAccess.probe()' "$CV" || { echo "FATAL: 体检未走 probe"; exit 1; }
           echo "静态门禁通过：32763 / 常量 / 诊断接线 / 首页徽标 / 内核留痕"
           # 上游 test 源集本身编不过（PairedStartupPolicyTest / ModeSwitchViewModelTest 等
           # 与当前 API 漂移），无法作为门禁；身份断言改由静态计数 + 实机诊断六行兜底。
@@ -418,7 +427,7 @@ jobs:
           expected = {
               "32737": (32737, "3.20.1-bw"),
               "32738": (32738, "3.21.0-bw"),
-              "32739": (32764, "3.22.25-bw"),
+              "32739": (32765, "3.22.26-bw"),
           }.get(requested_target)
           if expected is None:
               raise SystemExit(f"FATAL: unsupported target {requested_target}")

@@ -308,6 +308,14 @@ def patch_32764_conclusion() -> None:
     )
 
 
+def patch_32765_shizuku_probe() -> None:
+    import runpy
+    runpy.run_path(
+        str(Path(__file__).resolve().parent / "patch_bluewhale_32765_shizuku_probe.py"),
+        run_name="__main__",
+    )
+
+
 def main() -> int:
     patch_advisor(ROOT)
     patch_brand(ROOT)
@@ -342,6 +350,7 @@ def main() -> int:
     patch_32762_identity()
     patch_32763_identity_ui()
     patch_32764_conclusion()
+    patch_32765_shizuku_probe()
     print("32739 advisor + compile fixes + combined entry + 32753 theme + 32754 update prompt + 32755 device name/settings + 32756 capability center + 32757 capability v2 + 32758 manager anchor applied")
     return 0
 
