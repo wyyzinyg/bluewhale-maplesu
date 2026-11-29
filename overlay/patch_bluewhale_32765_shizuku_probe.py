@@ -31,6 +31,9 @@ GRADLE = "manager/build.gradle.kts"
 ACCESS_SRC = '''package dev.maplesu.manager.jailbreak
 
 import android.content.pm.PackageManager
+import android.os.Binder
+import android.os.Parcel
+import android.os.RemoteException
 import rikka.shizuku.Shizuku
 
 /**
@@ -42,8 +45,10 @@ import rikka.shizuku.Shizuku
  * 现在的判据：
  *  1. pingBinder() 必须为真（必要条件；它只证明管理器 Provider 进程还在）；
  *  2. `checkSelfPermission()` 必须真实回到一个整数（binder 事务）；
- *  3. 决定性证据：`Shizuku.newProcess("sh -c exit 0")` 必须成功（或抛 SecurityException，
- *     说明服务活着但不给授权）；抛 DeadObject/其它异常一律判「未连接」。
+ *  3. 决定性证据：`Shizuku.transactRemote()` 向服务端发一次真实 binder 事务
+ *     （`newProcess` 在 13.1.5 里是 private，编译不过，改走公开的 transactRemote）。
+ *     事务成功、或服务端回 SecurityException（活着但不给权限）都算活；
+ *     抛 DeadObject/RemoteException/「binder haven't been received」一律判「未连接」。
  * 原因码写进 State.reason，诊断报告原样带出，便于事后定位。
  */
 internal object ShizukuAccess {
@@ -73,13 +78,30 @@ internal object ShizukuAccess {
         // 决定性证据：起一个空 shell（服务端真实 newProcess）。进程死亡必抛 DeadObjectException，
         // 未授权则抛 SecurityException（说明服务还在，只是不给我们用）。两者可区分。
         val handshake = try {
-            val proc = Shizuku.newProcess(arrayOf("sh", "-c", "exit 0"), null, null)
-            runCatching { proc.destroy() }
-            "shell_handshake_ok"
+            val data = Parcel.obtain()
+            val reply = Parcel.obtain()
+            try {
+                data.writeInterfaceToken("moe.shizuku.server.IShizukuService")
+                data.writeStrongBinder(Binder())
+                data.writeInt(0)
+                data.writeInt(0)
+                Shizuku.transactRemote(data, reply, 0)
+                "remote_transact_ok"
+            } finally {
+                reply.recycle()
+                data.recycle()
+            }
         } catch (t: SecurityException) {
-            "shell_handshake_denied"
+            "remote_transact_denied"
         } catch (t: Throwable) {
-            return State(false, false, "shell_rpc_failed:" + t::class.java.simpleName)
+            var cause: Throwable? = t
+            while (cause != null) {
+                if (cause is RemoteException || cause is IllegalStateException) {
+                    return State(false, false, "remote_transact_dead:" + t::class.java.simpleName)
+                }
+                cause = cause.cause
+            }
+            "remote_transact_unknown:" + t::class.java.simpleName
         }
 
         return State(true, granted, if (granted) handshake + "/granted" else handshake + "/denied")

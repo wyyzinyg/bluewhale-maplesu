@@ -297,7 +297,8 @@ jobs:
           grep -q 'bw_trace(' src/third_party/kernelsu/applied/kernel/manager/throne_tracker.c || { echo "FATAL: throne 无 bw_trace 留痕"; exit 1; }
           SA=src/manager/src/main/java/dev/maplesu/manager/jailbreak/ShizukuAccess.kt
           grep -q 'checkSelfPermission()' "$SA" || { echo "FATAL: ShizukuAccess 无真实事务 checkSelfPermission"; exit 1; }
-          grep -q 'Shizuku.newProcess' "$SA" || { echo "FATAL: ShizukuAccess 无 newProcess 握手"; exit 1; }
+          grep -q 'Shizuku.transactRemote' "$SA" || { echo "FATAL: ShizukuAccess 无 transactRemote 真实事务握手"; exit 1; }
+          ! grep -q 'Shizuku.newProcess(' "$SA" || { echo "FATAL: ShizukuAccess 还在调 13.1.5 的 private newProcess"; exit 1; }
           grep -q 'permission_rpc_failed' "$SA" || { echo "FATAL: ShizukuAccess 无失败原因留痕"; exit 1; }
           grep -q 'probeFast' "$SA" || { echo "FATAL: ShizukuAccess 无超时探测"; exit 1; }
           SM=src/manager/src/main/java/com/maplesu/core/ui/screen/settings/SettingsMaterial.kt
