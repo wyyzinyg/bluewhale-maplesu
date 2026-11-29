@@ -299,7 +299,7 @@ jobs:
           grep -q 'checkSelfPermission()' "$SA" || { echo "FATAL: ShizukuAccess 无真实事务 checkSelfPermission"; exit 1; }
           grep -q 'Shizuku.getVersion()' "$SA" || { echo "FATAL: ShizukuAccess 无第二次事务 getVersion"; exit 1; }
           grep -q 'permission_rpc_failed' "$SA" || { echo "FATAL: ShizukuAccess 无失败原因留痕"; exit 1; }
-          grep -q 'serverProcessVisible' "$SA" || { echo "FATAL: ShizukuAccess 无进程旁证（非判据）"; exit 1; }
+          grep -q 'probeFast' "$SA" || { echo "FATAL: ShizukuAccess 无超时探测"; exit 1; }
           SM=src/manager/src/main/java/com/maplesu/core/ui/screen/settings/SettingsMaterial.kt
           SX=src/manager/src/main/java/com/maplesu/core/ui/screen/settings/SettingsMiuix.kt
           MA=src/manager/src/main/java/com/maplesu/core/ui/MainActivity.kt

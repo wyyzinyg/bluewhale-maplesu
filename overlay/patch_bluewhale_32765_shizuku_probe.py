@@ -85,22 +85,18 @@ internal object ShizukuAccess {
     }
 
     /**
-     * 进程旁证（仅用于诊断展示，绝不作为判据）：
-     * - true：在 /proc 里看到 shizuku_server；
-     * - false：能读其它进程 cmdline 但确实没有；
-     * - null：读不到（Android 11+ 一般禁止跨 uid 读取），此时只能信 binder 事务。
+     * 带超时的探测：binder 事务在服务端卡死时不能拖住调用线程。
+     * 超时一律判「未连接 / probe_timeout」，避免诊断导出线程被挂住。
      */
-    fun serverProcessVisible(): Boolean? {
-        var readable = false
-        val pids = runCatching { java.io.File("/proc").list() }.getOrNull() ?: return null
-        for (pid in pids) {
-            if (pid.toIntOrNull() == null) continue
-            val line = runCatching { java.io.File("/proc/" + pid + "/cmdline").readText() }.getOrNull()
-            if (line == null) continue
-            readable = true
-            if (line.contains("shizuku_server")) return true
+    fun probeFast(timeoutMs: Long = 1_500L): State {
+        var result: State? = null
+        val worker = Thread {
+            result = probe()
         }
-        return if (readable) false else null
+        worker.isDaemon = true
+        worker.start()
+        runCatching { worker.join(timeoutMs) }
+        return result ?: State(false, false, "probe_timeout")
     }
 
     fun requestPermission() {
@@ -290,7 +286,7 @@ CONFIG_UID_TAIL = """    appendLine("config_uid_file=" + runCatching {
     }.getOrDefault("error"))
 """
 
-SHIZUKU_DIAG = '''    val shizukuState = dev.maplesu.manager.jailbreak.ShizukuAccess.probe()
+SHIZUKU_DIAG = '''    val shizukuState = dev.maplesu.manager.jailbreak.ShizukuAccess.probeFast()
     appendLine(
         "shizuku=" + if (shizukuState.running) {
             "alive(real transaction, " + shizukuState.reason + ")"
