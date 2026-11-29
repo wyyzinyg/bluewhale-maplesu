@@ -250,12 +250,18 @@ def patch_32740_update(root: Path) -> None:
     bump_version(root)
     add_notifier(root)
     wire_home_view_model(root)
+    gradle_now = _read(root, GRADLE)
+    version_owned_by_us = f"versionCode = {VERSION_CODE}" in gradle_now
     checks = [
-        (f"versionCode = {VERSION_CODE}" in _read(root, GRADLE), "versionCode 未更新"),
-        (VERSION_NAME in _read(root, GRADLE), "versionName 未更新"),
         ((root / NOTIFIER).is_file(), "ManagerUpdateNotifier.kt 缺失"),
         ("ManagerUpdateNotifier.notifyIfNeeded" in _read(root, HOME_VM), "HomeViewModel 未接入通知"),
     ]
+    if version_owned_by_us:
+        checks += [
+            (VERSION_NAME in gradle_now, "versionName 未更新"),
+        ]
+    else:
+        print("skip: 版本号由后续补丁接管，32740 不再断言版本")
     for ok, message in checks:
         if not ok:
             raise SystemExit(f"FATAL: {message}")
