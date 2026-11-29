@@ -69,6 +69,10 @@ jobs:
       - name: 应用 DSH 32739 源码（排除 workflow）
         run: |
           set -euo pipefail
+          if [ -f overlay/patch_bluewhale_32739.py ] && [ -f tools/verify_ultra_bridge.py ]; then
+            echo "DSH 32739 overlay/tools already in tree; skip patch"
+            exit 0
+          fi
           curl -fsSL -o /tmp/32739-dsh.patch https://aka.doubaocdn.com/s/MmSBQklfMU
           echo "ea8f4d00f7a6088298e4d44646070604d340d7395f17c54b8ffd924c4dc1dc24  /tmp/32739-dsh.patch" | sha256sum -c -
           git apply --whitespace=nowarn --exclude='.github/**' /tmp/32739-dsh.patch
