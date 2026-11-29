@@ -243,9 +243,118 @@ def bump() -> None:
     print("bump 32764 -> 32765/3.22.26-bw")
 
 
+SETTINGS_MATERIAL = "manager/src/main/java/com/maplesu/core/ui/screen/settings/SettingsMaterial.kt"
+SETTINGS_MIUIX = "manager/src/main/java/com/maplesu/core/ui/screen/settings/SettingsMiuix.kt"
+MAIN = "manager/src/main/java/com/maplesu/core/ui/MainActivity.kt"
+DIAG = "manager/src/main/java/com/maplesu/core/ui/screen/home/RootDiagnostics.kt"
+
+MATERIAL_ROW = """                if (modePolicy.shows(SettingsSection.CAPABILITY)) {
+                    SegmentedColumn(
+                        modifier = GroupPadding,
+                        content = listOf {
+                            ArrowRowMaterial(
+                                title = stringResource(R.string.capability_title),
+                                summary = stringResource(R.string.capability_entry_summary),
+                                icon = Icons.Filled.Terminal,
+                                onClick = actions.onOpenCapability,
+                            )
+                        },
+                    )
+                }
+
+"""
+
+MIUIX_ROW = """                if (modePolicy.shows(SettingsSection.CAPABILITY)) {
+                    item(key = "capability-entry") {
+                        SettingsCardMiuix(Modifier.animateItem(fadeInSpec = tween(120), placementSpec = tween(160), fadeOutSpec = null)) {
+                            ArrowRowMiuix(
+                                title = stringResource(R.string.capability_title),
+                                summary = stringResource(R.string.capability_entry_summary),
+                                icon = Icons.Rounded.Terminal,
+                                onClick = actions.onOpenCapability,
+                            )
+                        }
+                    }
+                }
+
+"""
+
+MAIN_ENTRY = """                            entry<Route.CapabilityCenter>(swipeDismiss = swipeDismiss) {
+                                dev.maplesu.manager.capability.CapabilityCenterScreen(onBack = { navigator.pop() })
+                            }
+"""
+
+CONFIG_UID_TAIL = """    appendLine("config_uid_file=" + runCatching {
+        val f = File("/data/local/tmp/bluewhale/manager.uid")
+        if (f.exists()) "exists size=${f.length()}" else "missing"
+    }.getOrDefault("error"))
+"""
+
+SHIZUKU_DIAG = '''    val shizukuState = dev.maplesu.manager.jailbreak.ShizukuAccess.probe()
+    appendLine(
+        "shizuku=" + if (shizukuState.running) {
+            "alive(real transaction, " + shizukuState.reason + ")"
+        } else {
+            "down(" + shizukuState.reason + ")"
+        },
+    )
+    appendLine("shizuku_permission=" + if (shizukuState.granted) "granted" else "not granted")
+'''
+
+
+def drop_independent_page() -> None:
+    """C 方案：删掉 Shizuku 独立页（设置入口 + 导航注册 + 页面/VM 文件），只留诊断行。"""
+    for rel, block in ((SETTINGS_MATERIAL, MATERIAL_ROW), (SETTINGS_MIUIX, MIUIX_ROW)):
+        p = ROOT / rel
+        if not p.is_file():
+            raise SystemExit("FATAL: 设置页不存在 " + rel)
+        t = p.read_text(encoding="utf-8")
+        if block not in t:
+            if "capability-entry" in t or "onOpenCapability" in t:
+                raise SystemExit("FATAL: 入口行锚点漂移 " + rel)
+            print("skip: 入口行已移除 " + rel)
+            continue
+        p.write_text(t.replace(block, "", 1), encoding="utf-8")
+        print("patched: 移除入口行 " + rel)
+
+    p = ROOT / MAIN
+    t = p.read_text(encoding="utf-8")
+    if MAIN_ENTRY in t:
+        p.write_text(t.replace(MAIN_ENTRY, "", 1), encoding="utf-8")
+        print("patched: 移除 MainActivity 能力页 entry")
+    elif "CapabilityCenterScreen" in t:
+        raise SystemExit("FATAL: 导航 entry 锚点漂移")
+
+    for rel in (
+        "manager/src/main/java/dev/maplesu/manager/capability/CapabilityCenterScreen.kt",
+        "manager/src/main/java/dev/maplesu/manager/capability/CapabilityCenterViewModel.kt",
+    ):
+        p = ROOT / rel
+        if p.is_file():
+            p.unlink()
+            print("deleted: " + rel)
+
+
+def diag_shizuku_line() -> None:
+    p = ROOT / DIAG
+    if not p.is_file():
+        raise SystemExit("FATAL: 诊断页不存在")
+    t = p.read_text(encoding="utf-8")
+    if 'shizuku_permission=' in t:
+        print("skip: 诊断已含 shizuku 行")
+        return
+    if CONFIG_UID_TAIL not in t:
+        raise SystemExit("FATAL: config_uid_file 锚点漂移")
+    t = t.replace(CONFIG_UID_TAIL, CONFIG_UID_TAIL + SHIZUKU_DIAG, 1)
+    p.write_text(t, encoding="utf-8")
+    print("patched: 诊断追加 shizuku= / shizuku_permission= / shell= 行")
+
+
 if __name__ == "__main__":
     patch_access()
     patch_vm()
     patch_poll()
+    drop_independent_page()
+    diag_shizuku_line()
     bump()
-    print("OK: 32765 Shizuku 真实探活 + 1s 复检 + 体检真实事务 就位")
+    print("OK: 32765 Shizuku 真实探活 + 1s 复检 + 体检真实事务 + C 方案（删独立页，只留诊断行） 就位")

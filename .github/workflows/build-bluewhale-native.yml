@@ -300,10 +300,16 @@ jobs:
           grep -q 'Shizuku.getVersion()' "$SA" || { echo "FATAL: ShizukuAccess 无第二次事务 getVersion"; exit 1; }
           grep -q 'permission_rpc_failed' "$SA" || { echo "FATAL: ShizukuAccess 无失败原因留痕"; exit 1; }
           grep -q 'serverProcessVisible' "$SA" || { echo "FATAL: ShizukuAccess 无进程旁证（非判据）"; exit 1; }
-          CS=src/manager/src/main/java/dev/maplesu/manager/capability/CapabilityCenterScreen.kt
-          grep -q 'delay(1_000)' "$CS" || { echo "FATAL: 能力页无 1 秒复检"; exit 1; }
-          CV=src/manager/src/main/java/dev/maplesu/manager/capability/CapabilityCenterViewModel.kt
-          grep -q 'ShizukuAccess.probe()' "$CV" || { echo "FATAL: 体检未走 probe"; exit 1; }
+          SM=src/manager/src/main/java/com/maplesu/core/ui/screen/settings/SettingsMaterial.kt
+          SX=src/manager/src/main/java/com/maplesu/core/ui/screen/settings/SettingsMiuix.kt
+          MA=src/manager/src/main/java/com/maplesu/core/ui/MainActivity.kt
+          grep -q 'onOpenCapability' "$SM" && { echo "FATAL: 设置页仍有 Shizuku 入口（material）"; exit 1; }
+          grep -q 'capability-entry' "$SX" && { echo "FATAL: 设置页仍有 Shizuku 入口（miuix）"; exit 1; }
+          grep -q 'CapabilityCenterScreen' "$MA" && { echo "FATAL: MainActivity 仍注册能力页"; exit 1; }
+          test ! -f src/manager/src/main/java/dev/maplesu/manager/capability/CapabilityCenterScreen.kt || { echo "FATAL: 能力页文件未删除"; exit 1; }
+          test ! -f src/manager/src/main/java/dev/maplesu/manager/capability/CapabilityCenterViewModel.kt || { echo "FATAL: 能力页 VM 未删除"; exit 1; }
+          D2=src/manager/src/main/java/com/maplesu/core/ui/screen/home/RootDiagnostics.kt
+          grep -q 'shizuku_permission=' "$D2" || { echo "FATAL: 诊断无 shizuku 行"; exit 1; }
           echo "静态门禁通过：32763 / 常量 / 诊断接线 / 首页徽标 / 内核留痕"
           # 上游 test 源集本身编不过（PairedStartupPolicyTest / ModeSwitchViewModelTest 等
           # 与当前 API 漂移），无法作为门禁；身份断言改由静态计数 + 实机诊断六行兜底。
