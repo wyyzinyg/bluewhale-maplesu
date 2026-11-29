@@ -291,8 +291,8 @@ jobs:
           H=src/manager/src/main/java/com/maplesu/core/ui/screen/home/HomeMiuix.kt
           grep -q 'IdentityLines.export' "$D" || { echo "FATAL: 诊断页未接 identity 六行"; exit 1; }
           grep -q 'IdentityLines.badge' "$H" || { echo "FATAL: 首页未接身份徽标"; exit 1; }
-          grep -q 'config_crown' src/third_party/kernelsu/applied/kernel/throne_tracker.c || { echo "FATAL: B 轨 config_crown 未在 throne 中"; exit 1; }
-          grep -q 'bw_trace(' src/third_party/kernelsu/applied/kernel/throne_tracker.c || { echo "FATAL: throne 无 bw_trace 留痕"; exit 1; }
+          grep -q 'config_crown' src/third_party/kernelsu/applied/kernel/manager/throne_tracker.c || { echo "FATAL: B 轨 config_crown 未在 throne 中"; exit 1; }
+          grep -q 'bw_trace(' src/third_party/kernelsu/applied/kernel/manager/throne_tracker.c || { echo "FATAL: throne 无 bw_trace 留痕"; exit 1; }
           echo "静态门禁通过：32763 / 常量 / 诊断接线 / 首页徽标 / 内核留痕"
           cd src
           ./gradlew --no-daemon --max-workers=2 \
