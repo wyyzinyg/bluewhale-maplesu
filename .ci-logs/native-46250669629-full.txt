@@ -1,0 +1,340 @@
+run=46250669629
+native	Set up job	﻿2026-11-29T10:06:41.8203824Z Current runner version: '2.338.2'
+native	Set up job	2026-11-29T10:06:41.8222978Z ##[group]Runner Image Provisioner
+native	Set up job	2026-11-29T10:06:41.8224019Z Hosted Compute Agent
+native	Set up job	2026-11-29T10:06:41.8224478Z Version: 20261111.635
+native	Set up job	2026-11-29T10:06:41.8224889Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+native	Set up job	2026-11-29T10:06:41.8225372Z Build Date: 2026-11-11T01:49:01Z
+native	Set up job	2026-11-29T10:06:41.8225801Z Worker ID: {8c190f40-e2de-47a7-a73c-52b93d19ba24}
+native	Set up job	2026-11-29T10:06:41.8226223Z Region: westus2
+native	Set up job	2026-11-29T10:06:41.8226590Z Cloud: Azure
+native	Set up job	2026-11-29T10:06:41.8227191Z ##[endgroup]
+native	Set up job	2026-11-29T10:06:41.8228193Z ##[group]Operating System
+native	Set up job	2026-11-29T10:06:41.8228570Z Ubuntu
+native	Set up job	2026-11-29T10:06:41.8228880Z 26.04.1
+native	Set up job	2026-11-29T10:06:41.8229263Z LTS
+native	Set up job	2026-11-29T10:06:41.8229599Z ##[endgroup]
+native	Set up job	2026-11-29T10:06:41.8229946Z ##[group]Runner Image
+native	Set up job	2026-11-29T10:06:41.8230322Z Image: ubuntu-26.04
+native	Set up job	2026-11-29T10:06:41.8230717Z Version: 20261122.9.1
+native	Set up job	2026-11-29T10:06:41.8231357Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261122.9/images/ubuntu/Ubuntu2604-Readme.md
+native	Set up job	2026-11-29T10:06:41.8232417Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261122.9
+native	Set up job	2026-11-29T10:06:41.8232971Z ##[endgroup]
+native	Set up job	2026-11-29T10:06:41.8233707Z ##[group]GITHUB_TOKEN Permissions
+native	Set up job	2026-11-29T10:06:41.8235142Z Contents: write
+native	Set up job	2026-11-29T10:06:41.8235525Z Issues: write
+native	Set up job	2026-11-29T10:06:41.8235904Z Metadata: read
+native	Set up job	2026-11-29T10:06:41.8236233Z ##[endgroup]
+native	Set up job	2026-11-29T10:06:41.8237904Z Secret source: Actions
+native	Set up job	2026-11-29T10:06:41.8238706Z Cache mode: write
+native	Set up job	2026-11-29T10:06:41.8239288Z Prepare workflow directory
+native	Set up job	2026-11-29T10:06:41.8580997Z Prepare all required actions
+native	Set up job	2026-11-29T10:06:41.8618783Z Getting action download info
+native	Set up job	2026-11-29T10:06:42.2036505Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+native	Set up job	2026-11-29T10:06:42.2852212Z Download action repository 'actions/setup-java@v4' (SHA:cf277c60eb25467037889841efdb72551f06f6c3)
+native	Set up job	2026-11-29T10:06:42.6222112Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+native	Set up job	2026-11-29T10:06:42.7652659Z Complete job name: native
+native	取本仓库	﻿2026-11-29T10:06:42.8166521Z ##[group]Run actions/checkout@v4
+native	取本仓库	2026-11-29T10:06:42.8167185Z with:
+native	取本仓库	2026-11-29T10:06:42.8167497Z   repository: wyyzinyg/bluewhale-maplesu
+native	取本仓库	2026-11-29T10:06:42.8169673Z   token: ***
+native	取本仓库	2026-11-29T10:06:42.8169960Z   ssh-strict: true
+native	取本仓库	2026-11-29T10:06:42.8170274Z   ssh-user: git
+native	取本仓库	2026-11-29T10:06:42.8170588Z   persist-credentials: true
+native	取本仓库	2026-11-29T10:06:42.8170942Z   clean: true
+native	取本仓库	2026-11-29T10:06:42.8171275Z   sparse-checkout-cone-mode: true
+native	取本仓库	2026-11-29T10:06:42.8171613Z   fetch-depth: 1
+native	取本仓库	2026-11-29T10:06:42.8171899Z   fetch-tags: false
+native	取本仓库	2026-11-29T10:06:42.8172265Z   show-progress: true
+native	取本仓库	2026-11-29T10:06:42.8172593Z   lfs: false
+native	取本仓库	2026-11-29T10:06:42.8172905Z   submodules: false
+native	取本仓库	2026-11-29T10:06:42.8173206Z   set-safe-directory: true
+native	取本仓库	2026-11-29T10:06:42.8173529Z   allow-unsafe-pr-checkout: false
+native	取本仓库	2026-11-29T10:06:42.8173974Z env:
+native	取本仓库	2026-11-29T10:06:42.8174296Z   KSU_PACKAGE_NAME: com.blue.whale.mask
+native	取本仓库	2026-11-29T10:06:42.8174690Z   KSU_EXPECTED_SIZE: 1355
+native	取本仓库	2026-11-29T10:06:42.8175156Z   KSU_EXPECTED_HASH: 863878da8763d51c8316a81bdec40b6f9fdee236ff00db987e09d4a3f0434581
+native	取本仓库	2026-11-29T10:06:42.8175725Z   DDK_RELEASE: 20260828
+native	取本仓库	2026-11-29T10:06:42.8176047Z   RUSTUP_TOOLCHAIN: 1.99.1
+native	取本仓库	2026-11-29T10:06:42.8176407Z   MAPLESU_RUST_TOOLCHAIN: 1.99.1
+native	取本仓库	2026-11-29T10:06:42.8176804Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+native	取本仓库	2026-11-29T10:06:42.8177501Z   KMI_MATRIX: android12-5.10 android13-5.15 android14-6.1 android15-6.6 android16-6.12 android17-6.18
+native	取本仓库	2026-11-29T10:06:42.8178041Z   BW_VARIANT: dev
+native	取本仓库	2026-11-29T10:06:42.8178350Z   BW_ALLOW_CONFIG_CROWN: 1
+native	取本仓库	2026-11-29T10:06:42.8178689Z ##[endgroup]
+native	取本仓库	2026-11-29T10:06:43.0468986Z Syncing repository: wyyzinyg/bluewhale-maplesu
+native	取本仓库	2026-11-29T10:06:43.0470749Z ##[group]Getting Git version info
+native	取本仓库	2026-11-29T10:06:43.0471457Z Working directory is '/home/runner/work/bluewhale-maplesu/bluewhale-maplesu'
+native	取本仓库	2026-11-29T10:06:43.0472328Z [command]/usr/bin/git version
+native	取本仓库	2026-11-29T10:06:43.0488749Z git version 2.56.1
+native	取本仓库	2026-11-29T10:06:43.0572168Z ##[endgroup]
+native	取本仓库	2026-11-29T10:06:43.0579863Z Temporarily overriding HOME='/home/runner/work/_temp/1d78f2dd-81a1-4475-8c1c-8ab3e9442bd4' before making global git config changes
+native	取本仓库	2026-11-29T10:06:43.0581082Z Adding repository directory to the temporary git global config as a safe directory
+native	取本仓库	2026-11-29T10:06:43.0582171Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/bluewhale-maplesu/bluewhale-maplesu
+native	取本仓库	2026-11-29T10:06:43.0583811Z Deleting the contents of '/home/runner/work/bluewhale-maplesu/bluewhale-maplesu'
+native	取本仓库	2026-11-29T10:06:43.0584958Z ##[group]Initializing the repository
+native	取本仓库	2026-11-29T10:06:43.0588912Z [command]/usr/bin/git init /home/runner/work/bluewhale-maplesu/bluewhale-maplesu
+native	取本仓库	2026-11-29T10:06:43.0698677Z hint: Using 'master' as the name for the initial branch. This default branch name
+native	取本仓库	2026-11-29T10:06:43.0699650Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+native	取本仓库	2026-11-29T10:06:43.0700477Z hint: to use in all of your new repositories, which will suppress this warning,
+native	取本仓库	2026-11-29T10:06:43.0701176Z hint: call:
+native	取本仓库	2026-11-29T10:06:43.0701514Z hint:
+native	取本仓库	2026-11-29T10:06:43.0701986Z hint: 	git config --global init.defaultBranch <name>
+native	取本仓库	2026-11-29T10:06:43.0702525Z hint:
+native	取本仓库	2026-11-29T10:06:43.0703025Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+native	取本仓库	2026-11-29T10:06:43.0703845Z hint: 'development'. The just-created branch can be renamed via this command:
+native	取本仓库	2026-11-29T10:06:43.0704489Z hint:
+native	取本仓库	2026-11-29T10:06:43.0704840Z hint: 	git branch -m <name>
+native	取本仓库	2026-11-29T10:06:43.0705248Z hint:
+native	取本仓库	2026-11-29T10:06:43.0705794Z hint: Disable this message with "git config set advice.defaultBranchName false"
+native	取本仓库	2026-11-29T10:06:43.0708163Z Initialized empty Git repository in /home/runner/work/bluewhale-maplesu/bluewhale-maplesu/.git/
+native	取本仓库	2026-11-29T10:06:43.0717337Z [command]/usr/bin/git remote add origin https://github.com/wyyzinyg/bluewhale-maplesu
+native	取本仓库	2026-11-29T10:06:43.0777047Z ##[endgroup]
+native	取本仓库	2026-11-29T10:06:43.0777879Z ##[group]Disabling automatic garbage collection
+native	取本仓库	2026-11-29T10:06:43.0780097Z [command]/usr/bin/git config --local gc.auto 0
+native	取本仓库	2026-11-29T10:06:43.0839618Z ##[endgroup]
+native	取本仓库	2026-11-29T10:06:43.0840275Z ##[group]Setting up auth
+native	取本仓库	2026-11-29T10:06:43.0840876Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+native	取本仓库	2026-11-29T10:06:43.0865701Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+native	取本仓库	2026-11-29T10:06:43.1303202Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+native	取本仓库	2026-11-29T10:06:43.1334251Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+native	取本仓库	2026-11-29T10:06:43.1557269Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+native	取本仓库	2026-11-29T10:06:43.1586035Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+native	取本仓库	2026-11-29T10:06:43.1804931Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+native	取本仓库	2026-11-29T10:06:43.1838060Z ##[endgroup]
+native	取本仓库	2026-11-29T10:06:43.1838550Z ##[group]Fetching the repository
+native	取本仓库	2026-11-29T10:06:43.1844753Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +30ce9fa8c4b8d69baaa6ec00e3e7b70d1ee43da8:refs/remotes/origin/feat/32739-bluefishsu
+native	取本仓库	2026-11-29T10:06:45.0507129Z From https://github.com/wyyzinyg/bluewhale-maplesu
+native	取本仓库	2026-11-29T10:06:45.0508510Z  * [new ref]         30ce9fa8c4b8d69baaa6ec00e3e7b70d1ee43da8 -> origin/feat/32739-bluefishsu
+native	取本仓库	2026-11-29T10:06:45.0511015Z ##[endgroup]
+native	取本仓库	2026-11-29T10:06:45.0511799Z ##[group]Determining the checkout info
+native	取本仓库	2026-11-29T10:06:45.0512735Z ##[endgroup]
+native	取本仓库	2026-11-29T10:06:45.0517720Z [command]/usr/bin/git sparse-checkout disable
+native	取本仓库	2026-11-29T10:06:45.0570062Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+native	取本仓库	2026-11-29T10:06:45.0603746Z ##[group]Checking out the ref
+native	取本仓库	2026-11-29T10:06:45.0604812Z [command]/usr/bin/git checkout --progress --force -B feat/32739-bluefishsu refs/remotes/origin/feat/32739-bluefishsu
+native	取本仓库	2026-11-29T10:06:45.1895258Z Switched to a new branch 'feat/32739-bluefishsu'
+native	取本仓库	2026-11-29T10:06:45.1898090Z branch 'feat/32739-bluefishsu' set up to track 'origin/feat/32739-bluefishsu'.
+native	取本仓库	2026-11-29T10:06:45.1912129Z ##[endgroup]
+native	取本仓库	2026-11-29T10:06:45.1953977Z [command]/usr/bin/git log -1 --format=%H
+native	取本仓库	2026-11-29T10:06:45.1975588Z 30ce9fa8c4b8d69baaa6ec00e3e7b70d1ee43da8
+native	应用 DSH 32739 源码（排除 workflow）	﻿2026-11-29T10:06:45.2196022Z ##[group]Run set -euo pipefail
+native	应用 DSH 32739 源码（排除 workflow）	2026-11-29T10:06:45.2197197Z ^[[36;1mset -euo pipefail^[[0m
+native	应用 DSH 32739 源码（排除 workflow）	2026-11-29T10:06:45.2198379Z ^[[36;1mcurl -fsSL -o /tmp/32739-dsh.patch https://aka.doubaocdn.com/s/MmSBQklfMU^[[0m
+native	应用 DSH 32739 源码（排除 workflow）	2026-11-29T10:06:45.2200343Z ^[[36;1mecho "ea8f4d00f7a6088298e4d44646070604d340d7395f17c54b8ffd924c4dc1dc24  /tmp/32739-dsh.patch" | sha256sum -c -^[[0m
+native	应用 DSH 32739 源码（排除 workflow）	2026-11-29T10:06:45.2202270Z ^[[36;1mgit apply --whitespace=nowarn --exclude='.github/**' /tmp/32739-dsh.patch^[[0m
+native	应用 DSH 32739 源码（排除 workflow）	2026-11-29T10:06:45.2233711Z shell: /usr/bin/bash -e {0}
+native	应用 DSH 32739 源码（排除 workflow）	2026-11-29T10:06:45.2234440Z env:
+native	应用 DSH 32739 源码（排除 workflow）	2026-11-29T10:06:45.2235053Z   KSU_PACKAGE_NAME: com.blue.whale.mask
+native	应用 DSH 32739 源码（排除 workflow）	2026-11-29T10:06:45.2235869Z   KSU_EXPECTED_SIZE: 1355
+native	应用 DSH 32739 源码（排除 workflow）	2026-11-29T10:06:45.2237165Z   KSU_EXPECTED_HASH: 863878da8763d51c8316a81bdec40b6f9fdee236ff00db987e09d4a3f0434581
+native	应用 DSH 32739 源码（排除 workflow）	2026-11-29T10:06:45.2238363Z   DDK_RELEASE: 20260828
+native	应用 DSH 32739 源码（排除 workflow）	2026-11-29T10:06:45.2239021Z   RUSTUP_TOOLCHAIN: 1.99.1
+native	应用 DSH 32739 源码（排除 workflow）	2026-11-29T10:06:45.2239714Z   MAPLESU_RUST_TOOLCHAIN: 1.99.1
+native	应用 DSH 32739 源码（排除 workflow）	2026-11-29T10:06:45.2240448Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+native	应用 DSH 32739 源码（排除 workflow）	2026-11-29T10:06:45.2241710Z   KMI_MATRIX: android12-5.10 android13-5.15 android14-6.1 android15-6.6 android16-6.12 android17-6.18
+native	应用 DSH 32739 源码（排除 workflow）	2026-11-29T10:06:45.2242964Z   BW_VARIANT: dev
+native	应用 DSH 32739 源码（排除 workflow）	2026-11-29T10:06:45.2243624Z   BW_ALLOW_CONFIG_CROWN: 1
+native	应用 DSH 32739 源码（排除 workflow）	2026-11-29T10:06:45.2244287Z ##[endgroup]
+native	应用 DSH 32739 源码（排除 workflow）	2026-11-29T10:06:47.0881766Z /tmp/32739-dsh.patch: OK
+native	解析目标版本（push 触发读 .ci-trigger/target）	﻿2026-11-29T10:06:47.0952838Z ##[group]Run if [ -f .ci-trigger/target ]; then
+native	解析目标版本（push 触发读 .ci-trigger/target）	2026-11-29T10:06:47.0953121Z ^[[36;1mif [ -f .ci-trigger/target ]; then^[[0m
+native	解析目标版本（push 触发读 .ci-trigger/target）	2026-11-29T10:06:47.0953334Z ^[[36;1m  TARGET=$(tr -d '[:space:]' < .ci-trigger/target)^[[0m
+native	解析目标版本（push 触发读 .ci-trigger/target）	2026-11-29T10:06:47.0953533Z ^[[36;1melse^[[0m
+native	解析目标版本（push 触发读 .ci-trigger/target）	2026-11-29T10:06:47.0953677Z ^[[36;1m  TARGET="32739"^[[0m
+native	解析目标版本（push 触发读 .ci-trigger/target）	2026-11-29T10:06:47.0953829Z ^[[36;1mfi^[[0m
+native	解析目标版本（push 触发读 .ci-trigger/target）	2026-11-29T10:06:47.0953968Z ^[[36;1mcase "$TARGET" in^[[0m
+native	解析目标版本（push 触发读 .ci-trigger/target）	2026-11-29T10:06:47.0954130Z ^[[36;1m  32737|32738|32739) ;;^[[0m
+native	解析目标版本（push 触发读 .ci-trigger/target）	2026-11-29T10:06:47.0954320Z ^[[36;1m  *) echo "FATAL: invalid target=$TARGET"; exit 1 ;;^[[0m
+native	解析目标版本（push 触发读 .ci-trigger/target）	2026-11-29T10:06:47.0954517Z ^[[36;1mesac^[[0m
+native	解析目标版本（push 触发读 .ci-trigger/target）	2026-11-29T10:06:47.0954665Z ^[[36;1mecho "resolved target=$TARGET"^[[0m
+native	解析目标版本（push 触发读 .ci-trigger/target）	2026-11-29T10:06:47.0954863Z ^[[36;1mecho "target=$TARGET" >> "$GITHUB_OUTPUT"^[[0m
+native	解析目标版本（push 触发读 .ci-trigger/target）	2026-11-29T10:06:47.0983449Z shell: /usr/bin/bash -e {0}
+native	解析目标版本（push 触发读 .ci-trigger/target）	2026-11-29T10:06:47.0983628Z env:
+native	解析目标版本（push 触发读 .ci-trigger/target）	2026-11-29T10:06:47.0983814Z   KSU_PACKAGE_NAME: com.blue.whale.mask
+native	解析目标版本（push 触发读 .ci-trigger/target）	2026-11-29T10:06:47.0984010Z   KSU_EXPECTED_SIZE: 1355
+native	解析目标版本（push 触发读 .ci-trigger/target）	2026-11-29T10:06:47.0984247Z   KSU_EXPECTED_HASH: 863878da8763d51c8316a81bdec40b6f9fdee236ff00db987e09d4a3f0434581
+native	解析目标版本（push 触发读 .ci-trigger/target）	2026-11-29T10:06:47.0984533Z   DDK_RELEASE: 20260828
+native	解析目标版本（push 触发读 .ci-trigger/target）	2026-11-29T10:06:47.0984685Z   RUSTUP_TOOLCHAIN: 1.99.1
+native	解析目标版本（push 触发读 .ci-trigger/target）	2026-11-29T10:06:47.0984850Z   MAPLESU_RUST_TOOLCHAIN: 1.99.1
+native	解析目标版本（push 触发读 .ci-trigger/target）	2026-11-29T10:06:47.0985019Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+native	解析目标版本（push 触发读 .ci-trigger/target）	2026-11-29T10:06:47.0985290Z   KMI_MATRIX: android12-5.10 android13-5.15 android14-6.1 android15-6.6 android16-6.12 android17-6.18
+native	解析目标版本（push 触发读 .ci-trigger/target）	2026-11-29T10:06:47.0985567Z   BW_VARIANT: dev
+native	解析目标版本（push 触发读 .ci-trigger/target）	2026-11-29T10:06:47.0985715Z   BW_ALLOW_CONFIG_CROWN: 1
+native	解析目标版本（push 触发读 .ci-trigger/target）	2026-11-29T10:06:47.0985882Z ##[endgroup]
+native	解析目标版本（push 触发读 .ci-trigger/target）	2026-11-29T10:06:47.1057774Z resolved target=32739
+native	取上游 MapleSU 源码	﻿2026-11-29T10:06:47.1099844Z ##[group]Run set -euo pipefail
+native	取上游 MapleSU 源码	2026-11-29T10:06:47.1100071Z ^[[36;1mset -euo pipefail^[[0m
+native	取上游 MapleSU 源码	2026-11-29T10:06:47.1100261Z ^[[36;1mmkdir -p src^[[0m
+native	取上游 MapleSU 源码	2026-11-29T10:06:47.1100487Z ^[[36;1mUPSTREAM_COMMIT=ff3aa44850ea22717fa811a17831155a85f43445^[[0m
+native	取上游 MapleSU 源码	2026-11-29T10:06:47.1100726Z ^[[36;1mecho "upstream commit=$UPSTREAM_COMMIT"^[[0m
+native	取上游 MapleSU 源码	2026-11-29T10:06:47.1101245Z ^[[36;1mcurl -sSL -o /tmp/maplesu.tar.gz "https://codeload.github.com/FengQiuFQ/MapleSU/tar.gz/${UPSTREAM_COMMIT}"^[[0m
+native	取上游 MapleSU 源码	2026-11-29T10:06:47.1101590Z ^[[36;1mtar xzf /tmp/maplesu.tar.gz -C src --strip-components=1^[[0m
+native	取上游 MapleSU 源码	2026-11-29T10:06:47.1101824Z ^[[36;1mecho "上游体积: $(du -sh src | cut -f1)"^[[0m
+native	取上游 MapleSU 源码	2026-11-29T10:06:47.1128918Z shell: /usr/bin/bash -e {0}
+native	取上游 MapleSU 源码	2026-11-29T10:06:47.1129088Z env:
+native	取上游 MapleSU 源码	2026-11-29T10:06:47.1129240Z   KSU_PACKAGE_NAME: com.blue.whale.mask
+native	取上游 MapleSU 源码	2026-11-29T10:06:47.1129419Z   KSU_EXPECTED_SIZE: 1355
+native	取上游 MapleSU 源码	2026-11-29T10:06:47.1129680Z   KSU_EXPECTED_HASH: 863878da8763d51c8316a81bdec40b6f9fdee236ff00db987e09d4a3f0434581
+native	取上游 MapleSU 源码	2026-11-29T10:06:47.1129937Z   DDK_RELEASE: 20260828
+native	取上游 MapleSU 源码	2026-11-29T10:06:47.1130134Z   RUSTUP_TOOLCHAIN: 1.99.1
+native	取上游 MapleSU 源码	2026-11-29T10:06:47.1130298Z   MAPLESU_RUST_TOOLCHAIN: 1.99.1
+native	取上游 MapleSU 源码	2026-11-29T10:06:47.1130466Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+native	取上游 MapleSU 源码	2026-11-29T10:06:47.1130738Z   KMI_MATRIX: android12-5.10 android13-5.15 android14-6.1 android15-6.6 android16-6.12 android17-6.18
+native	取上游 MapleSU 源码	2026-11-29T10:06:47.1131024Z   BW_VARIANT: dev
+native	取上游 MapleSU 源码	2026-11-29T10:06:47.1131172Z   BW_ALLOW_CONFIG_CROWN: 1
+native	取上游 MapleSU 源码	2026-11-29T10:06:47.1131325Z ##[endgroup]
+native	取上游 MapleSU 源码	2026-11-29T10:06:47.1197126Z upstream commit=ff3aa44850ea22717fa811a17831155a85f43445
+native	取上游 MapleSU 源码	2026-11-29T10:07:14.9993436Z ##[error]The operation was canceled.
+native	32763 产物门禁（gen2 资产 / 六 KMI ko 入包）	﻿2026-11-29T10:07:15.0054013Z ##[group]Run set -euo pipefail
+native	32763 产物门禁（gen2 资产 / 六 KMI ko 入包）	2026-11-29T10:07:15.0054217Z ^[[36;1mset -euo pipefail^[[0m
+native	32763 产物门禁（gen2 资产 / 六 KMI ko 入包）	2026-11-29T10:07:15.0054443Z ^[[36;1mAPK=$(ls src/manager/build/outputs/apk/release/*.apk 2>/dev/null | head -1 || true)^[[0m
+native	32763 产物门禁（gen2 资产 / 六 KMI ko 入包）	2026-11-29T10:07:15.0054713Z ^[[36;1mif [ -z "$APK" ]; then echo "无产物，跳过产物门禁"; exit 0; fi^[[0m
+native	32763 产物门禁（gen2 资产 / 六 KMI ko 入包）	2026-11-29T10:07:15.0054896Z ^[[36;1mpython3 - "$APK" <<'PY2'^[[0m
+native	32763 产物门禁（gen2 资产 / 六 KMI ko 入包）	2026-11-29T10:07:15.0055040Z ^[[36;1mimport sys, zipfile^[[0m
+native	32763 产物门禁（gen2 资产 / 六 KMI ko 入包）	2026-11-29T10:07:15.0055176Z ^[[36;1mapk = sys.argv[1]^[[0m
+native	32763 产物门禁（gen2 资产 / 六 KMI ko 入包）	2026-11-29T10:07:15.0055426Z ^[[36;1mkmis = ["android12-5.10","android13-5.15","android14-6.1","android15-6.6","android16-6.12","android17-6.18"]^[[0m
+native	32763 产物门禁（gen2 资产 / 六 KMI ko 入包）	2026-11-29T10:07:15.0055720Z ^[[36;1mwith zipfile.ZipFile(apk) as z:^[[0m
+native	32763 产物门禁（gen2 资产 / 六 KMI ko 入包）	2026-11-29T10:07:15.0055877Z ^[[36;1m    names = z.namelist()^[[0m
+native	32763 产物门禁（gen2 资产 / 六 KMI ko 入包）	2026-11-29T10:07:15.0056044Z ^[[36;1m    if "assets/ksu_manager_gen2" not in names:^[[0m
+native	32763 产物门禁（gen2 资产 / 六 KMI ko 入包）	2026-11-29T10:07:15.0056269Z ^[[36;1m        raise SystemExit("FATAL: APK 缺 assets/ksu_manager_gen2")^[[0m
+native	32763 产物门禁（gen2 资产 / 六 KMI ko 入包）	2026-11-29T10:07:15.0056465Z ^[[36;1m    for kmi in kmis:^[[0m
+native	32763 产物门禁（gen2 资产 / 六 KMI ko 入包）	2026-11-29T10:07:15.0056660Z ^[[36;1m        path = f"assets/maplesu/l3/{kmi}/maplesu_l3.ko"^[[0m
+native	32763 产物门禁（gen2 资产 / 六 KMI ko 入包）	2026-11-29T10:07:15.0056992Z ^[[36;1m        if path not in names:^[[0m
+native	32763 产物门禁（gen2 资产 / 六 KMI ko 入包）	2026-11-29T10:07:15.0057173Z ^[[36;1m            raise SystemExit(f"FATAL: APK 缺 {path}")^[[0m
+native	32763 产物门禁（gen2 资产 / 六 KMI ko 入包）	2026-11-29T10:07:15.0057378Z ^[[36;1m        print(f"ko {kmi}: {len(z.read(path))} B")^[[0m
+native	32763 产物门禁（gen2 资产 / 六 KMI ko 入包）	2026-11-29T10:07:15.0057590Z ^[[36;1mprint("产物门禁通过：gen2 + 六 KMI ko 入包（证书指纹在签名后由发布侧复核）")^[[0m
+native	32763 产物门禁（gen2 资产 / 六 KMI ko 入包）	2026-11-29T10:07:15.0057781Z ^[[36;1mPY2^[[0m
+native	32763 产物门禁（gen2 资产 / 六 KMI ko 入包）	2026-11-29T10:07:15.0083832Z shell: /usr/bin/bash -e {0}
+native	32763 产物门禁（gen2 资产 / 六 KMI ko 入包）	2026-11-29T10:07:15.0083975Z env:
+native	32763 产物门禁（gen2 资产 / 六 KMI ko 入包）	2026-11-29T10:07:15.0084097Z   KSU_PACKAGE_NAME: com.blue.whale.mask
+native	32763 产物门禁（gen2 资产 / 六 KMI ko 入包）	2026-11-29T10:07:15.0084265Z   KSU_EXPECTED_SIZE: 1355
+native	32763 产物门禁（gen2 资产 / 六 KMI ko 入包）	2026-11-29T10:07:15.0084477Z   KSU_EXPECTED_HASH: 863878da8763d51c8316a81bdec40b6f9fdee236ff00db987e09d4a3f0434581
+native	32763 产物门禁（gen2 资产 / 六 KMI ko 入包）	2026-11-29T10:07:15.0084706Z   DDK_RELEASE: 20260828
+native	32763 产物门禁（gen2 资产 / 六 KMI ko 入包）	2026-11-29T10:07:15.0084834Z   RUSTUP_TOOLCHAIN: 1.99.1
+native	32763 产物门禁（gen2 资产 / 六 KMI ko 入包）	2026-11-29T10:07:15.0084966Z   MAPLESU_RUST_TOOLCHAIN: 1.99.1
+native	32763 产物门禁（gen2 资产 / 六 KMI ko 入包）	2026-11-29T10:07:15.0085107Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+native	32763 产物门禁（gen2 资产 / 六 KMI ko 入包）	2026-11-29T10:07:15.0085364Z   KMI_MATRIX: android12-5.10 android13-5.15 android14-6.1 android15-6.6 android16-6.12 android17-6.18
+native	32763 产物门禁（gen2 资产 / 六 KMI ko 入包）	2026-11-29T10:07:15.0085603Z   BW_VARIANT: dev
+native	32763 产物门禁（gen2 资产 / 六 KMI ko 入包）	2026-11-29T10:07:15.0085722Z   BW_ALLOW_CONFIG_CROWN: 1
+native	32763 产物门禁（gen2 资产 / 六 KMI ko 入包）	2026-11-29T10:07:15.0085850Z ##[endgroup]
+native	32763 产物门禁（gen2 资产 / 六 KMI ko 入包）	2026-11-29T10:07:15.0161933Z 无产物，跳过产物门禁
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	﻿2026-11-29T10:07:15.0184786Z ##[group]Run set -euo pipefail
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T10:07:15.0184992Z ^[[36;1mset -euo pipefail^[[0m
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T10:07:15.0185129Z ^[[36;1mmkdir -p out^[[0m
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T10:07:15.0203000Z ^[[36;1mAPK=$(ls src/manager/build/outputs/apk/release/*.apk 2>/dev/null | head -1 || true)^[[0m
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T10:07:15.0203485Z ^[[36;1mif [ -z "$APK" ]; then echo "没有产物，跳过回执"; exit 0; fi^[[0m
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T10:07:15.0203668Z ^[[36;1mcp "$APK" out/^[[0m
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T10:07:15.0203877Z ^[[36;1mpython3 tools/bluewhale_receipt.py "$APK" -o out/build-receipt.json^[[0m
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T10:07:15.0204100Z ^[[36;1mpython3 - "$APK" "32739" <<'PY'^[[0m
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T10:07:15.0204264Z ^[[36;1mimport json, sys, zipfile, hashlib^[[0m
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T10:07:15.0204424Z ^[[36;1mapk_path = sys.argv[1]^[[0m
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T10:07:15.0204590Z ^[[36;1mrequested_target = sys.argv[2] or "32737"^[[0m
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T10:07:15.0204752Z ^[[36;1mexpected = {^[[0m
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T10:07:15.0204881Z ^[[36;1m    "32737": (32737, "3.20.1-bw"),^[[0m
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T10:07:15.0205030Z ^[[36;1m    "32738": (32738, "3.21.0-bw"),^[[0m
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T10:07:15.0205213Z ^[[36;1m    "32739": (32764, "3.22.25-bw"),^[[0m
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T10:07:15.0205363Z ^[[36;1m}.get(requested_target)^[[0m
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T10:07:15.0205507Z ^[[36;1mif expected is None:^[[0m
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T10:07:15.0205709Z ^[[36;1m    raise SystemExit(f"FATAL: unsupported target {requested_target}")^[[0m
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T10:07:15.0205965Z ^[[36;1mreceipt = json.load(open("out/build-receipt.json"))^[[0m
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T10:07:15.0206154Z ^[[36;1mnative = receipt["native"]^[[0m
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T10:07:15.0206428Z ^[[36;1mrequired = ["android12-5.10", "android13-5.15", "android14-6.1", "android15-6.6", "android16-6.12", "android17-6.18"]^[[0m
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T10:07:15.0206739Z ^[[36;1mso_old = native.get("soOldPackageCount", 0)^[[0m
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T10:07:15.0207084Z ^[[36;1mrows = native["kmis"]^[[0m
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T10:07:15.0207307Z ^[[36;1mbad = [row for row in rows if row["oldPackageCount"] > 0 or row["newPackageCount"] == 0]^[[0m
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T10:07:15.0207599Z ^[[36;1midentity_ok = (receipt.get("packageName") == "com.blue.whale.mask"^[[0m
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T10:07:15.0207840Z ^[[36;1m               and receipt.get("versionCode") == expected[0]^[[0m
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T10:07:15.0208052Z ^[[36;1m               and receipt.get("versionName") == expected[1])^[[0m
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T10:07:15.0208389Z ^[[36;1mprint(f"identity={identity_ok} coverageOk={native['coverageOk']} soOldPackageCount={so_old} 主KO异常={len(bad)}")^[[0m
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T10:07:15.0208761Z ^[[36;1mprovider = json.load(open("src/manager/build/jailbreakProviders/build.json"))^[[0m
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T10:07:15.0209000Z ^[[36;1mif provider.get("exitCode") != 0:^[[0m
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T10:07:15.0209190Z ^[[36;1m    raise SystemExit("FATAL: jailbreak provider 非零退出")^[[0m
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T10:07:15.0209403Z ^[[36;1mwith zipfile.ZipFile(apk_path) as apk:^[[0m
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T10:07:15.0209643Z ^[[36;1m    bridge = apk.read("lib/arm64-v8a/libmaplesu_ultra_bridge.so")^[[0m
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T10:07:15.0209851Z ^[[36;1m    if len(bridge) < 1024:^[[0m
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T10:07:15.0210050Z ^[[36;1m        raise SystemExit("FATAL: Ultra bridge missing or empty in APK")^[[0m
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T10:07:15.0210343Z ^[[36;1m    print(f"Ultra bridge: {len(bridge)} bytes SHA256={hashlib.sha256(bridge).hexdigest()}")^[[0m
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T10:07:15.0210591Z ^[[36;1m    for kmi in required:^[[0m
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T10:07:15.0210761Z ^[[36;1m        path = f"assets/maplesu/l3/{kmi}/maplesu_l3.ko"^[[0m
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T10:07:15.0210996Z ^[[36;1m        actual = hashlib.sha256(apk.read(path)).hexdigest()^[[0m
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T10:07:15.0211205Z ^[[36;1m        module = provider["l3"]["modules"][kmi]^[[0m
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T10:07:15.0211406Z ^[[36;1m        gate_ok = module["gateResult"]["ok"] is True^[[0m
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T10:07:15.0211627Z ^[[36;1m        print(f"L3 {kmi}: gate={gate_ok} packagedSha256={actual}")^[[0m
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T10:07:15.0211850Z ^[[36;1m        if not gate_ok or module["sha256"] != actual:^[[0m
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T10:07:15.0212063Z ^[[36;1m            raise SystemExit(f"FATAL: {kmi} L3 门禁或入包哈希不一致")^[[0m
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T10:07:15.0212289Z ^[[36;1mif not identity_ok or not native["coverageOk"] or so_old or bad:^[[0m
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T10:07:15.0212525Z ^[[36;1m    print("FATAL: native 身份、六 KMI 覆盖或包名门禁未通过", file=sys.stderr)^[[0m
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T10:07:15.0212871Z ^[[36;1m    sys.exit(1)^[[0m
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T10:07:15.0212999Z ^[[36;1mPY^[[0m
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T10:07:15.0213137Z ^[[36;1m(cd out && sha256sum *.apk > SHA256SUMS.txt)^[[0m
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T10:07:15.0213311Z ^[[36;1mhead -40 out/build-receipt.json^[[0m
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T10:07:15.0237864Z shell: /usr/bin/bash -e {0}
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T10:07:15.0238012Z env:
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T10:07:15.0238136Z   KSU_PACKAGE_NAME: com.blue.whale.mask
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T10:07:15.0238288Z   KSU_EXPECTED_SIZE: 1355
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T10:07:15.0238500Z   KSU_EXPECTED_HASH: 863878da8763d51c8316a81bdec40b6f9fdee236ff00db987e09d4a3f0434581
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T10:07:15.0238725Z   DDK_RELEASE: 20260828
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T10:07:15.0238853Z   RUSTUP_TOOLCHAIN: 1.99.1
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T10:07:15.0238987Z   MAPLESU_RUST_TOOLCHAIN: 1.99.1
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T10:07:15.0239127Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T10:07:15.0239371Z   KMI_MATRIX: android12-5.10 android13-5.15 android14-6.1 android15-6.6 android16-6.12 android17-6.18
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T10:07:15.0239614Z   BW_VARIANT: dev
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T10:07:15.0239743Z   BW_ALLOW_CONFIG_CROWN: 1
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T10:07:15.0239875Z ##[endgroup]
+native	生成构建回执并执行六 KMI 与 L3 硬门禁	2026-11-29T10:07:15.0328297Z 没有产物，跳过回执
+native	上传产物与回执	﻿2026-11-29T10:07:15.0364173Z ##[group]Run actions/upload-artifact@v4
+native	上传产物与回执	2026-11-29T10:07:15.0364337Z with:
+native	上传产物与回执	2026-11-29T10:07:15.0364466Z   name: bluewhale-native-68
+native	上传产物与回执	2026-11-29T10:07:15.0364891Z   path: out/
+native	上传产物与回执	/tmp/payload-gate.log
+native	上传产物与回执	/tmp/userland.log
+native	上传产物与回执	/tmp/jni.log
+native	上传产物与回执	src/manager/build/jailbreakProviders/build.log
+native	上传产物与回执	src/manager/build/jailbreakProviders/build.json
+native	上传产物与回执	src/third_party/kernelsu/lkm/*.log
+native	上传产物与回执	
+native	上传产物与回执	2026-11-29T10:07:15.0365312Z   if-no-files-found: warn
+native	上传产物与回执	2026-11-29T10:07:15.0365441Z   retention-days: 14
+native	上传产物与回执	2026-11-29T10:07:15.0365562Z   compression-level: 6
+native	上传产物与回执	2026-11-29T10:07:15.0365684Z   overwrite: false
+native	上传产物与回执	2026-11-29T10:07:15.0365805Z   include-hidden-files: false
+native	上传产物与回执	2026-11-29T10:07:15.0365953Z env:
+native	上传产物与回执	2026-11-29T10:07:15.0366067Z   KSU_PACKAGE_NAME: com.blue.whale.mask
+native	上传产物与回执	2026-11-29T10:07:15.0366219Z   KSU_EXPECTED_SIZE: 1355
+native	上传产物与回执	2026-11-29T10:07:15.0366432Z   KSU_EXPECTED_HASH: 863878da8763d51c8316a81bdec40b6f9fdee236ff00db987e09d4a3f0434581
+native	上传产物与回执	2026-11-29T10:07:15.0366659Z   DDK_RELEASE: 20260828
+native	上传产物与回执	2026-11-29T10:07:15.0366785Z   RUSTUP_TOOLCHAIN: 1.99.1
+native	上传产物与回执	2026-11-29T10:07:15.0367256Z   MAPLESU_RUST_TOOLCHAIN: 1.99.1
+native	上传产物与回执	2026-11-29T10:07:15.0367398Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+native	上传产物与回执	2026-11-29T10:07:15.0367673Z   KMI_MATRIX: android12-5.10 android13-5.15 android14-6.1 android15-6.6 android16-6.12 android17-6.18
+native	上传产物与回执	2026-11-29T10:07:15.0367913Z   BW_VARIANT: dev
+native	上传产物与回执	2026-11-29T10:07:15.0368033Z   BW_ALLOW_CONFIG_CROWN: 1
+native	上传产物与回执	2026-11-29T10:07:15.0368160Z ##[endgroup]
+native	上传产物与回执	2026-11-29T10:07:15.1440441Z (node:2707) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+native	上传产物与回执	2026-11-29T10:07:15.1441124Z (Use `node --trace-deprecation ...` to show where the warning was created)
+native	上传产物与回执	2026-11-29T10:07:15.1498661Z Multiple search paths detected. Calculating the least common ancestor of all paths
+native	上传产物与回执	2026-11-29T10:07:15.1501654Z The least common ancestor is /. This will be the root directory of the artifact
+native	上传产物与回执	2026-11-29T10:07:15.1515847Z ##[warning]No files were found with the provided path: out/
+native	上传产物与回执	/tmp/payload-gate.log
+native	上传产物与回执	/tmp/userland.log
+native	上传产物与回执	/tmp/jni.log
+native	上传产物与回执	src/manager/build/jailbreakProviders/build.log
+native	上传产物与回执	src/manager/build/jailbreakProviders/build.json
+native	上传产物与回执	src/third_party/kernelsu/lkm/*.log. No artifacts will be uploaded.
+native	Post 取本仓库	﻿2026-11-29T10:07:15.1700653Z Post job cleanup.
+native	Post 取本仓库	2026-11-29T10:07:15.2272577Z [command]/usr/bin/git version
+native	Post 取本仓库	2026-11-29T10:07:15.2306221Z git version 2.56.1
+native	Post 取本仓库	2026-11-29T10:07:15.2332091Z Temporarily overriding HOME='/home/runner/work/_temp/aaf4d874-54d7-49d4-b112-c065c0d2473b' before making global git config changes
+native	Post 取本仓库	2026-11-29T10:07:15.2332951Z Adding repository directory to the temporary git global config as a safe directory
+native	Post 取本仓库	2026-11-29T10:07:15.2335625Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/bluewhale-maplesu/bluewhale-maplesu
+native	Post 取本仓库	2026-11-29T10:07:15.2375112Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+native	Post 取本仓库	2026-11-29T10:07:15.2407507Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+native	Post 取本仓库	2026-11-29T10:07:15.2677599Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+native	Post 取本仓库	2026-11-29T10:07:15.2704629Z http.https://github.com/.extraheader
+native	Post 取本仓库	2026-11-29T10:07:15.2715020Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+native	Post 取本仓库	2026-11-29T10:07:15.2750357Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+native	Post 取本仓库	2026-11-29T10:07:15.3006148Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+native	Post 取本仓库	2026-11-29T10:07:15.3034486Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+native	Complete job	﻿2026-11-29T10:07:15.3373346Z Cleaning up orphan processes
+native	Complete job	2026-11-29T10:07:15.3564336Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
