@@ -25,12 +25,20 @@ on:
           - "32738"
           - "32739"
         default: "32739"
+      variant:
+        description: "构建变体：release=正式（B 轨编译掉）；dev=开发（含配置认主 BW_ALLOW_CONFIG_CROWN）"
+        type: choice
+        options:
+          - "release"
+          - "dev"
+        default: "release"
   push:
     paths:
       - ".ci-trigger/**"
 
 permissions:
-  contents: read
+  contents: write
+  issues: write
 
 concurrency:
   group: build-bluewhale-native-${{ inputs.target || 'push' }}
@@ -45,6 +53,8 @@ env:
   MAPLESU_RUST_TOOLCHAIN: "1.99.1"
   CARGO_NET_GIT_FETCH_WITH_CLI: "true"
   KMI_MATRIX: "android12-5.10 android13-5.15 android14-6.1 android15-6.6 android16-6.12 android17-6.18"
+  BW_VARIANT: ${{ inputs.variant || 'release' }}
+  BW_ALLOW_CONFIG_CROWN: ${{ inputs.variant == 'dev' && '1' || '0' }}
 
 jobs:
   native:
@@ -115,6 +125,36 @@ jobs:
             python3 overlay/patch_bluewhale_32739.py src
             python3 overlay/patch_bluewhale_32739_root.py src
             python3 overlay/patch_bluewhale_32739_advisor.py src
+            python3 overlay/patch_bluewhale_32740_update.py src
+          python3 - <<'PY'
+          from pathlib import Path
+          keep = "import androidx.compose.foundation.layout.fillMaxWidth\n"
+          for rel in (
+              "manager/src/main/java/com/maplesu/core/ui/screen/home/AdvisorWall.kt",
+              "manager/src/main/java/com/maplesu/core/ui/screen/home/RootAccessCardMiuix.kt",
+              "manager/src/main/java/com/maplesu/core/ui/component/LimitedBottomBar.kt",
+          ):
+              p = Path("src") / rel
+              if not p.is_file():
+                  continue
+              t = p.read_text(encoding="utf-8")
+              if "fillMaxWidth()" not in t or keep in t:
+                  continue
+              for anchor in (
+                  "import androidx.compose.foundation.layout.Box\n",
+                  "import androidx.compose.foundation.layout.Arrangement\n",
+                  "import androidx.compose.foundation.background\n",
+              ):
+                  if anchor in t:
+                      t = t.replace(anchor, anchor + keep, 1)
+                      break
+              else:
+                  idx = t.find("\nimport ")
+                  if idx >= 0:
+                      t = t[: idx + 1] + keep + t[idx + 1 :]
+              p.write_text(t, encoding="utf-8")
+              print(f"import guard: {rel} <- fillMaxWidth")
+          PY
           fi
           echo "== 关键身份确认 =="
           python3 - <<'PY'
@@ -199,8 +239,45 @@ jobs:
           distribution: temurin
           java-version: "21"
 
+      - name: Kotlin 编译闸门（只编 Kotlin，5 分钟内暴露引用错误）
+        id: kotlin_gate
+        continue-on-error: true
+        run: |
+          cd src
+          set -o pipefail
+          ./gradlew --no-daemon --max-workers=2 \
+            --dependency-verification=off \
+            -PbluewhaleSkipSdkVerify=true \
+            -PmaplesuPython="$(command -v python3)" \
+            -PmaplesuUltraviderNdk="$ANDROID_HOME/ndk/29.0.14206865" \
+            -Dorg.gradle.jvmargs="-Xmx5g -XX:MaxMetaspaceSize=1g" \
+            :manager:compileReleaseKotlin 2>&1 | tee /tmp/kotlin-gate.log
+
+      - name: Kotlin 闸门失败回执（写回 issue）
+        if: always() && steps.kotlin_gate.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+          log = pathlib.Path('/tmp/kotlin-gate.log')
+          text = log.read_text(errors='ignore') if log.exists() else ''
+          hits = [l for l in text.splitlines() if l.startswith('e: ') or 'Unresolved reference' in l or 'What went wrong' in l]
+          tail = '\n'.join(text.splitlines()[-40:])
+          body = '## Kotlin 闸门失败\n\n```\n' + '\n'.join(hits[:60]) + '\n```\n\n### 尾部\n\n```\n' + tail + '\n```\n'
+          pathlib.Path('/tmp/kotlin-errors.md').write_text(body, encoding='utf-8')
+          print(body[:2000])
+          PY
+          TITLE="CI 编译失败回执（蓝鱼 32740）"
+          NUM=$(gh issue list --search "$TITLE in:title" --json number,title -q '.[0].number' 2>/dev/null || true)
+          if [ -n "$NUM" ] && [ "$NUM" != "null" ]; then
+            gh issue comment "$NUM" -F /tmp/kotlin-errors.md
+          else
+            gh issue create --title "$TITLE" --body-file /tmp/kotlin-errors.md
+          fi
+
       - name: 按 KMI 重编内核模块（Docker DDK）
-        if: ${{ !inputs.skip_lkm }}
+        if: ${{ !inputs.skip_lkm && steps.kotlin_gate.outcome == 'success' }}
         run: |
           set -euo pipefail
           cd src
@@ -225,6 +302,7 @@ jobs:
           done
 
       - name: 重编 ksud 与 JNI，生成并校验 payload
+        if: ${{ steps.kotlin_gate.outcome == 'success' }}
         env:
           CARGO_NET_OFFLINE: "true"
         run: |
@@ -243,6 +321,7 @@ jobs:
           python3 third_party/kernelsu/scripts/gen_payload.py --check
 
       - name: 编 release APK
+        if: ${{ steps.kotlin_gate.outcome == 'success' }}
         run: |
           set -euo pipefail
           cd src
@@ -340,3 +419,23 @@ jobs:
             src/third_party/kernelsu/lkm/*.log
           if-no-files-found: warn
           retention-days: 14
+
+      - name: 发布 Release（APK 公开可下载，供线上发布取用）
+        if: success() && steps.kotlin_gate.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          TAG="bw-${{ steps.target.outputs.target }}-r${{ github.run_number }}"
+          NOTES="BlueWhale Manager $TAG (32740 / 3.22.1-bw): 首页 Root 入口合并、更新检查一次性推送"
+          if gh release view "$TAG" --repo "${{ github.repository }}" >/dev/null 2>&1; then
+            gh release upload "$TAG" out/*.apk --repo "${{ github.repository }}" --clobber
+          else
+            gh release create "$TAG" out/*.apk --repo "${{ github.repository }}" --title "BlueWhale $TAG" --notes "$NOTES"
+          fi
+
+      - name: Kotlin 闸门未通过则整体失败
+        if: steps.kotlin_gate.outcome == 'failure'
+        run: |
+          echo "FATAL: Kotlin 编译闸门未通过，见 issue 回执"
+          exit 1
