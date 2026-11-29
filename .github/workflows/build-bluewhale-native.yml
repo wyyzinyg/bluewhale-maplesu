@@ -165,7 +165,6 @@ jobs:
               p.write_text(t, encoding="utf-8")
               print(f"import guard: {rel} <- fillMaxWidth")
           PY
-          fi
           echo "== 关键身份确认 =="
           python3 - <<'PY'
           import json
