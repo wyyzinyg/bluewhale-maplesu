@@ -281,8 +281,8 @@ jobs:
         run: |
           set -euo pipefail
           G=src/manager/build.gradle.kts
-          grep -q 'versionCode = 32763' "$G" || { echo "FATAL: versionCode 不是 32763"; exit 1; }
-          grep -q 'versionName = "3.22.24-bw"' "$G" || { echo "FATAL: versionName 不是 3.22.24-bw"; exit 1; }
+          grep -q 'versionCode = 32764' "$G" || { echo "FATAL: versionCode 不是 32764"; exit 1; }
+          grep -q 'versionName = "3.22.25-bw"' "$G" || { echo "FATAL: versionName 不是 3.22.25-bw"; exit 1; }
           ID=src/manager/src/main/java/dev/maplesu/manager/identity/BluefishIdentity.kt
           grep -q 'PACKAGE_NAME = "com.blue.whale.mask"' "$ID" || { echo "FATAL: PACKAGE_NAME 常量不符"; exit 1; }
           grep -q 'CERT_DER_LEN = 1355' "$ID" || { echo "FATAL: CERT_DER_LEN 常量不符"; exit 1; }
@@ -291,6 +291,8 @@ jobs:
           H=src/manager/src/main/java/com/maplesu/core/ui/screen/home/HomeMiuix.kt
           grep -q 'IdentityLines.export' "$D" || { echo "FATAL: 诊断页未接 identity 六行"; exit 1; }
           grep -q 'IdentityLines.badge' "$H" || { echo "FATAL: 首页未接身份徽标"; exit 1; }
+          grep -q 'isManager && snapshot.suReadiness == "USABLE"' "$D" || { echo "FATAL: 结论未按 isManager/USABLE 生成"; exit 1; }
+          grep -q '已认主且 SU 可用' "$D" || { echo "FATAL: 结论缺 USABLE 正向文案"; exit 1; }
           grep -q 'config_crown' src/third_party/kernelsu/applied/kernel/manager/throne_tracker.c || { echo "FATAL: B 轨 config_crown 未在 throne 中"; exit 1; }
           grep -q 'bw_trace(' src/third_party/kernelsu/applied/kernel/manager/throne_tracker.c || { echo "FATAL: throne 无 bw_trace 留痕"; exit 1; }
           echo "静态门禁通过：32763 / 常量 / 诊断接线 / 首页徽标 / 内核留痕"
@@ -416,7 +418,7 @@ jobs:
           expected = {
               "32737": (32737, "3.20.1-bw"),
               "32738": (32738, "3.21.0-bw"),
-              "32739": (32763, "3.22.24-bw"),
+              "32739": (32764, "3.22.25-bw"),
           }.get(requested_target)
           if expected is None:
               raise SystemExit(f"FATAL: unsupported target {requested_target}")
