@@ -33,6 +33,71 @@ def _drop_superuser_nav(text: str) -> str:
     return text[:start] + text[end:]
 
 
+ROOT_SERVICE_HELPER = '''    /**
+     * RootService（KsuService）枚举：`getPackages(0)` 在 root 进程里调用
+     * `PackageManager.getInstalledPackagesAsUser()`，能拿到完整 PackageInfo，
+     * 不受调用方 App 的包可见性限制，也不会因 `/data/app` 不可读而丢掉 path。
+     */
+    private suspend fun loadPackagesViaRootService(): Pair<List<AppInfo>, List<Int>> {
+        check(KsuCli.SHELL.isRoot) { "Root access is required" }
+        val (binder, connection) = connectKsuService { Log.w(TAG, "KsuService disconnected") }
+        try {
+            val iface = IKsuInterface.Stub.asInterface(binder)
+            val ids = iface.userIds.toList()
+            val packages = iface.getPackages(0).list
+            val pm = ksuApp.packageManager
+            val apps = packages.mapNotNull { info ->
+                val ai = info.applicationInfo ?: return@mapNotNull null
+                if (ai.uid == WEBVIEW_ZYGOTE_UID || (ai.flags and ApplicationInfo.FLAG_HAS_CODE) == 0) {
+                    return@mapNotNull null
+                }
+                val profile = runCatching { Natives.getAppProfile(info.packageName, ai.uid) }.getOrNull()
+                val label = runCatching { ai.loadLabel(pm).toString() }.getOrDefault(info.packageName)
+                AppInfo(
+                    label = label.ifBlank { info.packageName },
+                    packageInfo = info,
+                    profile = profile,
+                    authorizationUnknown = profile == null,
+                )
+            }
+            Log.i(TAG, "root service packages=${apps.size} users=$ids")
+            return apps to ids
+        } finally {
+            withContext(Dispatchers.Main) { RootService.unbind(connection) }
+        }
+    }
+
+'''
+
+
+def _install_root_service_enum(text: str) -> str:
+    """KSU 枚举优先走 root 侧 PackageManager，避免 App uid 读不到 /data/app。"""
+    if "loadPackagesViaRootService" in text:
+        return text
+    marker = "    /**\n     * KSU 模式：应用清单来自 PackageManager"
+    if marker not in text:
+        raise SystemExit("FATAL: KSU 枚举插入锚点缺失")
+    text = text.replace(marker, ROOT_SERVICE_HELPER + marker, 1)
+    old_decl = "    private fun loadKsuAppList(): Result<Pair<List<AppInfo>, List<Int>>> = runCatching {"
+    new_decl = "    private suspend fun loadKsuAppList(): Result<Pair<List<AppInfo>, List<Int>>> = runCatching {"
+    if old_decl not in text:
+        raise SystemExit("FATAL: loadKsuAppList 声明锚点缺失")
+    text = text.replace(old_decl, new_decl, 1)
+    old_head = "        val users = rootUsers()\n        val apps = LinkedHashMap<String, AppInfo>()"
+    new_head = (
+        "        val rootService = runCatching { loadPackagesViaRootService() }.getOrNull()\n"
+        "        val users = rootService?.second?.takeIf { it.isNotEmpty() } ?: rootUsers()\n"
+        "        val apps = LinkedHashMap<String, AppInfo>()\n\n"
+        "        rootService?.first?.forEach { app ->\n"
+        "            if (app.uid == WEBVIEW_ZYGOTE_UID) return@forEach\n"
+        "            apps.putIfAbsent(\"${app.packageName}:${app.uid}\", app)\n"
+        "        }"
+    )
+    if old_head not in text:
+        raise SystemExit("FATAL: loadKsuAppList 头部锚点缺失")
+    return text.replace(old_head, new_head, 1)
+
+
 def patch(root: Path) -> None:
     root = root.resolve()
     if not root.is_dir():
@@ -94,6 +159,9 @@ def patch(root: Path) -> None:
         raise SystemExit("FATAL: PackageManager 兜底锚点缺失")
     # 无论 root 枚举是否成功，都合并当前用户 PackageManager 清单；
     # root 侧条目已在 map 中，putIfAbsent 不会覆盖。
+    text = _install_root_service_enum(text)
+    if "loadPackagesViaRootService" not in text:
+        raise SystemExit("FATAL: root 侧 PackageManager 枚举未写入")
     repo.write_text(text, encoding="utf-8")
 
     gradle = (root / "manager/build.gradle.kts").read_text(encoding="utf-8")
