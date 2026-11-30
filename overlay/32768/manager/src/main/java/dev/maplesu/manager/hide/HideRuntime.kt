@@ -4,7 +4,7 @@ import android.content.Context
 import java.io.File
 
 /** Android 侧装配：所有状态都在 app-private，不依赖 root 后端。 */
-class HideRuntime(context: Context) {
+class HideRuntime(private val context: Context) {
     private val baseDir: File = File(context.filesDir, "hide").apply { mkdirs() }
     val ledger: PathLedger = PathLedger(File(baseDir, "path-ledger.tsv"))
     val trashDir: File = File(baseDir, "trash").apply { mkdirs() }
