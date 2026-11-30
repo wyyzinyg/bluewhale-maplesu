@@ -161,6 +161,29 @@ def patch(root: Path) -> None:
     _replace_once(root / "manager/src/main/java/dev/maplesu/manager/installer/InstallerBootBackup.kt",
                   '"Download/BluefishSU/backup"', '"Download/BluefishSU Ultra/backup"', "备份目录")
 
+    # ── DirtyFrag UMH 路径：包名迁移后内核模块必须 exec 新包 bootstrap ──
+    derive = root / "jailbreak-providers/dirtyfrag/derive.py"
+    if derive.is_file():
+        text = _read(derive)
+        text = text.replace('KO_BOOTSTRAP_REPLACEMENT = b"/data/data/dev.maplesu.manager/bs"',
+                            'KO_BOOTSTRAP_REPLACEMENT = b"/data/data/com.bluefish.ultra/bs"')
+        text = text.replace('"/data/user_de/0/dev.maplesu.manager/', '"/data/user_de/0/com.bluefish.ultra/')
+        text = text.replace('"/data/user_de/0/df.root/bootstrap"',
+                            '"/data/data/com.bluefish.ultra/bs"')
+        text = text.replace(
+            "text = _replace(text, '\"/data/data/com.bluefish.ultra/bs\"',\n"
+            "                    '\"/data/user_de/0/com.bluefish.ultra/maplesu-bootstrap\"', \"bootstrap path\")",
+            "text = _replace(text, '\"/data/user_de/0/df.root/bootstrap\"',\n"
+            "                    '\"/data/data/com.bluefish.ultra/bs\"', \"bootstrap path\")")
+        _write(derive, text)
+
+    diag = root / "manager/src/main/java/com/maplesu/core/ui/screen/home/RootDiagnostics.kt"
+    if diag.is_file():
+        _replace_all(diag, "/data/user_de/0/df.root/", "/data/user_de/0/com.bluefish.ultra/")
+    diag_ui = root / "manager/src/main/java/com/maplesu/core/ui/screen/home/RootDiagnosticsUi.kt"
+    if diag_ui.is_file():
+        _replace_all(diag_ui, "/data/user_de/0/df.root/", "/data/user_de/0/com.bluefish.ultra/")
+
     # ── 首页固定大卡片 / 去掉布局入口 ─────────────────────────────────
     t = root / "manager/src/main/java/com/maplesu/core/theme/ThemeHomeLayout.kt"
     _replace_once(t, "entries.find { it.value == stored } ?: Three", "Large", "固定大卡片")
