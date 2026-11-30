@@ -22,7 +22,7 @@ class HideRuntime(private val context: Context) {
     fun recordOwn(path: File, kind: PathKind, level: HideLevel = HideLevel.A0): Boolean {
         if (!path.absolutePath.startsWith(context.filesDir.absolutePath) &&
             !path.absolutePath.startsWith(context.cacheDir.absolutePath) &&
-            !path.absolutePath.startsWith((context.externalFilesDir ?: context.filesDir).absolutePath) &&
+            !path.absolutePath.startsWith((context.getExternalFilesDir(null) ?: context.filesDir).absolutePath) &&
             !path.absolutePath.startsWith("/data/local/tmp/bfsu-")
         ) {
             return false
@@ -34,6 +34,6 @@ class HideRuntime(private val context: Context) {
         context.cacheDir,
         File(context.filesDir, "logs"),
         File(context.filesDir, "tmp"),
-        context.externalFilesDir,
+        context.getExternalFilesDir(null),
     )
 }
