@@ -1,0 +1,43 @@
+name: apk-relay
+
+on:
+  push:
+    paths:
+      - ".artifact-trigger/**"
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  relay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: download built artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: bluewhale-native-3
+          path: artifact
+          run-id: 46369598430
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: publish APK to branch
+        run: |
+          set -euo pipefail
+          APK=$(find artifact -type f -name '*.apk' | head -1)
+          echo "APK=$APK"
+          ls -l "$APK"
+          mkdir -p apk
+          cp "$APK" apk/manager-release-unsigned.apk
+          sha256sum apk/manager-release-unsigned.apk > apk/manager-release-unsigned.apk.sha256
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add apk
+          git commit -m "ci: relay apk for 46369598430" || true
+          git push --force origin HEAD:artifact-46369598430
