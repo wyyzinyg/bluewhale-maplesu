@@ -161,6 +161,16 @@ def patch(root: Path) -> None:
     _replace_once(root / "manager/src/main/java/dev/maplesu/manager/installer/InstallerBootBackup.kt",
                   '"Download/BluefishSU/backup"', '"Download/BluefishSU Ultra/backup"', "备份目录")
 
+    # ── 主题默认：首次启动跟随系统 ─────────────────────────────────────
+    settings_repo = root / "manager/src/main/java/com/maplesu/core/data/repository/SettingsRepositoryImpl.kt"
+    if settings_repo.is_file():
+        _replace_once(settings_repo, 'getInt("color_mode", 2)', 'getInt("color_mode", 0)', "theme default")
+    main_vm = root / "manager/src/main/java/com/maplesu/core/ui/viewmodel/MainActivityViewModel.kt"
+    if main_vm.is_file():
+        _replace_once(main_vm, 'prefs.getBoolean("bw_brand_skin_v1", false)', 'prefs.getBoolean("bw_brand_skin_v2", false)', "theme default flag")
+        _replace_once(main_vm, '.putBoolean("bw_brand_skin_v1", true)', '.putBoolean("bw_brand_skin_v2", true)', "theme default flag write")
+        _replace_once(main_vm, 'settingRepo.themeMode = 2', 'settingRepo.themeMode = 0', "theme default value")
+
     # ── DirtyFrag UMH 路径：包名迁移后内核模块必须 exec 新包 bootstrap ──
     derive = root / "jailbreak-providers/dirtyfrag/derive.py"
     if derive.is_file():
