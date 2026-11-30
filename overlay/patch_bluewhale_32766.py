@@ -9,8 +9,8 @@ import shutil
 import sys
 from pathlib import Path
 
-VERSION_CODE = "32766"
-VERSION_NAME = "4.1.2-ly"
+VERSION_CODE = "32767"
+VERSION_NAME = "4.1.3-ly"
 HERE = Path(__file__).resolve().parent
 OVERLAY = HERE / "32766"
 
@@ -236,16 +236,16 @@ def patch(root: Path) -> None:
 
     gradle = (root / "manager/build.gradle.kts").read_text(encoding="utf-8")
     if f"versionCode = {VERSION_CODE}" not in gradle:
-        raise SystemExit("FATAL: versionCode 不是 32766")
+        raise SystemExit(f"FATAL: versionCode 不是 {VERSION_CODE}")
     if f'versionName = "{VERSION_NAME}"' not in gradle:
-        raise SystemExit("FATAL: versionName 不是 4.1.2-ly")
+        raise SystemExit(f"FATAL: versionName 不是 {VERSION_NAME}")
     if not (root / "manager/src/main/assets/theme_market_fallback.json").is_file():
         raise SystemExit("FATAL: 主题兜底索引缺失")
     if not (root / "manager/src/main/res/drawable-nodpi/default_wallpaper.jpg").is_file():
         raise SystemExit("FATAL: 默认壁纸缺失")
     if not (root / "manager/src/main/java/com/maplesu/core/theme/ThemeCatalog.kt").is_file():
         raise SystemExit("FATAL: 5 套主题白名单缺失")
-    print(f"32766 overlay applied: {len(files)} files / {VERSION_CODE}/{VERSION_NAME}")
+    print(f"32767 overlay applied: {len(files)} files / {VERSION_CODE}/{VERSION_NAME}")
 
 
 if __name__ == "__main__":

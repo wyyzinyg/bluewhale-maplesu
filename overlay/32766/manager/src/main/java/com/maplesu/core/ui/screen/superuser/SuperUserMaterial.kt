@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
@@ -68,6 +69,7 @@ import com.maplesu.core.data.model.AppInfo
 import com.maplesu.core.ui.component.AppIconImage
 import com.maplesu.core.ui.component.ScrollToTopOnChange
 import com.maplesu.core.ui.component.material.ExpressiveScaffold
+import com.maplesu.core.ui.viewmodel.SuperUserViewModel
 import com.maplesu.core.ui.component.material.SearchAppBar
 import com.maplesu.core.ui.component.material.SegmentedColumn
 import com.maplesu.core.ui.component.material.SegmentedItem
@@ -340,6 +342,12 @@ fun SuperUserPagerMaterial(
                         }
                     }
                 }
+                if (uiState.groupedApps.isEmpty() && uiState.searchResults.isEmpty() && !uiState.isRefreshing) {
+                    item { SuperUserEmptyStateMaterial(uiState) }
+                }
+                if (uiState.hasLoaded && uiState.groupedApps.isNotEmpty()) {
+                    item { SuperUserDiagnosticsMaterial(uiState) }
+                }
             }
         }
     }
@@ -489,5 +497,44 @@ private fun GroupItem(
                 modifier = Modifier.size(48.dp)
             )
         },
+    )
+}
+
+@Composable
+private fun SuperUserEmptyStateMaterial(uiState: SuperUserUiState) {
+    val detail = uiState.blockedReason ?: uiState.error?.let { it.message?.takeIf(String::isNotBlank) ?: it.javaClass.simpleName }
+    Column(
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 24.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        Text(
+            text = stringResource(if (detail == null) R.string.superuser_empty_title else R.string.superuser_error_title),
+            style = androidx.compose.material3.MaterialTheme.typography.titleMedium,
+            color = colorScheme.onSurface,
+        )
+        Text(
+            text = if (detail == null) stringResource(R.string.superuser_empty_summary)
+            else stringResource(R.string.superuser_error_summary, detail),
+            style = androidx.compose.material3.MaterialTheme.typography.bodySmall,
+            color = colorScheme.onSurfaceVariant,
+        )
+    }
+}
+
+@Composable
+private fun SuperUserDiagnosticsMaterial(uiState: SuperUserUiState) {
+    val raw = SuperUserViewModel.apps.size
+    val filtered = uiState.groupedApps.sumOf { it.apps.size }
+    Text(
+        text = stringResource(
+            R.string.superuser_diag_format,
+            uiState.userIds.size,
+            raw,
+            filtered,
+            uiState.groupedApps.size,
+        ),
+        style = androidx.compose.material3.MaterialTheme.typography.labelSmall,
+        color = colorScheme.onSurfaceVariant,
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 8.dp),
     )
 }

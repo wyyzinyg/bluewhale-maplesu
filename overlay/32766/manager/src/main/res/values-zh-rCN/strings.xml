@@ -36,6 +36,12 @@
     <string name="seccomp_status_filter">过滤模式</string>
     <string name="seccomp_status_unknown">未知</string>
     <string name="superuser">超级用户</string>
+    <string name="superuser_empty_title">没有应用</string>
+    <string name="superuser_empty_summary">下拉刷新重试，或检查 root 枚举是否可用。</string>
+    <string name="superuser_error_title">应用列表加载失败</string>
+    <string name="superuser_error_summary">%1$s；下拉刷新重试。</string>
+    <string name="superuser_diag_format">诊断：用户 %1$d · 原始 %2$d · 过滤后 %3$d · 分组 %4$d</string>
+    <string name="theme_retired_fallback_notice">原主题已下架，已切换为「深海」。</string>
     <string name="module_failed_to_enable">无法启用模块：%s</string>
     <string name="module_failed_to_disable">无法禁用模块：%s</string>
     <string name="module_empty">没有安装模块</string>
@@ -439,7 +445,7 @@
     <string name="work_mode_images_boot_optional">选择 boot（可选）</string>
     <string name="work_mode_images_use_current">使用当前 boot</string>
     <string name="work_mode_images_read_failed">镜像读取失败，请重新选择文件。</string>
-    <string name="home_safe_mode_title">肥肥肥肥鱼~（安全模式）</string>
+    <string name="home_safe_mode_title">安全模式</string>
     <string name="home_safe_mode_banner_title">已触发安全模式</string>
     <string name="home_safe_mode_banner_summary">环境尚未确认本次启动成功，未安装用户模块时也可能出现。可在「设置 → Ultra 工作环境 → 修复工作环境」中保留数据重新准备环境。若近期修改过模块，请先核查相关模块。</string>
     <string name="home_safe_mode_manage_modules">管理模块</string>

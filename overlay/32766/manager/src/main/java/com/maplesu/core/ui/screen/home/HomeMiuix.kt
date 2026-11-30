@@ -466,13 +466,10 @@ internal fun StatusCard(
 
         when {
             state.showInstalledStatus -> {
-                val workingState = buildString {
-                    if (state.isSafeMode && !state.showSafeModeBanner) {
-                        append(" [${stringResource(id = R.string.safe_mode)}]")
-                    }
-                    if (state.isLateLoadMode) {
-                        append(" [${stringResource(id = R.string.jailbreak_mode)}]")
-                    }
+                // 状态卡只显示当前工作模式，不再把品牌名与模式标签拼在一起。
+                val workingText = when {
+                    state.isRootAvailable -> STATUS_CARD_TEXT
+                    else -> "还没有root权限~"
                 }
                 val workingMode = when (state.lkmMode) {
                     null -> null
@@ -480,8 +477,6 @@ internal fun StatusCard(
                     else -> "GKI"
                 }
                 // 状态卡文字固定,不再提供自定义
-                val customStatusTitle = if (state.showSafeModeBanner) stringResource(R.string.home_safe_mode_title) else STATUS_CARD_TEXT
-                val workingText = (if (customStatusTitle.isBlank()) "" else customStatusTitle + workingState).trim()
                 val statusContentColor = when {
                     themeArt.file != null -> themeArt.foreground
                     decoration != null -> Color.White
