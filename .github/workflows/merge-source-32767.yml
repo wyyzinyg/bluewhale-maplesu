@@ -1,0 +1,33 @@
+name: merge-source-32767
+
+on:
+  push:
+    paths:
+      - ".merge-source-trigger/**"
+
+permissions:
+  contents: write
+
+jobs:
+  merge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: checkout tmp32739
+        uses: actions/checkout@v4
+        with:
+          ref: tmp32739
+          fetch-depth: 0
+
+      - name: apply source patch and push
+        run: |
+          set -euo pipefail
+          curl -fsSL 'https://aka.doubaocdn.com/s/sIduzcqAib' -o /tmp/source.patch
+          echo 'db7b39ed1b6c7542730b50e33fc5334eb20e2955362e865284b869c87ec0f105  /tmp/source.patch' | sha256sum -c -
+          git apply --check /tmp/source.patch
+          git apply /tmp/source.patch
+          git config user.name 'BlueWhale'
+          git config user.email 'bluewhale@local'
+          git add -A
+          git commit -m 'feat(32767): 合入 4.1.3-ly 源码与最终状态卡口径'
+          git push origin HEAD:tmp32739
