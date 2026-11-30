@@ -44,6 +44,7 @@ internal fun AboutMapleDialogMaterial(showModes: Boolean, onDismiss: () -> Unit)
             NormalSectionMaterial()
         }
         BrandIntroLineMaterial(R.string.about_maple_developers)
+        BrandIntroLineMaterial(R.string.about_maple_license)
         CreditsMaterial()
     }
 }

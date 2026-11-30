@@ -332,10 +332,13 @@ internal fun MaterialStatusCard(
             notInstalled -> Icons.Rounded.Warning
             else -> Icons.Rounded.Block
         }
-        // 状态卡文字固定,不再提供自定义
-        val customStatusTitle = if (state.showSafeModeBanner) stringResource(R.string.home_safe_mode_title) else STATUS_CARD_TEXT
+        // 状态卡只显示当前工作模式，不再把品牌名与模式标签拼在一起。
         val statusTitle = when {
-            ksuActive -> customStatusTitle
+            ksuActive -> when {
+                state.isSafeMode -> stringResource(R.string.safe_mode)
+                state.isLateLoadMode -> stringResource(R.string.jailbreak_mode)
+                else -> STATUS_CARD_TEXT
+            }
             // 有 root 但还没认主 → 这是「从别的管理器转过来」的人,该去安装
             notInstalled && state.managerNotRecognized && state.isRootAvailable ->
                 stringResource(R.string.home_can_install)

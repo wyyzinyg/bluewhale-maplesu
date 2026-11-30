@@ -37,6 +37,12 @@
     <string name="seccomp_status_filter">Filter</string>
     <string name="seccomp_status_unknown">Unknown</string>
     <string name="superuser">Superuser</string>
+    <string name="superuser_empty_title">No apps</string>
+    <string name="superuser_empty_summary">Pull to refresh, or check whether root enumeration is available.</string>
+    <string name="superuser_error_title">Failed to load apps</string>
+    <string name="superuser_error_summary">%1$s; pull to refresh.</string>
+    <string name="superuser_diag_format">Diagnostics: users %1$d · raw %2$d · filtered %3$d · groups %4$d</string>
+    <string name="theme_retired_fallback_notice">The previous theme was retired; switched to Deep Sea.</string>
     <string name="sulog_log_files">Log files</string>
     <string name="sulog_failed_to_load">Failed to load SU log</string>
     <string name="sulog_disabled_title">SU log is not enabled</string>
@@ -429,7 +435,7 @@
     <string name="work_mode_images_boot_optional">Select boot (optional)</string>
     <string name="work_mode_images_use_current">Use current boot</string>
     <string name="work_mode_images_read_failed">Image read failed. Please select the file again.</string>
-    <string name="home_safe_mode_title">Fat Fish~ (Safe mode)</string>
+    <string name="home_safe_mode_title">Safe mode</string>
     <string name="home_safe_mode_banner_title">Safe mode triggered</string>
     <string name="home_safe_mode_banner_summary">The environment did not confirm a successful startup. This can also happen without user modules. Check Settings → Ultra environment → Repair environment to re-prepare it while retaining data. If modules were changed recently, inspect them before repairing.</string>
     <string name="home_safe_mode_manage_modules">Manage modules</string>

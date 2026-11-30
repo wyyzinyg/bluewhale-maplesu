@@ -221,6 +221,14 @@ class MainActivity : ComponentActivity() {
         val splashScreen = installSplashScreen()
         super.onCreate(savedInstanceState)
         com.maplesu.core.ui.util.ThemeModeMigration.ensure(this)
+        com.maplesu.core.ui.util.HomeLayoutMigration.ensure(this)
+        com.maplesu.core.ui.util.RetiredThemeMigration.ensure(this)?.let {
+            android.widget.Toast.makeText(
+                this,
+                getString(R.string.theme_retired_fallback_notice),
+                android.widget.Toast.LENGTH_SHORT,
+            ).show()
+        }
         t3.attach(t3ForegroundOwner)
         lifecycleScope.launch {
             t3.secondsRemaining.collect { seconds ->
@@ -418,6 +426,7 @@ class MainActivity : ComponentActivity() {
                         homeViewModel.refreshAfterManagerRestore()
                         viewModel.refreshFullFeatured()
                     })
+                    com.maplesu.core.ui.component.AnnouncementPopup(freshStart = announcementLaunch)
                     com.maplesu.core.ui.component.T3AnnouncementPopup(
                         // 3.22.13-bw：T3 下发的是上游 MapleSU 的公测风险条款，
                         // 蓝鱼不转播别人的免责声明，这里直接停用公告出口。

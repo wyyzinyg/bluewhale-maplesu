@@ -68,6 +68,7 @@ import com.maplesu.core.R
 import com.maplesu.core.data.model.AppInfo
 import com.maplesu.core.ui.component.AppIconImage
 import com.maplesu.core.ui.component.ListPopupDefaults
+import com.maplesu.core.ui.viewmodel.SuperUserViewModel
 import com.maplesu.core.ui.component.ScrollToTopOnChange
 import com.maplesu.core.ui.component.SearchStatus
 import com.maplesu.core.ui.component.miuix.SearchBarFake
@@ -428,6 +429,12 @@ fun SuperUserPagerMiuix(
                                 }
                             }
                         }
+                        if (uiState.groupedApps.isEmpty() && uiState.searchResults.isEmpty() && !uiState.isRefreshing) {
+                            item { SuperUserEmptyStateMiuix(uiState) }
+                        }
+                        if (uiState.hasLoaded && uiState.groupedApps.isNotEmpty()) {
+                            item { SuperUserDiagnosticsMiuix(uiState) }
+                        }
                         item {
                             Spacer(Modifier.height(bottomInnerPadding))
                         }
@@ -573,4 +580,44 @@ private fun GroupItem(
             )
         }
     }
+}
+
+@Composable
+private fun SuperUserEmptyStateMiuix(uiState: SuperUserUiState) {
+    val detail = uiState.blockedReason ?: uiState.error?.let { it.message?.takeIf(String::isNotBlank) ?: it.javaClass.simpleName }
+    Column(
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 28.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        Text(
+            text = stringResource(if (detail == null) R.string.superuser_empty_title else R.string.superuser_error_title),
+            color = colorScheme.onSurface,
+            fontSize = 16.sp,
+            fontWeight = FontWeight.SemiBold,
+        )
+        Text(
+            text = if (detail == null) stringResource(R.string.superuser_empty_summary)
+            else stringResource(R.string.superuser_error_summary, detail),
+            color = colorScheme.onSurfaceVariantSummary,
+            fontSize = 13.sp,
+        )
+    }
+}
+
+@Composable
+private fun SuperUserDiagnosticsMiuix(uiState: SuperUserUiState) {
+    val raw = SuperUserViewModel.apps.size
+    val filtered = uiState.groupedApps.sumOf { it.apps.size }
+    Text(
+        text = stringResource(
+            R.string.superuser_diag_format,
+            uiState.userIds.size,
+            raw,
+            filtered,
+            uiState.groupedApps.size,
+        ),
+        color = colorScheme.onSurfaceVariantSummary,
+        fontSize = 12.sp,
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 10.dp),
+    )
 }

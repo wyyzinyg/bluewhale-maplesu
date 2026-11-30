@@ -73,7 +73,7 @@
     <string name="theme_font_system">系统字体</string>
     <string name="theme_font_custom">自定义字体</string>
     <string name="theme_font_remove">移除自定义字体</string>
-    <string name="theme_layout_title">布局与标题</string>
+    <string name="theme_layout_title">首页布局</string>
     <string name="theme_stats_grid">统计页网格顶部</string>
     <string name="theme_list_hide_mode">隐藏列表工作模式装饰</string>
     <string name="theme_advanced_media">高级标题与媒体</string>

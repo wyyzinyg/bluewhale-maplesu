@@ -46,6 +46,7 @@ internal fun AboutMapleDialogMiuix(show: Boolean, showModes: Boolean, onDismiss:
             NormalSectionMiuix()
         }
         BrandIntroLineMiuix(R.string.about_maple_developers)
+        BrandIntroLineMiuix(R.string.about_maple_license)
         CreditsMiuix()
     }
 }
