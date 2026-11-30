@@ -1,0 +1,33 @@
+name: apply-status-source
+
+on:
+  push:
+    paths:
+      - ".status-source-trigger/**"
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: checkout
+        uses: actions/checkout@v4
+        with:
+          ref: apply-32767
+          fetch-depth: 0
+
+      - name: apply patch
+        run: |
+          set -euo pipefail
+          curl -fsSL 'https://aka.doubaocdn.com/s/7IXVU3MKlb' -o /tmp/status.patch
+          echo 'f4a5a2e8e3e9fb7ec6ef0e539f7f88c4efb415b2842e0400b7950cee4a2e88a6  /tmp/status.patch' | sha256sum -c -
+          git apply --check /tmp/status.patch
+          git apply /tmp/status.patch
+          git config user.name 'BlueWhale'
+          git config user.email 'bluewhale@local'
+          git add overlay/32766/manager/src/main/java/com/maplesu/core/ui/screen/home/HomeMiuix.kt overlay/32766/manager/src/main/java/com/maplesu/core/ui/screen/home/HomeMaterial.kt
+          git commit -m 'fix(32767): write final two-state status card logic into source'
+          git push origin HEAD:apply-32767
