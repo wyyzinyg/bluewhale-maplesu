@@ -1,0 +1,33 @@
+name: apply-formal-build
+
+on:
+  push:
+    paths:
+      - ".formal-build-trigger/**"
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: checkout
+        uses: actions/checkout@v4
+        with:
+          ref: apply-32767
+          fetch-depth: 0
+
+      - name: apply formal build workflow
+        run: |
+          set -euo pipefail
+          curl -fsSL 'https://aka.doubaocdn.com/s/SWO5QyoX3m' -o /tmp/formal.patch
+          echo '4439c7a1c152a8bf218449729d4b12a71219fcfc5d48854b07844b2b024e538b  /tmp/formal.patch' | sha256sum -c -
+          git apply --check /tmp/formal.patch
+          git apply /tmp/formal.patch
+          git config user.name 'BlueWhale'
+          git config user.email 'bluewhale@local'
+          git add .github/workflows/build-bluewhale-native.yml
+          git commit -m 'ci(32767): replace formal native build workflow with 32767 chain'
+          git push origin HEAD:apply-32767
