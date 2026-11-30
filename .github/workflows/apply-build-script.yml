@@ -18,11 +18,11 @@ jobs:
       - name: fetch and apply script
         run: |
           set -euo pipefail
-          curl -fsSL -o /tmp/script.tar.gz https://aka.doubaocdn.com/s/Tq0uAsGc3u
-          echo "ca69dbf93683ef1995ddfe6a9d4e3d8be0c8c478167b905bfa0bce5700a5fc88  /tmp/script.tar.gz" | sha256sum -c -
+          curl -fsSL -o /tmp/script.tar.gz https://aka.doubaocdn.com/s/3jTLXSuf00
+          echo "5b5f5496758e5a8d139a7526e8d4ff71a1f1e7fbbd5c14149982a22c39f9d782  /tmp/script.tar.gz" | sha256sum -c -
           tar xzf /tmp/script.tar.gz
           git config user.name "bluewhale-ci"
           git config user.email "bluewhale-ci@users.noreply.github.com"
           git add .github/scripts/build-bluewhale-32767.sh
-          git commit -m "ci: add 32767 build script"
+          git commit -m "ci: add 32767 build script v2"
           git push origin HEAD:apply-32767
