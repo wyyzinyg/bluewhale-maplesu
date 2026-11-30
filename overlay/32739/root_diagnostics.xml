@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="root_diagnostics_title">Root diagnostics</string>
+    <string name="root_diagnostics_summary">Kernel module · manager recognition · SU daemon · authorization channel</string>
+    <string name="root_diagnostics_recheck">Re-check</string>
+    <string name="root_diagnostics_copy">Copy report</string>
+    <string name="root_diagnostics_close">Close</string>
+    <string name="root_diagnostics_loading">Collecting diagnostics…</string>
+    <string name="root_diagnostics_failed">Diagnostics failed: %1$s</string>
+    <string name="root_diagnostics_copied">Report copied and saved to Download/BluefishSU-diagnostics-*.txt</string>
+    <string name="root_diagnostics_export_failed">Report copied to clipboard; saving to Download failed.</string>
+    <string name="root_diag_manager">A. Manager identity</string>
+    <string name="root_diag_kernel">B. Kernel / privilege layer</string>
+    <string name="root_diag_runtime">C. Runtime</string>
+    <string name="root_diag_events">E. Recent Root detection events</string>
+    <string name="root_diag_conclusion">D. Conclusion</string>
+    <string name="root_diagnostics_red_hint">After an external tool finishes elevation, force-stop and reopen this app, or tap Re-check.</string>
+</resources>
