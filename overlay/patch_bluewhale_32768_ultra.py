@@ -280,7 +280,23 @@ def patch(root: Path) -> None:
     # 提供统一去重后缀
     text = text.replace("internal const val ULTRA_WORD = \"Ultra\"\n",
                         "internal const val ULTRA_WORD = \"Ultra\"\n\ninternal fun ultraBaseTitle(title: String): String =\n    if (title.endsWith(\" Ultra\")) title.removeSuffix(\" Ultra\") else title\n", 1)
-    _write(wm, text)
+    # 真实调色板在 UltraBrandTokens.kt（UltraWordmark.kt 只有引用），必须在这里加字段。
+    tokens = root / "manager/src/main/java/com/maplesu/core/ui/component/maple/UltraBrandTokens.kt"
+    text = _read(tokens)
+    if "val wordColors: List<Color>" not in text:
+        text = text.replace(
+            "internal data class UltraBrandPalette(\n    val wordStart: Color,\n    val wordEnd: Color,",
+            "internal data class UltraBrandPalette(\n    /** 五色品牌渐变；brushFor 按 6 秒相位横向流动。 */\n    val wordColors: List<Color>,\n    val wordStart: Color,\n    val wordEnd: Color,",
+            1)
+        text = text.replace(
+            "private val DarkPalette = UltraBrandPalette(\n    wordStart = Color(0xFFC4A1FF),",
+            "private val DarkPalette = UltraBrandPalette(\n    wordColors = listOf(\n        Color(0xFF35E0FF), Color(0xFF4C7DFF), Color(0xFF9B5CFF),\n        Color(0xFFFF5CD6), Color(0xFFFFD36E), Color(0xFF35E0FF),\n        Color(0xFF4C7DFF), Color(0xFF9B5CFF), Color(0xFFFF5CD6), Color(0xFFFFD36E),\n    ),\n    wordStart = Color(0xFFC4A1FF),",
+            1)
+        text = text.replace(
+            "private val LightPalette = UltraBrandPalette(\n    wordStart = Color(0xFF7C3AED),",
+            "private val LightPalette = UltraBrandPalette(\n    wordColors = listOf(\n        Color(0xFF0E7490), Color(0xFF1D4ED8), Color(0xFF6D28D9),\n        Color(0xFFBE185D), Color(0xFFB45309), Color(0xFF0E7490),\n        Color(0xFF1D4ED8), Color(0xFF6D28D9), Color(0xFFBE185D), Color(0xFFB45309),\n    ),\n    wordStart = Color(0xFF7C3AED),",
+            1)
+    _write(tokens, text)
 
     # Miuix 覆盖层：base 也走五色笔刷
     wmm = root / "manager/src/main/java/com/maplesu/core/ui/component/maple/UltraWordmarkMiuix.kt"
