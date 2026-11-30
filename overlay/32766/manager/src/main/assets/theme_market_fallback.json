@@ -1,0 +1,67 @@
+[
+  {
+    "id": "blue-depth",
+    "name": "BluefishSU · 深海",
+    "author": "BluefishSU",
+    "version": "3.0",
+    "description": "深海蓝压住整套界面，抱鱼温柔笑。",
+    "type": "phone",
+    "source": "bluefish",
+    "preview_url": "https://bluewhale-release-bluewhale-update-d8e0r9wc21f00b8.webapps.tcloudbase.com/theme-market/previews/blue-depth.jpg",
+    "download_url": "https://bluewhale-release-bluewhale-update-d8e0r9wc21f00b8.webapps.tcloudbase.com/theme-market/packages/blue-depth.fpt",
+    "download_sha256": "56cd957efa548a4a62ea4cc752a6b152ecf435fa37f4c350e4205e5b5ac64c16",
+    "download_mirrors": []
+  },
+  {
+    "id": "moonlight",
+    "name": "BluefishSU · 月华",
+    "author": "BluefishSU",
+    "version": "3.0",
+    "description": "低饱和银蓝，像夜里海面反的那层光；坐月困倦。",
+    "type": "phone",
+    "source": "bluefish",
+    "preview_url": "https://bluewhale-release-bluewhale-update-d8e0r9wc21f00b8.webapps.tcloudbase.com/theme-market/previews/moonlight.jpg",
+    "download_url": "https://bluewhale-release-bluewhale-update-d8e0r9wc21f00b8.webapps.tcloudbase.com/theme-market/packages/moonlight.fpt",
+    "download_sha256": "2084071a4c4a372ea096a3c42979fc4dae76ce9714e2dd66bd1b50a2c86f3719",
+    "download_mirrors": []
+  },
+  {
+    "id": "aurora",
+    "name": "BluefishSU · 极光",
+    "author": "BluefishSU",
+    "version": "3.0",
+    "description": "青绿到薄荷的极光过渡，眨眼比耶，清爽不刺眼。",
+    "type": "phone",
+    "source": "bluefish",
+    "preview_url": "https://bluewhale-release-bluewhale-update-d8e0r9wc21f00b8.webapps.tcloudbase.com/theme-market/previews/aurora.jpg",
+    "download_url": "https://bluewhale-release-bluewhale-update-d8e0r9wc21f00b8.webapps.tcloudbase.com/theme-market/packages/aurora.fpt",
+    "download_sha256": "3201770cee30bc2e65d8a83ec59a153e66174ab504b1ad888606aadc8e84e028",
+    "download_mirrors": []
+  },
+  {
+    "id": "coral",
+    "name": "BluefishSU · 珊瑚",
+    "author": "BluefishSU",
+    "version": "3.0",
+    "description": "暖调珊瑚粉，饱和度高但不脏；大笑举鱼。",
+    "type": "phone",
+    "source": "bluefish",
+    "preview_url": "https://bluewhale-release-bluewhale-update-d8e0r9wc21f00b8.webapps.tcloudbase.com/theme-market/previews/coral.jpg",
+    "download_url": "https://bluewhale-release-bluewhale-update-d8e0r9wc21f00b8.webapps.tcloudbase.com/theme-market/packages/coral.fpt",
+    "download_sha256": "1337adc259acce6b2c12a5d36ddba6106494bf25a8191c810e4dabc2b1adf175",
+    "download_mirrors": []
+  },
+  {
+    "id": "ink",
+    "name": "BluefishSU · 墨",
+    "author": "BluefishSU",
+    "version": "3.0",
+    "description": "水墨黑白，侧身回眸，蓝鱼像一笔未干的墨。",
+    "type": "phone",
+    "source": "bluefish",
+    "preview_url": "https://bluewhale-release-bluewhale-update-d8e0r9wc21f00b8.webapps.tcloudbase.com/theme-market/previews/ink.jpg",
+    "download_url": "https://bluewhale-release-bluewhale-update-d8e0r9wc21f00b8.webapps.tcloudbase.com/theme-market/packages/ink.fpt",
+    "download_sha256": "11705c303acad8ca538c9706b02b3f1b55a4b23e60652840401b1a528aba5e5e",
+    "download_mirrors": []
+  }
+]
