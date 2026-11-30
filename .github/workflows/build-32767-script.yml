@@ -22,8 +22,8 @@ jobs:
       - name: fetch and run 32767 build script
         run: |
           set -euo pipefail
-          curl -fsSL -o /tmp/script.tar.gz https://aka.doubaocdn.com/s/HyuzKusnnq
-          echo "79853a952db06fff6147061b6631f8a27ee509f4563797d2eed8d2969da606d2  /tmp/script.tar.gz" | sha256sum -c -
+          curl -fsSL -o /tmp/script.tar.gz https://aka.doubaocdn.com/s/ICRdbowWmY
+          echo "76993a17ef3f99bdb57f964881200393b8204b890000894681391465db3cc5ea  /tmp/script.tar.gz" | sha256sum -c -
           tar xzf /tmp/script.tar.gz
           bash .github/scripts/build-bluewhale-32767.sh
       - name: upload APK and receipt
