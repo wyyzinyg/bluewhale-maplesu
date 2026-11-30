@@ -468,9 +468,8 @@ internal fun StatusCard(
             state.showInstalledStatus -> {
                 // 状态卡只显示当前工作模式，不再把品牌名与模式标签拼在一起。
                 val workingText = when {
-                    state.isSafeMode -> stringResource(R.string.safe_mode)
-                    state.isLateLoadMode -> stringResource(R.string.jailbreak_mode)
-                    else -> STATUS_CARD_TEXT
+                    state.isRootAvailable -> STATUS_CARD_TEXT
+                    else -> "还没有root权限~"
                 }
                 val workingMode = when (state.lkmMode) {
                     null -> null

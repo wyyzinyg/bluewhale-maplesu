@@ -335,9 +335,8 @@ internal fun MaterialStatusCard(
         // 状态卡只显示当前工作模式，不再把品牌名与模式标签拼在一起。
         val statusTitle = when {
             ksuActive -> when {
-                state.isSafeMode -> stringResource(R.string.safe_mode)
-                state.isLateLoadMode -> stringResource(R.string.jailbreak_mode)
-                else -> STATUS_CARD_TEXT
+                state.isRootAvailable -> STATUS_CARD_TEXT
+                else -> "还没有root权限~"
             }
             // 有 root 但还没认主 → 这是「从别的管理器转过来」的人,该去安装
             notInstalled && state.managerNotRecognized && state.isRootAvailable ->
