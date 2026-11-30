@@ -75,8 +75,8 @@ def patch(root: Path) -> None:
     text = _read(gradle)
     text = text.replace("applicationId = \"com.blue.whale.mask\"",
                         "applicationId = providers.gradleProperty(\"BLUEFISH_PACKAGE_NAME\").orElse(\"com.bluefish.ultra\").get()", 1)
-    text = text.replace("versionCode = 32767", f"versionCode = {VERSION_CODE}", 1)
-    text = text.replace('versionName = "4.1.3-ly"', f'versionName = "{VERSION_NAME}"', 1)
+    text = re.sub(r'versionCode = 3276[67]', f"versionCode = {VERSION_CODE}", text, count=1)
+    text = re.sub(r'versionName = "4\.1\.[23]-ly"', f'versionName = "{VERSION_NAME}"', text, count=1)
     if "BLUEFISH_PACKAGE_NAME" not in text or f"versionCode = {VERSION_CODE}" not in text:
         _die("Gradle 版本/包名未写入")
     _write(gradle, text)
@@ -166,10 +166,11 @@ def patch(root: Path) -> None:
     _replace_once(t, "entries.find { it.value == stored } ?: Three", "Large", "固定大卡片")
 
     mig = root / "manager/src/main/java/com/maplesu/core/ui/util/HomeLayoutMigration.kt"
-    text = _read(mig)
-    text = text.replace("if (stored == null || stored == \"large\") editor.putString(LAYOUT_KEY, \"three\")",
-                        "editor.putString(LAYOUT_KEY, \"large\")", 1)
-    _write(mig, text)
+    if mig.is_file():
+        text = _read(mig)
+        text = text.replace("if (stored == null || stored == \"large\") editor.putString(LAYOUT_KEY, \"three\")",
+                            "editor.putString(LAYOUT_KEY, \"large\")", 1)
+        _write(mig, text)
 
     repo = root / "manager/src/main/java/com/maplesu/core/data/repository/SettingsRepositoryImpl.kt"
     text = _read(repo)
