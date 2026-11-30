@@ -98,6 +98,75 @@ def _install_root_service_enum(text: str) -> str:
     return text.replace(old_head, new_head, 1)
 
 
+def _add_system_apps_toggle(root: Path) -> None:
+    miuix = root / "manager/src/main/java/com/maplesu/core/ui/screen/superuser/SuperUserMiuix.kt"
+    text = miuix.read_text(encoding="utf-8")
+    if "show-system-apps" in text:
+        return
+    anchor = "                        items(uiState.groupedApps, key = { it.uid }, contentType = { \"group\" }) { group ->"
+    block = """                        item(key = "show-system-apps") {
+                            Row(
+                                modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 2.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                Text(
+                                    text = stringResource(R.string.show_system_apps),
+                                    fontSize = 14.sp,
+                                    color = colorScheme.onSurfaceVariantSummary,
+                                    modifier = Modifier.weight(1f),
+                                )
+                                Switch(
+                                    checked = uiState.showSystemApps,
+                                    onCheckedChange = {
+                                        if (it != uiState.showSystemApps) actions.onToggleShowSystemApps()
+                                    },
+                                )
+                            }
+                        }
+"""
+    if anchor not in text:
+        raise SystemExit("FATAL: Miuix 系统应用开关锚点缺失")
+    text = text.replace(anchor, block + anchor, 1)
+    text = text.replace(
+        "import top.yukonga.miuix.kmp.basic.Scaffold",
+        "import top.yukonga.miuix.kmp.basic.Scaffold\nimport top.yukonga.miuix.kmp.basic.Switch",
+        1,
+    )
+    text = text.replace(
+        "import androidx.compose.foundation.layout.fillMaxSize",
+        "import androidx.compose.foundation.layout.fillMaxSize\nimport androidx.compose.foundation.layout.fillMaxWidth",
+        1,
+    )
+    miuix.write_text(text, encoding="utf-8")
+
+    material = root / "manager/src/main/java/com/maplesu/core/ui/screen/superuser/SuperUserMaterial.kt"
+    text = material.read_text(encoding="utf-8")
+    anchor = "                itemsIndexed(uiState.groupedApps, key = { _, item -> item.uid }) { index, group ->"
+    block = """                item(key = "show-system-apps") {
+                    ListItem(
+                        headlineContent = { Text(stringResource(R.string.show_system_apps)) },
+                        trailingContent = {
+                            Switch(
+                                checked = uiState.showSystemApps,
+                                onCheckedChange = {
+                                    if (it != uiState.showSystemApps) actions.onToggleShowSystemApps()
+                                },
+                            )
+                        },
+                    )
+                }
+"""
+    if anchor not in text:
+        raise SystemExit("FATAL: Material 系统应用开关锚点缺失")
+    text = text.replace(anchor, block + anchor, 1)
+    text = text.replace(
+        "import androidx.compose.material3.Text",
+        "import androidx.compose.material3.Switch\nimport androidx.compose.material3.Text",
+        1,
+    )
+    material.write_text(text, encoding="utf-8")
+
+
 def patch(root: Path) -> None:
     root = root.resolve()
     if not root.is_dir():
@@ -140,6 +209,7 @@ def patch(root: Path) -> None:
         p = root / rel
         text = p.read_text(encoding="utf-8")
         p.write_text(_drop_superuser_nav(text), encoding="utf-8")
+    _add_system_apps_toggle(root)
 
     # ── 超级用户列表根因修复 ─────────────────────────────────────────────
     repo = root / "manager/src/main/java/com/maplesu/core/data/repository/SuperUserRepositoryImpl.kt"
