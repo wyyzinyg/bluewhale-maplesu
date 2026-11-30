@@ -24,7 +24,29 @@ class HideEngineTest {
         assertTrue(SensitiveGuard.isProtected("/data/adb/modules"))
         assertTrue(SensitiveGuard.isProtected("/data/system/users/0"))
         assertFalse(SensitiveGuard.isProtected("/data/user/0/com.bluefish.ultra/cache/a"))
+        assertFalse(SensitiveGuard.isProtected("/data/data/com.bluefish.ultra/files/a"))
         assertTrue(SensitiveGuard.isProtected("/data/user/0/com.other.app/files/a"))
+        // 前缀相同的兄弟包不是本应用，必须阻断。
+        assertTrue(SensitiveGuard.isProtected("/data/data/com.bluefish.ultra.evil/files/a"))
+        assertTrue(SensitiveGuard.isProtected("/data/user/0/com.bluefish.ultra.evil/files/a"))
+    }
+
+    @Test
+    fun quarantineRestoresOriginalPathAndDirectoryShape() {
+        val root = temp.newFolder("app")
+        val ledger = PathLedger(File(root, "ledger.tsv"))
+        val original = File(root, "logs/session/a.log").apply {
+            parentFile?.mkdirs()
+            writeText("payload")
+        }
+        assertTrue(ledger.record(PathEntry(original.absolutePath, "com.bluefish.ultra", PathKind.SELF_LOG, HideLevel.A0)))
+        val engine = DeleteEngine(File(root, "trash"), ledger)
+        assertEquals(1, engine.moveToTrash(engine.preview(ledger.all(), HideLevel.A0)))
+        val trashed = engine.trashEntries().single().name
+        assertFalse(original.exists())
+        assertTrue(engine.restore(trashed))
+        assertTrue(original.isFile)
+        assertEquals("payload", original.readText())
     }
 
     @Test

@@ -16,18 +16,35 @@ class HideRuntime(private val context: Context) {
 
     fun purgeExpired(): Int = engine.purgeExpired()
 
+    /**
+     * 模块卡面功能已下架；清掉旧版本留在 filesDir/module_cards 的自定义图，
+     * 避免旧卡面被备份/迁移带走。只删本应用私有目录，失败不阻断启动。
+     */
+    fun purgeLegacyModuleCards(): Boolean = runCatching {
+        val dir = File(context.filesDir, "module_cards")
+        !dir.exists() || dir.deleteRecursively()
+    }.getOrDefault(false)
+
     fun auditSelf(): List<AuditItem> = engine.audit(selfRoots())
 
     /** 只登记自有 cache/files/外部私有目录下的文件；调用方必须传入真实存在路径。 */
     fun recordOwn(path: File, kind: PathKind, level: HideLevel = HideLevel.A0): Boolean {
-        if (!path.absolutePath.startsWith(context.filesDir.absolutePath) &&
-            !path.absolutePath.startsWith(context.cacheDir.absolutePath) &&
-            !path.absolutePath.startsWith((context.getExternalFilesDir(null) ?: context.filesDir).absolutePath) &&
-            !path.absolutePath.startsWith("/data/local/tmp/bfsu-")
-        ) {
-            return false
-        }
-        return ledger.record(PathEntry(path.absolutePath, context.packageName, kind, level))
+        val canonical = runCatching { path.canonicalPath }.getOrNull() ?: return false
+        val roots = listOf(
+            context.filesDir,
+            context.cacheDir,
+            context.getExternalFilesDir(null) ?: context.filesDir,
+        ).mapNotNull { runCatching { it.canonicalPath }.getOrNull() }
+        val inOwnRoot = roots.any { within(it, canonical) }
+        // /data/local/tmp 不是应用私有目录；A0 一律不登记，A1 才允许自有 bfsu- 前缀。
+        val inTmp = level != HideLevel.A0 && canonical.startsWith("/data/local/tmp/bfsu-")
+        if (!inOwnRoot && !inTmp) return false
+        return ledger.record(PathEntry(canonical, context.packageName, kind, level))
+    }
+
+    private fun within(root: String, path: String): Boolean {
+        val normalizedRoot = root.trimEnd('/')
+        return path == normalizedRoot || path.startsWith("$normalizedRoot/")
     }
 
     fun selfRoots(): List<File> = listOfNotNull(

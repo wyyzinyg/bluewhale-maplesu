@@ -131,17 +131,32 @@ object SensitiveGuard {
     )
 
     fun isProtected(path: String): Boolean {
-        val p = path.trim()
+        val p = path.trim().trimEnd('/')
         if (!p.startsWith("/")) return true
         if (protectedPrefixes.any { p == it || p.startsWith("$it/") }) return true
         // 其他 App 的私有目录一律不碰；只允许 BluefishSU 自己的目录。
-        if (p.startsWith("/data/user/") || p.startsWith("/data/data/")) {
-            val rel = p.removePrefix("/data/user/0/").removePrefix("/data/data/")
-            if (rel.startsWith("com.bluefish.ultra")) return false
-            return true
+        // 必须按“完整包名 + /”判断，不能用 startsWith(包名)，
+        // 否则 /data/data/com.bluefish.ultra.evil 会被误放行。
+        if (p.startsWith("/data/data/")) {
+            val pkg = p.removePrefix("/data/data/").substringBefore('/')
+            return pkg != OWN_PACKAGE
+        }
+        if (p.startsWith("/data/user/")) {
+            val tail = p.removePrefix("/data/user/")
+            if ('/' !in tail) return true
+            val pkg = tail.substringAfter('/').substringBefore('/')
+            return pkg != OWN_PACKAGE
+        }
+        if (p.startsWith("/data/user_de/")) {
+            val tail = p.removePrefix("/data/user_de/")
+            if ('/' !in tail) return true
+            val pkg = tail.substringAfter('/').substringBefore('/')
+            return pkg != OWN_PACKAGE
         }
         return false
     }
+
+    private const val OWN_PACKAGE = "com.bluefish.ultra"
 }
 
 class PathAudit(private val ledger: PathLedger) {
@@ -191,9 +206,12 @@ class DeleteEngine(
 
     fun preview(entries: List<PathEntry>, level: HideLevel): List<DeletePlan> = entries.map { entry ->
         val path = File(entry.path)
+        val canonical = runCatching { path.canonicalPath }.getOrNull()
         when {
             SensitiveGuard.isProtected(entry.path) ->
                 DeletePlan(entry, false, "受保护路径")
+            canonical != null && SensitiveGuard.isProtected(canonical) ->
+                DeletePlan(entry, false, "受保护路径（符号链接解析后）")
             !ledger.contains(entry.path) ->
                 DeletePlan(entry, false, "未登记，只审计")
             entry.minLevel.ordinal > level.ordinal ->
@@ -211,46 +229,80 @@ class DeleteEngine(
             if (!plan.allowed) continue
             val src = File(plan.entry.path)
             if (!src.exists()) continue
+            val canonical = runCatching { src.canonicalPath }.getOrNull() ?: continue
+            if (SensitiveGuard.isProtected(canonical)) continue
             val target = File(trashDir, "${System.currentTimeMillis()}-${UUID.randomUUID()}-${src.name}")
+            val origin = originFile(target.name)
             val ok = runCatching {
                 if (src.isDirectory) src.copyRecursively(target, overwrite = false)
                 else src.copyTo(target, overwrite = false)
-                if (src.isDirectory) src.deleteRecursively() else src.delete()
-                target.exists()
+                origin.writeText(src.absolutePath, Charsets.UTF_8)
+                val removed = if (src.isDirectory) src.deleteRecursively() else src.delete()
+                removed && target.exists()
             }.getOrDefault(false)
             if (ok) {
                 ledger.forget(plan.entry.path)
                 moved++
             } else {
                 runCatching { if (target.isDirectory) target.deleteRecursively() else target.delete() }
+                runCatching { origin.delete() }
             }
         }
         return moved
     }
 
     fun restore(trashName: String): Boolean {
+        if (File(trashName).name != trashName) return false
         val src = File(trashDir, trashName)
-        if (!src.exists()) return false
-        val dest = File(trashDir.parentFile ?: trashDir, trashName.substringAfterLast('-'))
+        if (!src.exists() || src.name.endsWith(ORIGIN_SUFFIX)) return false
+        val origin = originFile(trashName)
+        val originalPath = runCatching { origin.readText(Charsets.UTF_8).trim() }.getOrNull()
+        if (originalPath.isNullOrBlank()) return false
+        if (SensitiveGuard.isProtected(originalPath)) return false
+        val dest = File(originalPath)
+        if (dest.exists()) return false
+        val parent = dest.parentFile ?: return false
+        if (!parent.exists() && !parent.mkdirs()) return false
         return runCatching {
             if (src.isDirectory) src.copyRecursively(dest, overwrite = false)
             else src.copyTo(dest, overwrite = false)
-            if (src.isDirectory) src.deleteRecursively() else src.delete()
-        }.isSuccess
+            val removed = if (src.isDirectory) src.deleteRecursively() else src.delete()
+            removed && dest.exists() && origin.delete()
+        }.getOrDefault(false)
     }
 
     fun purgeExpired(nowMillis: Long = System.currentTimeMillis(), retention: Int = retentionDays): Int {
         val cutoff = nowMillis - retention.toLong() * 24L * 60L * 60L * 1000L
         var removed = 0
         trashDir.listFiles()?.forEach { f ->
+            if (f.name.endsWith(ORIGIN_SUFFIX)) return@forEach
             if (f.lastModified() < cutoff) {
-                if (runCatching { if (f.isDirectory) f.deleteRecursively() else f.delete() }.getOrDefault(false)) removed++
+                val origin = originFile(f.name)
+                if (runCatching { if (f.isDirectory) f.deleteRecursively() else f.delete() }.getOrDefault(false)) {
+                    runCatching { origin.delete() }
+                    removed++
+                }
             }
+        }
+        // 清理已经失去对应隔离项的孤儿 origin 文件。
+        trashDir.listFiles()?.forEach { f ->
+            if (!f.name.endsWith(ORIGIN_SUFFIX)) return@forEach
+            val payload = File(trashDir, f.name.removeSuffix(ORIGIN_SUFFIX))
+            if (!payload.exists() && f.lastModified() < cutoff) runCatching { f.delete() }
         }
         return removed
     }
 
-    fun trashEntries(): List<File> = trashDir.listFiles()?.sortedByDescending { it.lastModified() }.orEmpty()
+    fun trashEntries(): List<File> = trashDir.listFiles()
+        ?.filterNot { it.name.endsWith(ORIGIN_SUFFIX) }
+        ?.sortedByDescending { it.lastModified() }
+        .orEmpty()
+
+    private fun originFile(trashName: String): File = File(trashDir, "$trashName$ORIGIN_SUFFIX")
+
+    private companion object {
+        const val ORIGIN_SUFFIX = ".origin"
+    }
 }
 
 /**

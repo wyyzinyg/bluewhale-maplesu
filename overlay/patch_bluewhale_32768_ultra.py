@@ -151,15 +151,40 @@ def patch(root: Path) -> None:
         text = text.replace("BluefishSU Ultra Ultra", "BluefishSU Ultra")
         _write(p, text)
 
-    # 内置隔离区：应用启动时清理超过 3 天的自有 trash；不碰系统目录。
+    # 代码里仍会显示给用户的旧品牌/旧说明，单独定点收口。
+    _replace_once(root / "manager/src/main/java/com/maplesu/core/ui/screen/home/About7k.kt",
+                  "### BluefishSU\n", "### BluefishSU Ultra\n", "About 正文标题")
+    _replace_once(root / "manager/src/main/java/com/maplesu/core/ui/component/maple/BrandBannerArt.kt",
+                  'private const val CREDIT_RIBBON = "BluefishSU · KernelSU · 7kimisu · KernelPatch · GPL-3.0 · "',
+                  'private const val CREDIT_RIBBON = "BluefishSU Ultra · KernelSU · 7kimisu · KernelPatch · GPL-3.0 · "',
+                  "横幅微缩文字")
+    _replace_once(root / "manager/src/main/res/values-zh-rCN/strings_theme.xml",
+                  "BluefishSU Ultra主题商店。安装主题会保留你选择的首页排版和设计语言。",
+                  "MapleSU 主题商店。安装主题会保留当前首页大卡片和设计语言。",
+                  "Maple 主题源说明")
+    _replace_once(root / "manager/src/main/res/values/strings_theme.xml",
+                  "BluefishSU Ultra theme catalog. Theme packages preserve your home arrangement and design language.",
+                  "MapleSU theme catalog. Theme packages preserve the fixed large home card and design language.",
+                  "Maple 主题源说明 EN")
+    _replace_once(root / "manager/src/main/res/values-zh-rCN/strings.xml",
+                  "开始准备临时 root 环境",
+                  "请先用月虹提权助手或修补 Boot 获得 root",
+                  "无 root 入口旧文案")
+
+    # 旧版模块卡面入口已下架，同时清掉旧的自定义图，避免被备份/迁移带走。
     app = root / "manager/src/main/java/com/maplesu/core/KernelSUApplication.kt"
     _replace_once(app, "        ksuApp = this\n",
-                  "        ksuApp = this\n        runCatching { dev.maplesu.manager.hide.HideRuntime(this).purgeExpired() }\n",
+                  "        ksuApp = this\n"
+                  "        runCatching {\n"
+                  "            val hide = dev.maplesu.manager.hide.HideRuntime(this)\n"
+                  "            hide.purgeExpired()\n"
+                  "            hide.purgeLegacyModuleCards()\n"
+                  "        }\n",
                   "HideRuntime 启动清理")
 
-    # 首页备份目录
-    _replace_once(root / "manager/src/main/java/dev/maplesu/manager/installer/InstallerBootBackup.kt",
-                  '"Download/BluefishSU/backup"', '"Download/BluefishSU Ultra/backup"', "备份目录")
+    # 首页备份目录（MediaStore RELATIVE_PATH 之外的返回值也要同步，否则 UI 仍显示旧目录）。
+    backup = root / "manager/src/main/java/dev/maplesu/manager/installer/InstallerBootBackup.kt"
+    _replace_all(backup, "Download/BluefishSU/backup", "Download/BluefishSU Ultra/backup")
 
     # ── 主题默认：首次启动跟随系统 ─────────────────────────────────────
     settings_repo = root / "manager/src/main/java/com/maplesu/core/data/repository/SettingsRepositoryImpl.kt"
@@ -194,6 +219,56 @@ def patch(root: Path) -> None:
     if diag_ui.is_file():
         _replace_all(diag_ui, "/data/user_de/0/df.root/", "/data/user_de/0/com.bluefish.ultra/")
 
+    # ── 外部提权模型：首页不再提供“临时 root 模式”入口 ─────────────────
+    home_material = root / "manager/src/main/java/com/maplesu/core/ui/screen/home/HomeMaterial.kt"
+    _replace_once(home_material, '''        } else if (notInstalled && !state.isLateLoadMode) {
+            {
+                Button(
+                    onClick = actions.onJailbreakClick,
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = Color(0xFF2563EB),
+                        contentColor = Color.White,
+                    ),
+                ) {
+                    Text(stringResource(R.string.home_jailbreak))
+                }
+            }
+        } else null''', "        } else null", "Material 临时 root 按钮")
+
+    home_miuix = root / "manager/src/main/java/com/maplesu/core/ui/screen/home/HomeMiuix.kt"
+    _replace_once(home_miuix, '''                        endActions = {
+                            if (!state.isLateLoadMode) {
+                                TextButton(
+                                    text = stringResource(R.string.home_jailbreak),
+                                    onClick = actions.onJailbreakClick,
+                                    colors = ButtonDefaults.textButtonColors(
+                                        color = Color(0xFF2563EB),
+                                        textColor = Color.White,
+                                    ),
+                                )
+                            }
+                        },''', "                        endActions = {},", "Miuix 临时 root 按钮")
+
+    home_screen = root / "manager/src/main/java/com/maplesu/core/ui/screen/home/HomeScreen.kt"
+    _replace_once(home_screen, "import dev.maplesu.manager.jailbreak.JailbreakSelectionDialog\n", "", "首页提权弹层导入")
+    _replace_once(home_screen, "    var showJailbreakSelection by rememberSaveable { mutableStateOf(false) }\n", "", "首页提权弹层状态")
+    _replace_once(home_screen, "        onJailbreakClick = { showJailbreakSelection = true },", "        onJailbreakClick = {},", "首页提权动作")
+
+    # 外观页入口已删，路由也不能再留；否则深链/旧导航仍能进入死页面。
+    # 该段在 main 变量定义之后执行。
+
+    # ── 诊断口径：/dev/dfm6 只是 late-load 标记，不能等同于内核模块已装 ──
+    _replace_once(root / "manager/src/main/java/com/maplesu/core/ui/screen/home/RootDiagnostics.kt",
+                  '        "内核模块已进，但 SU 守护没起来（/dev/dfm6 存在，未扫到 ksud 进程）。"',
+                  '        "检测到 late-load 标记（/dev/dfm6），但未扫到 ksud 进程；这不等同于内核模块已装，先确认 seccomp 是否拦截 driver install。"',
+                  "诊断结论措辞")
+    _replace_once(root / "manager/src/main/java/com/maplesu/core/ui/screen/home/RootDiagnostics.kt",
+                  '''        snapshot.dfm6 ->
+            "DirtyFrag 半激活：内核节点在、ksud 缺失；重启后重试越狱，或改用修补 Boot 镜像"''',
+                  '''        snapshot.dfm6 ->
+            "检测到 DirtyFrag 标记但 ksud 缺失；本应用不再自行 late-load，请在月虹提权助手中确认 BluefishSU Ultra 已授权，或改用修补 Boot 镜像"''',
+                  "诊断下一步措辞")
+
     # ── 首页固定大卡片 / 去掉布局入口 ─────────────────────────────────
     t = root / "manager/src/main/java/com/maplesu/core/theme/ThemeHomeLayout.kt"
     _replace_once(t, "entries.find { it.value == stored } ?: Three", "Large", "固定大卡片")
@@ -225,6 +300,9 @@ def patch(root: Path) -> None:
 
     main = root / "manager/src/main/java/com/maplesu/core/ui/MainActivity.kt"
     _replace_once(main, "                            entry<Route.ThemeLayout>(swipeDismiss = swipeDismiss) { com.maplesu.core.ui.screen.settings.ThemeLayoutScreen() }\n", "", "布局路由")
+    _replace_once(main, "                            entry<Route.AppearanceImages>(swipeDismiss = swipeDismiss) { AppearanceImagesScreen() }\n", "", "图片页死路由")
+    _replace_once(main, "                            entry<Route.ThemeFont>(swipeDismiss = swipeDismiss) { com.maplesu.core.ui.screen.settings.ThemeFontScreen() }\n", "", "字体页死路由")
+    _replace_once(main, "                            entry<Route.ThemeMedia>(swipeDismiss = swipeDismiss) { com.maplesu.core.ui.screen.settings.ThemeMediaScreen() }\n", "", "媒体页死路由")
     _replace_once(settings, "import dev.maplesu.manager.workmode.ui.WorkModeSwitchSheet\n", "", "设置页工作模式导入")
     _replace_once(settings, "    var showWorkModeSheet by rememberSaveable { mutableStateOf(false) }\n", "", "设置页工作模式状态")
     _replace_once(settings, """        onOpenWorkMode = {
