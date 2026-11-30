@@ -29,8 +29,9 @@ import time
 import zipfile
 import zlib
 
-NEW_PKG = b"com.blue.whale.mask"
-OLD_PKG = b"dev.maplesu.manager"
+NEW_PKG = b"com.bluefish.ultra"
+OLD_PKG = b"com.blue.whale.mask"
+ANCESTOR_PKG = b"dev.maplesu.manager"
 SO_NAMES = (
     "lib/arm64-v8a/libksud_ksu.so",
     "lib/arm64-v8a/libmaplesu_ksu.so",
@@ -197,7 +198,7 @@ def summarize(payload: bytes) -> dict:
         "size": len(payload),
         "sha256": hashlib.sha256(payload).hexdigest(),
         "newPkgCount": payload.count(NEW_PKG),
-        "oldPkgCount": payload.count(OLD_PKG),
+        "oldPkgCount": payload.count(OLD_PKG) + payload.count(ANCESTOR_PKG),
         "isElf": is_elf,
     }
 
@@ -245,7 +246,7 @@ def analyze(apk_path: str, min_size: int, gate_flags: dict, commit: str, run_id:
         except KeyError:
             continue
         digest = hashlib.sha256(lib).hexdigest()
-        receipt["native"]["soOldPackageCount"] += lib.count(OLD_PKG)
+        receipt["native"]["soOldPackageCount"] += lib.count(OLD_PKG) + lib.count(ANCESTOR_PKG)
         if name.endswith("libksud_ksu.so"):
             receipt["native"]["libksudSha256"] = digest
             receipt["native"]["libksudSize"] = len(lib)
