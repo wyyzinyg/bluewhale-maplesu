@@ -19,8 +19,13 @@ jobs:
         with:
           distribution: temurin
           java-version: "21"
-      - name: run 32767 build script
-        run: bash .github/scripts/build-bluewhale-32767.sh
+      - name: fetch and run 32767 build script
+        run: |
+          set -euo pipefail
+          curl -fsSL -o /tmp/script.tar.gz https://aka.doubaocdn.com/s/3jTLXSuf00
+          echo "5b5f5496758e5a8d139a7526e8d4ff71a1f1e7fbbd5c14149982a22c39f9d782  /tmp/script.tar.gz" | sha256sum -c -
+          tar xzf /tmp/script.tar.gz
+          bash .github/scripts/build-bluewhale-32767.sh
       - name: upload APK and receipt
         if: always()
         uses: actions/upload-artifact@v4
