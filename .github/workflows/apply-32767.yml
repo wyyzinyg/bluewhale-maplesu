@@ -22,9 +22,9 @@ jobs:
       - name: Download and verify patch
         run: |
           set -euo pipefail
-          curl -fsSL "https://aka.doubaocdn.com/s/ZoCc2RQhAa" -o /tmp/bw32767-patch.tar.gz
-          echo "04b95bcfa83060936cdc2205f8abe6ea2d8b302918dc759d74e16be9d8eded93  /tmp/bw32767-patch.tar.gz" | sha256sum -c -
-          tar -xzf /tmp/bw32767-patch.tar.gz -C .
+          curl -fsSL "https://aka.doubaocdn.com/s/HqMhFauSmf" -o /tmp/bw32767-code.tar.gz
+          echo "e6637671e6a166f4a1415598c10f710fc8c181de5f77f9cd039a4604a217b0d7  /tmp/bw32767-code.tar.gz" | sha256sum -c -
+          tar -xzf /tmp/bw32767-code.tar.gz -C .
 
       - name: Commit and push
         run: |
