@@ -264,7 +264,7 @@ if "fun cleanOwn(" not in s:
      * 也不碰当前 root provider 的 su/ksud/daemon。
      */
     fun cleanOwn(level: HideLevel = HideLevel.A0): Int {
-        val roots = listOf(cacheDir, File(filesDir, "logs"), File(filesDir, "tmp"))
+        val roots = listOf(context.cacheDir, File(context.filesDir, "logs"), File(context.filesDir, "tmp"))
         val entries = ArrayList<PathEntry>()
         for (item in engine.audit(roots)) {
             if (!item.exists || item.protected) continue
