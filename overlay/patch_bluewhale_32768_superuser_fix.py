@@ -351,4 +351,25 @@ replace_once(
     "superuser.material.empty.item",
 )
 
-print("OK: 32768 r6 superuser fix applied")
+
+# 10. D12：首页字标固定显示 BluefishSU Ultra，不再只在 LITE 环境可见时出现。
+#     隐藏/隐身仍由 hidesModeInfo 压住，A0/A1 状态不受影响。
+replace_once(
+    p,
+    """    val ultraVisible = shouldShowUltraBrand(brandFacts)""",
+    """    val ultraVisible = shouldShowUltraBrand(brandFacts)
+    // D12：首页字标固定显示 BluefishSU Ultra，不再只在 LITE/Ultra 环境可见时出现。
+    // 隐藏/隐身仍优先：hidesModeInfo 为真时不画任何品牌字样。
+    val wordmarkVisible = !hidesModeInfo(brandFacts)""",
+    "home.wordmark.visible",
+)
+replace_once(
+    p,
+    """    val ultra = rememberUltraWordmarkState(
+        visible = ultraVisible,""",
+    """    val ultra = rememberUltraWordmarkState(
+        visible = wordmarkVisible,""",
+    "home.wordmark.state",
+)
+
+print("OK: 32768 r6 superuser fix + D12 wordmark applied")
