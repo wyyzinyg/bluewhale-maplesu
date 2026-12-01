@@ -266,6 +266,7 @@ replace_once(
                             CheckableDropdownMenuItem(
                                 text = { Text("显示系统应用") },
                                 checked = uiState.showSystemApps,
+                                shapes = MenuDefaults.itemShape(index = 0, count = 2),
                                 onCheckedChange = {
                                     actions.onToggleShowSystemApps()
                                     showFilterMenu = false
@@ -274,6 +275,7 @@ replace_once(
                             CheckableDropdownMenuItem(
                                 text = { Text("仅显示主用户应用") },
                                 checked = uiState.showOnlyPrimaryUserApps,
+                                shapes = MenuDefaults.itemShape(index = 1, count = 2),
                                 onCheckedChange = {
                                     actions.onToggleShowOnlyPrimaryUserApps()
                                     showFilterMenu = false
