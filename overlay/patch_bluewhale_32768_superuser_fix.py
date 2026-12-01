@@ -372,4 +372,12 @@ replace_once(
     "home.wordmark.state",
 )
 
-print("OK: 32768 r6 superuser fix + D12 wordmark applied")
+# 11. D10：首页状态卡不再使用旧昵称，统一显示 BluefishSU Ultra。
+replace_once(
+    p,
+    """internal const val STATUS_CARD_TEXT = "肥肥肥肥鱼~" """.rstrip(),
+    """internal const val STATUS_CARD_TEXT = "BluefishSU Ultra" """.rstrip(),
+    "home.status.brand",
+)
+
+print("OK: 32768 r6 superuser fix + D12 wordmark + D10 status brand applied")
