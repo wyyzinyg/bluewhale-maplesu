@@ -134,6 +134,7 @@ jobs:
           fi
           python3 overlay/patch_bluewhale_32766.py src
           python3 overlay/patch_bluewhale_32768_ultra.py src
+          python3 overlay/patch_bluewhale_32768_selfroot.py src
           python3 - <<'PY'
           from pathlib import Path
           keep = "import androidx.compose.foundation.layout.fillMaxWidth\n"
