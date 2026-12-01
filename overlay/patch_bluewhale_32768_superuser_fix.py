@@ -353,6 +353,7 @@ replace_once(
 
 
 # 10. D12：首页字标固定显示 BluefishSU Ultra，不再只在 LITE 环境可见时出现。
+p, s = read("manager/src/main/java/com/maplesu/core/ui/screen/home/HomeScreen.kt")
 #     隐藏/隐身仍由 hidesModeInfo 压住，A0/A1 状态不受影响。
 replace_once(
     p,
@@ -373,6 +374,7 @@ replace_once(
 )
 
 # 11. D10：首页状态卡不再使用旧昵称，统一显示 BluefishSU Ultra。
+p, s = read("manager/src/main/java/com/maplesu/core/ui/screen/home/About7k.kt")
 replace_once(
     p,
     """internal const val STATUS_CARD_TEXT = "肥肥肥肥鱼~" """.rstrip(),
