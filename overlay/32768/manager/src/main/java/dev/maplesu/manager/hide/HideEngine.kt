@@ -131,7 +131,9 @@ object SensitiveGuard {
     )
 
     fun isProtected(path: String): Boolean {
-        val p = path.trim().trimEnd('/')
+        val p = runCatching { java.nio.file.Paths.get(path.trim()).normalize().toString() }
+            .getOrDefault(path.trim())
+            .trimEnd('/')
         if (!p.startsWith("/")) return true
         if (protectedPrefixes.any { p == it || p.startsWith("$it/") }) return true
         // 其他 App 的私有目录一律不碰；只允许 BluefishSU 自己的目录。
