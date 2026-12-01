@@ -136,6 +136,8 @@ jobs:
           python3 overlay/patch_bluewhale_32768_ultra.py src
           python3 overlay/patch_bluewhale_32768_hide_theme.py src
           python3 overlay/patch_bluewhale_32768_superuser_fix.py src
+          python3 overlay/patch_bluewhale_32768_settings_order.py src
+          python3 overlay/patch_bluewhale_32768_r8.py src
           python3 - <<'PY'
           from pathlib import Path
           keep = "import androidx.compose.foundation.layout.fillMaxWidth\n"

@@ -373,13 +373,4 @@ replace_once(
     "home.wordmark.state",
 )
 
-# 11. D10：首页状态卡不再使用旧昵称，统一显示 BluefishSU Ultra。
-p, s = read("manager/src/main/java/com/maplesu/core/ui/screen/home/About7k.kt")
-replace_once(
-    p,
-    """internal const val STATUS_CARD_TEXT = "肥肥肥肥鱼~" """.rstrip(),
-    """internal const val STATUS_CARD_TEXT = "BluefishSU Ultra" """.rstrip(),
-    "home.status.brand",
-)
-
-print("OK: 32768 r6 superuser fix + D12 wordmark + D10 status brand applied")
+print("OK: 32768 r6 superuser fix + D12 wordmark applied")

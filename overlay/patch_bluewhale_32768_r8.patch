@@ -1,0 +1,1424 @@
+diff -ruN '--exclude=assets' '--exclude=build' a/manager/src/main/AndroidManifest.xml b/manager/src/main/AndroidManifest.xml
+--- a/manager/src/main/AndroidManifest.xml	2026-12-02 00:28:03.882090331 +0800
++++ b/manager/src/main/AndroidManifest.xml	2026-12-01 21:52:06.253228000 +0800
+@@ -131,6 +131,7 @@
+             <intent-filter>
+                 <action android:name="android.intent.action.BOOT_COMPLETED" />
+                 <action android:name="android.intent.action.LOCKED_BOOT_COMPLETED" />
++                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+             </intent-filter>
+         </receiver>
+ 
+diff -ruN '--exclude=assets' '--exclude=build' a/manager/src/main/java/com/maplesu/core/KernelSUApplication.kt b/manager/src/main/java/com/maplesu/core/KernelSUApplication.kt
+--- a/manager/src/main/java/com/maplesu/core/KernelSUApplication.kt	2026-12-02 00:28:04.354094640 +0800
++++ b/manager/src/main/java/com/maplesu/core/KernelSUApplication.kt	2026-12-01 21:53:37.613080000 +0800
+@@ -575,8 +575,6 @@
+             val hide = dev.maplesu.manager.hide.HideRuntime(this)
+             hide.purgeExpired()
+             hide.purgeLegacyModuleCards()
+-            // A0/A1 自有痕迹清扫：只动 cache / files/logs / files/tmp，移入 3 天隔离区。
+-            hide.cleanOwn(dev.maplesu.manager.hide.HideLevel.A0)
+         }
+ 
+         if (!isUserUnlocked()) {
+@@ -596,6 +594,12 @@
+                 dev.maplesu.manager.runtime.RootExecutionRouter.production(this),
+             )
+         }.onFailure { Log.w(TAG, "RootExec router unavailable (fail-closed)", it) }
++        // A1 只在 router 安装后跑；后台 IO，失败不阻断启动。A0 不跑自清扫。
++        Thread {
++            runCatching {
++                dev.maplesu.manager.hide.HideRuntime(this@KernelSUApplication).cleanA1IfRoot()
++            }
++        }.start()
+         // KSU 后端日志出口（Normal，2026-11-01）：`KsuLog` 默认只写内存环形缓冲，
+         // 这里接到 logcat，让 `ksu.unavailable` / `ksu.rejected` 在设备上可见
+         // （只挂 sink，不触碰任何后端、无 root 调用；LITE 下等价于多一条日志转发）。
+diff -ruN '--exclude=assets' '--exclude=build' a/manager/src/main/java/com/maplesu/core/theme/ThemeRepository.kt b/manager/src/main/java/com/maplesu/core/theme/ThemeRepository.kt
+--- a/manager/src/main/java/com/maplesu/core/theme/ThemeRepository.kt	2026-12-02 00:28:03.898090477 +0800
++++ b/manager/src/main/java/com/maplesu/core/theme/ThemeRepository.kt	2026-12-01 21:50:46.786759000 +0800
+@@ -356,8 +356,7 @@
+         internal val ownedPreferences = setOf("color_mode", "key_color", "miuix_monet", "color_style", "color_spec",
+             "wallpaper_path", "wallpaper_kind", "wallpaper_land_path", "wallpaper_land_kind", "wallpaper_dim", "wallpaper_blur",
+             "wallpaper_seed", "wallpaper_seed_color", "ui_translucent", "ui_translucent_alpha")
+-        private val independentPreferences = setOf("theme_store_mode", "theme_store_intro", "theme_language",
+-            ThemeStoreSource.PREFERENCE, ThemeStoreSource.CUSTOM_URL)
++        private val independentPreferences = setOf("theme_language")
+         private fun wallpaperValues(config: JSONObject, assets: File): Map<String,Any> =
+             ThemeDocument.preferenceValues(config,assets).toMutableMap().apply {
+                 val files = assets.listFiles()?.associateBy { it.name }.orEmpty()
+diff -ruN '--exclude=assets' '--exclude=build' a/manager/src/main/java/com/maplesu/core/theme/ThemeStore.kt b/manager/src/main/java/com/maplesu/core/theme/ThemeStore.kt
+--- a/manager/src/main/java/com/maplesu/core/theme/ThemeStore.kt	2026-12-02 00:28:03.905090541 +0800
++++ b/manager/src/main/java/com/maplesu/core/theme/ThemeStore.kt	1970-01-01 07:30:00.000000000 +0730
+@@ -1,279 +0,0 @@
+-package com.maplesu.core.theme
+-
+-import android.content.Context
+-import kotlinx.coroutines.Dispatchers
+-import kotlinx.coroutines.currentCoroutineContext
+-import kotlinx.coroutines.ensureActive
+-import kotlinx.coroutines.withContext
+-import kotlinx.coroutines.coroutineScope
+-import kotlinx.coroutines.launch
+-import kotlinx.coroutines.CoroutineStart
+-import kotlinx.coroutines.awaitCancellation
+-import kotlinx.coroutines.CancellationException
+-import okhttp3.Response
+-import okhttp3.OkHttpClient
+-import okhttp3.Request
+-import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
+-import org.json.JSONArray
+-import org.json.JSONObject
+-import java.io.File
+-import java.io.FileOutputStream
+-import java.security.MessageDigest
+-import java.util.concurrent.TimeUnit
+-
+-data class StoreTheme(
+-    val id: String, val name: String, val author: String, val version: String,
+-    val description: String, val type: String, val source: String,
+-    val preview: String, val download: String, val sha256: String = "",
+-    val mirrors: List<String> = emptyList(),
+-) {
+-    val downloadSources: List<String> get() = (listOf(download)+mirrors).distinct()
+-    internal fun json() = JSONObject().put("id", id).put("name", name).put("author", author)
+-        .put("version", version).put("description", description).put("type", type).put("source", source)
+-        .put("preview_url", preview).put("download_url", download).put("download_sha256", sha256)
+-        .put("download_mirrors",JSONArray(mirrors))
+-    companion object {
+-        internal fun read(j: JSONObject): StoreTheme {
+-            val id = j.get("id").toString(); val url = normalizeStoreUrl(j.getString("download_url"))
+-            require(id.isNotBlank() && url.startsWith("https://")) { "Invalid theme entry" }
+-            return StoreTheme(id, j.getString("name"), j.optString("author"), j.optString("version"),
+-                j.optString("description"), j.optString("type", "phone"), j.optString("source"),
+-                normalizeStoreUrl(j.optString("preview_url")), url, j.optString("download_sha256").lowercase(),
+-                j.optJSONArray("download_mirrors")?.let { array -> (0 until array.length()).mapNotNull {
+-                    normalizeStoreUrl(array.optString(it)).takeIf { candidate -> candidate.toHttpUrlOrNull()?.isHttps == true }
+-                }.distinct() }.orEmpty())
+-        }
+-
+-        private fun normalizeStoreUrl(value: String): String {
+-            val trimmed = value.trim()
+-            val url = trimmed.toHttpUrlOrNull() ?: return trimmed
+-            if (url.scheme != "http" || !(url.host == "folk.mysqil.com" || url.host.endsWith(".folk.mysqil.com"))) return trimmed
+-            return url.newBuilder().scheme("https").port(if (url.port == 80) 443 else url.port).build().toString()
+-        }
+-    }
+-}
+-
+-class ThemeStore internal constructor(context: Context, private val client: OkHttpClient = OkHttpClient.Builder()
+-    .connectTimeout(20, TimeUnit.SECONDS).readTimeout(30, TimeUnit.SECONDS).callTimeout(60,TimeUnit.SECONDS)
+-    .followSslRedirects(false).build()) {
+-    private val context = context.applicationContext
+-    private val root = File(context.filesDir, "themes/store").apply { mkdirs() }
+-    private val prefs get() = com.maplesu.core.ui.util.AppearancePreferences.prefs(context)
+-    fun source(): ThemeStoreSource = runCatching { ThemeStoreSource.resolve(
+-        prefs.getString(ThemeStoreSource.PREFERENCE,null),prefs.getString(ThemeStoreSource.CUSTOM_URL,"").orEmpty())
+-    }.getOrDefault(ThemeStoreSource.Maple)
+-
+-    suspend fun source(value: ThemeStoreSource): Unit = withContext(Dispatchers.IO) {
+-        val checked = ThemeStoreSource.resolve(value.id,value.url)
+-        val editor = prefs.edit().putString(ThemeStoreSource.PREFERENCE,checked.id)
+-        if (checked.id == "custom") editor.putString(ThemeStoreSource.CUSTOM_URL,checked.url)
+-        check(editor.commit()) { "Theme source preferences commit failed" }
+-    }
+-    private fun key(theme: StoreTheme) = digest("${theme.id}\n${theme.version}\n${theme.download}\n${theme.sha256}".toByteArray())
+-    internal fun identity(theme: StoreTheme) = "${theme.id}@${theme.version}:${key(theme)}"
+-    fun packageFile(theme: StoreTheme) = File(root, "${key(theme)}.fpt")
+-    fun samePackage(a: StoreTheme, b: StoreTheme) = key(a) == key(b)
+-
+-    private suspend fun <T> response(request: Request, block: suspend (Response) -> T): T = coroutineScope {
+-        val call = client.newCall(request)
+-        val cancellation = launch(start = CoroutineStart.UNDISPATCHED) {
+-            try { awaitCancellation() } finally { call.cancel() }
+-        }
+-        try { call.execute().use { response ->
+-            check(response.request.url.isHttps) { "HTTPS required" }
+-            block(response)
+-        } } finally { cancellation.cancel() }
+-    }
+-
+-    suspend fun index(refresh: Boolean = true, source: ThemeStoreSource = source()): List<StoreTheme> = withContext(Dispatchers.IO) {
+-        val index = File(root,"catalogs/${digest(source.url.toByteArray())}.json")
+-        if (!refresh) {
+-            val cached = if (index.isFile) index else File(root,"index.json").takeIf { source == ThemeStoreSource.Fina && it.isFile }
+-            val parsed = cached?.let { parse(it.readText(), source.url) }.orEmpty()
+-            return@withContext parsed
+-        }
+-        var failure: Exception? = null
+-        for (url in source.urls) {
+-            currentCoroutineContext().ensureActive()
+-            try {
+-                val (text,origin) = response(Request.Builder().url(url).build()) {
+-                    check(it.isSuccessful) { "HTTP ${it.code}" }
+-                    readSmall(it.body.byteStream(), 8 * 1024 * 1024).toString(Charsets.UTF_8) to it.request.url.toString()
+-                }
+-                val parsed = parse(text,origin)
+-                // Store absolute URLs so a mirror's relative package paths stay correct offline.
+-                val cache = JSONArray(parsed.map { it.json() }).toString()
+-                currentCoroutineContext().ensureActive()
+-                check(index.parentFile!!.mkdirs() || index.parentFile!!.isDirectory)
+-                val temp = File(index.parentFile,"${index.name}.part")
+-                temp.writeText(cache); check(temp.renameTo(index))
+-                return@withContext parsed
+-            } catch (e: CancellationException) { throw e }
+-            catch (e: Exception) { failure = e }
+-        }
+-        throw requireNotNull(failure)
+-    }
+-
+-    suspend fun local(): List<StoreTheme> = withContext(Dispatchers.IO) {
+-        root.listFiles()?.filter { it.extension == "json" && it.name != "index.json" && !it.name.endsWith(".partial.json") }
+-            ?.sortedByDescending { it.lastModified() }
+-            ?.mapNotNull { runCatching { StoreTheme.read(JSONObject(it.readText())) }.getOrNull() }
+-            ?.filter { packageFile(it).isFile }?.distinctBy(::key)?.sortedBy { it.name.lowercase() }.orEmpty()
+-    }
+-
+-    suspend fun delete(theme: StoreTheme): Unit = withContext(Dispatchers.IO) {
+-        check(!packageFile(theme).exists() || packageFile(theme).delete())
+-        File(root, "${key(theme)}.json").delete()
+-    }
+-
+-    suspend fun paused(): StoreTheme? = withContext(Dispatchers.IO) {
+-        root.listFiles()?.filter { it.name.endsWith(".partial.json") }?.sortedByDescending { it.lastModified() }
+-            ?.firstNotNullOfOrNull { file -> runCatching {
+-                StoreTheme.read(JSONObject(file.readText()).getJSONObject("theme"))
+-                    .takeIf { File(root,"${key(it)}.part").isFile }
+-            }.getOrNull() }
+-    }
+-
+-    suspend fun download(theme: StoreTheme, progress: (Long, Long) -> Unit): File = withContext(Dispatchers.IO) {
+-        val previousUrl = runCatching { JSONObject(File(root,"${key(theme)}.partial.json").readText()).optString("url") }.getOrNull()
+-        val sources = theme.downloadSources.let { if (previousUrl in it) listOf(previousUrl!!)+it.filterNot { url -> url == previousUrl } else it }
+-        var failure: Exception? = null
+-        for (url in sources) {
+-            currentCoroutineContext().ensureActive()
+-            try { return@withContext downloadFrom(theme,url,progress) }
+-            catch (e: CancellationException) { throw e }
+-            catch (e: Exception) { failure=e }
+-        }
+-        throw requireNotNull(failure)
+-    }
+-
+-    private suspend fun downloadFrom(theme: StoreTheme, url: String, progress: (Long, Long) -> Unit): File {
+-        val key = key(theme)
+-        val partial = File(root, "$key.part")
+-        val state = File(root, "$key.partial.json")
+-        var resume = runCatching { JSONObject(state.readText()) }.getOrNull()
+-        if (resume?.optString("url") != url || resume?.optString("sha256") != theme.sha256) {
+-            partial.delete(); state.delete(); resume = null
+-        }
+-        val offset = partial.takeIf { it.isFile }?.length() ?: 0L
+-        val request = Request.Builder().url(url).header("Accept-Encoding", "identity")
+-        if (offset > 0L) {
+-            request.header("Range", "bytes=$offset-")
+-            (resume?.optString("etag")?.takeIf { it.isNotBlank() } ?: resume?.optString("lastModified")?.takeIf { it.isNotBlank() })
+-                ?.let { request.header("If-Range", it) }
+-        }
+-        response(request.build()) { response ->
+-            if (response.code == 416) { partial.delete(); state.delete() }
+-            check(response.code == 200 || response.code == 206) { "HTTP ${response.code}" }
+-            val range = response.header("Content-Range")
+-            val match = range?.let { Regex("bytes (\\d+)-(\\d+)/(\\d+|\\*)").matchEntire(it) }
+-            val append = response.code == 206 && offset > 0
+-            if (response.code == 206) {
+-                if (match == null || match.groupValues[1].toLong() != offset) {
+-                    partial.delete(); state.delete(); error("Invalid Content-Range; retry from start")
+-                }
+-                val previous = resume?.optString("etag").orEmpty()
+-                if (previous.isNotEmpty() && response.header("ETag") != previous) {
+-                    partial.delete(); state.delete(); error("Download identity changed; retry from start")
+-                }
+-                val previousDate = resume?.optString("lastModified").orEmpty()
+-                if (previous.isEmpty() && previousDate.isNotEmpty() && response.header("Last-Modified") != previousDate) {
+-                    partial.delete(); state.delete(); error("Download identity changed; retry from start")
+-                }
+-            }
+-            val start = if (append) offset else 0L
+-            val rangeTotal = match?.groupValues?.get(3)?.takeIf { it != "*" }?.toLongOrNull()
+-            val total = rangeTotal ?: response.body.contentLength().let { if (it < 0) -1 else start + it }
+-            require(total <= 1024L * 1024 * 1024 + 32L * 1024 * 1024) { "Theme too large" }
+-            state.writeText(JSONObject().put("url", url).put("sha256", theme.sha256).put("theme",theme.json())
+-                .put("etag", response.header("ETag").orEmpty()).put("lastModified",response.header("Last-Modified").orEmpty()).toString())
+-            response.body.byteStream().use { input -> FileOutputStream(partial, append).use { output ->
+-                val buffer = ByteArray(65536); var done = start
+-                while (true) {
+-                    currentCoroutineContext().ensureActive()
+-                    val n = input.read(buffer); if (n < 0) break
+-                    done += n; require(done <= 1024L * 1024 * 1024 + 32L * 1024 * 1024)
+-                    output.write(buffer, 0, n); progress(done, total)
+-                }
+-                output.fd.sync()
+-                check(total < 0 || done == total) { "Incomplete download; resume available" }
+-            } }
+-        }
+-        if (theme.sha256.isNotEmpty()) {
+-            require(theme.sha256.matches(Regex("[0-9a-f]{64}"))) { "Invalid SHA-256" }
+-            val actual = partial.inputStream().use { input ->
+-                val md = MessageDigest.getInstance("SHA-256"); val buffer = ByteArray(65536)
+-                while (true) { currentCoroutineContext().ensureActive(); val n = input.read(buffer); if (n < 0) break; md.update(buffer,0,n) }
+-                md.digest().joinToString("") { "%02x".format(it) }
+-            }
+-            if (actual != theme.sha256) { partial.delete(); state.delete(); error("SHA-256 mismatch") }
+-        }
+-        // Validate the actual container before publishing a library item. Applying remains separate.
+-        val repo = ThemeRepository(context)
+-        val prepared = try { repo.prepare(android.net.Uri.fromFile(partial)) }
+-            catch (e: CancellationException) { throw e }
+-            catch (e: Exception) { partial.delete(); state.delete(); throw e }
+-        repo.discard(prepared)
+-        currentCoroutineContext().ensureActive()
+-        val target = packageFile(theme)
+-        if (target.exists()) check(target.delete()) { "Unable to replace cached package" }
+-        check(partial.renameTo(target))
+-        try {
+-            val metadata = File(root, "$key.json.part")
+-            FileOutputStream(metadata).use { it.write(theme.json().toString().toByteArray()); it.fd.sync() }
+-            check(metadata.renameTo(File(root, "$key.json")))
+-        } catch (e: Exception) { target.delete(); throw e }
+-        state.delete()
+-        return target
+-    }
+-
+-    suspend fun discardDownload(theme: StoreTheme): Unit = withContext(Dispatchers.IO) {
+-        File(root, "${key(theme)}.part").delete(); File(root, "${key(theme)}.partial.json").delete()
+-    }
+-
+-    suspend fun preview(url: String, cachedOnly: Boolean = false): File? = withContext(Dispatchers.IO) {
+-        if (!url.startsWith("https://")) return@withContext null
+-        val cache = File(context.cacheDir, "theme_previews").apply { mkdirs() }
+-        val file = File(cache, digest(url.toByteArray()))
+-        if (file.isFile) return@withContext file
+-        if (cachedOnly) return@withContext null
+-        try {
+-            response(Request.Builder().url(url).build()) {
+-                check(it.isSuccessful)
+-                val bytes = readSmall(it.body.byteStream(), 16 * 1024 * 1024)
+-                val part = File(cache, "${file.name}.part"); part.writeBytes(bytes); check(part.renameTo(file))
+-            }
+-            // Bound disposable previews without ever collecting installed theme resources.
+-            var size = cache.listFiles()?.sumOf { it.length() } ?: 0L
+-            cache.listFiles()?.sortedBy { it.lastModified() }?.filter { it != file }?.forEach {
+-                if (size > 96L * 1024 * 1024) { val length = it.length(); if (it.delete()) size -= length }
+-            }
+-            file
+-        } catch (e: CancellationException) { throw e } catch (_: Exception) { null }
+-    }
+-
+-    companion object {
+-        internal fun parse(text: String, indexUrl: String? = null): List<StoreTheme> {
+-            val array = JSONArray(text)
+-            val base = indexUrl?.toHttpUrlOrNull()
+-            fun resolve(value: String) = if (value.isBlank()) value else base?.resolve(value)?.toString() ?: value
+-            val entries = (0 until array.length()).mapNotNull { runCatching {
+-                val entry = JSONObject(array.getJSONObject(it).toString())
+-                listOf("download_url","preview_url").forEach { field ->
+-                    if (entry.has(field)) entry.put(field,resolve(entry.getString(field)))
+-                }
+-                entry.optJSONArray("download_mirrors")?.let { urls ->
+-                    entry.put("download_mirrors",JSONArray((0 until urls.length()).map { resolve(urls.getString(it)) }))
+-                }
+-                StoreTheme.read(entry)
+-            }.getOrNull() }
+-            check(array.length() == 0 || entries.isNotEmpty()) { "Theme index has no supported entries" }
+-            return entries.distinctBy { it.id }
+-        }
+-        private fun digest(bytes: ByteArray) = MessageDigest.getInstance("SHA-256").digest(bytes).joinToString("") { "%02x".format(it) }
+-        private fun readSmall(input: java.io.InputStream, limit: Int): ByteArray = input.use {
+-            val out = java.io.ByteArrayOutputStream(); val buffer = ByteArray(16384); var total = 0
+-            while (true) { val n = it.read(buffer); if (n < 0) break; total += n; require(total <= limit); out.write(buffer,0,n) }; out.toByteArray()
+-        }
+-    }
+-}
+diff -ruN '--exclude=assets' '--exclude=build' a/manager/src/main/java/com/maplesu/core/theme/ThemeStoreSource.kt b/manager/src/main/java/com/maplesu/core/theme/ThemeStoreSource.kt
+--- a/manager/src/main/java/com/maplesu/core/theme/ThemeStoreSource.kt	2026-12-02 00:28:03.905090541 +0800
++++ b/manager/src/main/java/com/maplesu/core/theme/ThemeStoreSource.kt	1970-01-01 07:30:00.000000000 +0730
+@@ -1,35 +0,0 @@
+-package com.maplesu.core.theme
+-
+-import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
+-
+-/** A catalog endpoint is independent of theme authorship, UI skin and download mode. */
+-data class ThemeStoreSource(val id: String, val url: String) {
+-    val urls: List<String> get() = when (this) {
+-        Maple -> listOf(url, MAPLE_BACKUP)
+-        else -> listOf(url)
+-    }
+-
+-    companion object {
+-        val Maple = ThemeStoreSource("maplesu", "https://fengqiufq.github.io/maplesu-theme-market/index.json")
+-        val Fina = ThemeStoreSource("finasu", "https://folk.mysqil.com/api/themes")
+-        const val MAPLE_BACKUP = "https://raw.githubusercontent.com/FengQiuFQ/maplesu-theme-market/main/index.json"
+-        const val PREFERENCE = "theme_store_source"
+-        const val CUSTOM_URL = "theme_store_custom_url"
+-
+-        fun custom(value: String): ThemeStoreSource {
+-            val url = requireNotNull(value.trim().toHttpUrlOrNull()) { "Invalid theme index URL" }
+-            require(url.isHttps && url.username.isEmpty() && url.password.isEmpty() && url.fragment == null) {
+-                "Use an HTTPS theme index URL without credentials or a fragment"
+-            }
+-            return ThemeStoreSource("custom", url.toString())
+-        }
+-
+-        internal fun resolve(id: String?, customUrl: String): ThemeStoreSource = when (id) {
+-            Maple.id -> Maple
+-            Fina.id -> Fina
+-            "custom" -> custom(customUrl)
+-            // 默认不自动应用任何主题；源只作为商店浏览入口，默认给 MapleSU。
+-            else -> Maple
+-        }
+-    }
+-}
+diff -ruN '--exclude=assets' '--exclude=build' a/manager/src/main/java/com/maplesu/core/ui/MainActivity.kt b/manager/src/main/java/com/maplesu/core/ui/MainActivity.kt
+--- a/manager/src/main/java/com/maplesu/core/ui/MainActivity.kt	2026-12-02 00:28:04.352094622 +0800
++++ b/manager/src/main/java/com/maplesu/core/ui/MainActivity.kt	2026-12-01 21:52:06.237309000 +0800
+@@ -1,5 +1,6 @@
+ package com.maplesu.core.ui
+ 
++import com.maplesu.core.ui.security.A0HideState
+ import android.annotation.SuppressLint
+ import android.app.NotificationManager
+ import android.content.Intent
+diff -ruN '--exclude=assets' '--exclude=build' a/manager/src/main/java/com/maplesu/core/ui/screen/home/HomeMiuix.kt b/manager/src/main/java/com/maplesu/core/ui/screen/home/HomeMiuix.kt
+--- a/manager/src/main/java/com/maplesu/core/ui/screen/home/HomeMiuix.kt	2026-12-02 00:28:04.349094595 +0800
++++ b/manager/src/main/java/com/maplesu/core/ui/screen/home/HomeMiuix.kt	2026-12-01 17:11:25.523383000 +0800
+@@ -276,7 +276,7 @@
+                         if (ultraEnvironment != null) {
+                             UltraEnvironmentUpdateCardMiuix(ultraEnvironment, modifier = sideInset)
+                         }
+-            // 单模式：首页不再渲染「切换工作模式」入口。
++                        // 单模式：首页不再渲染「切换工作模式」入口。
+                         // 「安装 / 激活系统环境」：2026-10-29 按用户要求从设置页移到首页。
+                         // 本机有凭据且环境未安装时显示，并按实时通道结果提供安装或镜像入口。
+                         Column(modifier = sideInset) {
+diff -ruN '--exclude=assets' '--exclude=build' a/manager/src/main/java/com/maplesu/core/ui/screen/home/HomeScreen.kt b/manager/src/main/java/com/maplesu/core/ui/screen/home/HomeScreen.kt
+--- a/manager/src/main/java/com/maplesu/core/ui/screen/home/HomeScreen.kt	2026-12-02 00:28:04.456095571 +0800
++++ b/manager/src/main/java/com/maplesu/core/ui/screen/home/HomeScreen.kt	2026-12-01 19:22:19.215342000 +0800
+@@ -24,6 +24,7 @@
+ import com.maplesu.core.ui.navigation3.Navigator
+ import com.maplesu.core.ui.navigation3.Route
+ import com.maplesu.core.ui.viewmodel.HomeViewModel
++import dev.maplesu.manager.jailbreak.JailbreakSelectionDialog
+ import dev.maplesu.manager.workmode.ui.WorkModeSwitchSheet
+ 
+ @Composable
+@@ -41,6 +42,7 @@
+     val latestIsCurrentPage by rememberUpdatedState(isCurrentPage)
+     val initialResumeHandled = rememberSaveable { mutableStateOf(false) }
+     var initialPageEntryHandled by rememberSaveable { mutableStateOf(false) }
++    var showJailbreakSelection by rememberSaveable { mutableStateOf(false) }
+ 
+     // A（Lite 隐藏）生效（含读失败 UNKNOWN）→ 首页整体走与 KSU 隐身**同一条**
+     // 「未安装」伪装路径（见 HomeUiState.asLiteHiddenNotInstalled）；同时切换模式入口
+@@ -89,7 +91,7 @@
+         displayState.environmentMode)
+     val aboutShowsModes = !suppressEntries && !hidesModeInfo(brandFacts)
+     val ultraVisible = shouldShowUltraBrand(brandFacts)
+-    // D12：首页字标固定显示 BluefishSU Ultra，不再只在 LITE/Ultra 环境可见时出现。
++    // D12：字标固定显示 BluefishSU Ultra，不再只在 LITE/Ultra 环境可见时出现。
+     // 隐藏/隐身仍优先：hidesModeInfo 为真时不画任何品牌字样。
+     val wordmarkVisible = !hidesModeInfo(brandFacts)
+     // 主卡与顶部字样复用同一个结果；不修改原检测，也不把安装事实当成 root 能力。
+@@ -118,19 +120,14 @@
+         foreground = isCurrentPage && navigator.current() in listOf(Route.Main, Route.Home),
+     )
+ 
+-    val installLockDialog = rememberInfoDialog()
+-    val installLockTitle = stringResource(R.string.install_bl_locked_title)
+-    val installLockMessage = stringResource(R.string.install_bl_locked_message)
+     val actions = HomeActions(
++        // 修补镜像不需要 root，也不写当前分区：BL 锁定、无 root 时只是不能“直接安装”。
++        // 入口必须照常进安装页，由安装页自己隐藏写入按钮并保留“选择镜像 → 修补 → 导出”。
+         onInstallClick = {
+-            if (statusState.bootloaderLocked && !statusState.isRootAvailable) {
+-                installLockDialog.show(installLockTitle, installLockMessage)
+-            } else {
+-                navigator.push(Route.Install)
+-            }
++            navigator.push(Route.Install)
+         },
+         onOpenUrl = uriHandler::openUri,
+-        onJailbreakClick = {},
++        onJailbreakClick = { showJailbreakSelection = true },
+         onEnvironmentRetry = viewModel::refresh,
+         onManageModules = { navigator.push(Route.Module) },
+         onFeedbackClick = { openFeedbackInBrowser(context) },
+@@ -151,8 +148,6 @@
+     // W20/W21 外部 Root 迁移入口：有 root、未识别本机模式且非安全模式时显示；
+     // 隐身时 HomeUiState 已被 asStealthKernelNotReady 归一化 ⇒ 条件自然为 false（00 §3.8 隐身互斥）。
+ 
+-        // 3.22.11-bw：蓝鱼不再自带提权，越狱选择弹窗整体移除（root 由外部工具提供）。
+-
+ 
+     // 隐藏一旦生效，选择框随入口一起收起，不留下任何模式信息。
+     WorkModeSwitchSheet(
+diff -ruN '--exclude=assets' '--exclude=build' a/manager/src/main/java/com/maplesu/core/ui/screen/home/RootDiagnostics.kt b/manager/src/main/java/com/maplesu/core/ui/screen/home/RootDiagnostics.kt
+--- a/manager/src/main/java/com/maplesu/core/ui/screen/home/RootDiagnostics.kt	2026-12-02 00:28:04.353094631 +0800
++++ b/manager/src/main/java/com/maplesu/core/ui/screen/home/RootDiagnostics.kt	2026-12-01 17:14:31.261429000 +0800
+@@ -419,7 +419,10 @@
+     // A2 需要 BL 解锁 + 本设备内核 token；KSU/临时 root 只能到 A1。
+     val hideRuntime = runCatching { dev.maplesu.manager.hide.HideRuntime(context) }.getOrNull()
+     val hideAudit = hideRuntime?.let { runCatching { it.auditSelf() }.getOrNull() } ?: emptyList()
+-    val hideLevel = if (!state.isRootAvailable) "A0" else "A1"
++    val hideLevel = when {
++        !state.isRootAvailable -> "A0"
++        else -> "A1"
++    }
+     val hideReason = when (hideLevel) {
+         "A0" -> "未获得可用的 root（或管理器未被授权）；只做应用层自身隐藏"
+         "A1" -> "已获得运行时 root；只清 BluefishSU 自有痕迹，不做 mount/proc 伪装"
+@@ -600,7 +603,7 @@
+         snapshot.sucompatEffective ->
+             "当前只是半激活 root：su 可执行但 ksud 缺失；重启后重新越狱，或改用修补 Boot 镜像"
+         snapshot.dfm6 ->
+-            "检测到 DirtyFrag 标记但 ksud 缺失；本应用不再自行 late-load，请在月虹提权助手中确认 BluefishSU Ultra 已授权，或改用修补 Boot 镜像"
++            "检测到 DirtyFrag 标记但 ksud 缺失；点首页的“修复 Root”重新执行内置接管，或改用修补 Boot 镜像"
+         else ->
+             "无 root 通道；修补 Boot 镜像是最稳路径"
+     })
+diff -ruN '--exclude=assets' '--exclude=build' a/manager/src/main/java/com/maplesu/core/ui/screen/settings/SettingsMaterial.kt b/manager/src/main/java/com/maplesu/core/ui/screen/settings/SettingsMaterial.kt
+--- a/manager/src/main/java/com/maplesu/core/ui/screen/settings/SettingsMaterial.kt	2026-12-02 00:28:04.563096548 +0800
++++ b/manager/src/main/java/com/maplesu/core/ui/screen/settings/SettingsMaterial.kt	2026-12-01 22:37:26.157486000 +0800
+@@ -47,6 +47,10 @@
+ import androidx.compose.material3.TopAppBarDefaults
+ import androidx.compose.material3.TopAppBarScrollBehavior
+ import androidx.compose.material3.TopAppBarState
++import androidx.compose.runtime.LaunchedEffect
++import androidx.compose.ui.platform.LocalContext
++import android.widget.Toast
++import com.maplesu.core.ui.security.A0HideState
+ import androidx.compose.runtime.Composable
+ import androidx.compose.runtime.getValue
+ import androidx.compose.runtime.mutableStateOf
+@@ -226,7 +230,7 @@
+                 // Normal（KSU）专属：传统 SU 命令支持 + 六项内核设置（行级再受能力位约束）。
+                 val ksuRows = if (modePolicy.shows(SettingsSection.KSU_FEATURES)) {
+                     visibleKsuRows(uiState.capabilities)
+-                        .filterNot { it == KsuRowId.SELINUX_HIDE && uiState.jailbreakSelinuxHide.visible }
++                        .filterNot { it == KsuRowId.SELINUX_HIDE }
+                 } else {
+                     emptyList()
+                 }
+@@ -237,6 +241,7 @@
+                             add { SuCompatRowMaterial(uiState, actions) }
+                         }
+                         ksuRows.forEach { row -> add { KsuSwitchRowMaterial(row, uiState, actions) } }
++                        add { A0HideRowMaterial() }
+                     },
+                 )
+ 
+@@ -339,6 +344,26 @@
+     )
+ }
+ 
++@Composable
++private fun A0HideRowMaterial() {
++    val context = LocalContext.current
++    var enabled by rememberSaveable { mutableStateOf(A0HideState.isEnabled(context)) }
++    LaunchedEffect(Unit) { enabled = A0HideState.isEnabled(context) }
++    SegmentedSwitchItem(
++        icon = Icons.Filled.VisibilityOff,
++        title = stringResource(R.string.settings_a0_hide),
++        summary = stringResource(R.string.settings_a0_hide_summary),
++        checked = enabled,
++        onCheckedChange = { next ->
++            if (A0HideState.setEnabled(context, next)) {
++                enabled = next
++            } else {
++                Toast.makeText(context, R.string.ui_polish_setting_failed, Toast.LENGTH_SHORT).show()
++            }
++        },
++    )
++}
++
+ @Composable
+ private fun SuCompatRowMaterial(uiState: SettingsUiState, actions: SettingsScreenActions) {
+     val items = listOf(
+diff -ruN '--exclude=assets' '--exclude=build' a/manager/src/main/java/com/maplesu/core/ui/screen/settings/SettingsMiuix.kt b/manager/src/main/java/com/maplesu/core/ui/screen/settings/SettingsMiuix.kt
+--- a/manager/src/main/java/com/maplesu/core/ui/screen/settings/SettingsMiuix.kt	2026-12-02 00:28:04.562096539 +0800
++++ b/manager/src/main/java/com/maplesu/core/ui/screen/settings/SettingsMiuix.kt	2026-12-01 21:52:22.116993000 +0800
+@@ -46,6 +46,10 @@
+ import androidx.compose.material.icons.rounded.SystemUpdateAlt
+ import androidx.compose.material.icons.rounded.Terminal
+ import androidx.compose.material.icons.rounded.VisibilityOff
++import androidx.compose.runtime.LaunchedEffect
++import androidx.compose.ui.platform.LocalContext
++import android.widget.Toast
++import com.maplesu.core.ui.security.A0HideState
+ import androidx.compose.runtime.Composable
+ import androidx.compose.runtime.getValue
+ import androidx.compose.runtime.mutableStateOf
+@@ -257,7 +261,7 @@
+                 // Normal（KSU）专属：传统 SU 命令支持 + 六项内核设置（行级再受能力位约束）。
+                 val ksuRows = if (modePolicy.shows(SettingsSection.KSU_FEATURES)) {
+                     visibleKsuRows(uiState.capabilities)
+-                        .filterNot { it == KsuRowId.SELINUX_HIDE && uiState.jailbreakSelinuxHide.visible }
++                        .filterNot { it == KsuRowId.SELINUX_HIDE }
+                 } else {
+                     emptyList()
+                 }
+@@ -271,6 +275,12 @@
+                     }
+                 }
+ 
++                item(key = "a0-hide") {
++                    SettingsCardMiuix(Modifier.animateItem(fadeInSpec = tween(120), placementSpec = tween(160), fadeOutSpec = null)) {
++                        A0HideRowMiuix()
++                    }
++                }
++
+                 // 通用：检查模块更新 + 软重启 + WebView 调试（两模式都消费）。
+                 val showModuleUpdate = modePolicy.shows(SettingsSection.MODULE_UPDATE) && uiState.managerValid
+                 val showTuning = modePolicy.shows(SettingsSection.GENERAL_TUNING) && uiState.managerValid
+@@ -403,6 +413,26 @@
+     )
+ }
+ 
++@Composable
++private fun A0HideRowMiuix() {
++    val context = LocalContext.current
++    var enabled by rememberSaveable { mutableStateOf(A0HideState.isEnabled(context)) }
++    LaunchedEffect(Unit) { enabled = A0HideState.isEnabled(context) }
++    SwitchRowMiuix(
++        title = stringResource(R.string.settings_a0_hide),
++        summary = stringResource(R.string.settings_a0_hide_summary),
++        icon = Icons.Rounded.VisibilityOff,
++        checked = enabled,
++        onCheckedChange = { next ->
++            if (A0HideState.setEnabled(context, next)) {
++                enabled = next
++            } else {
++                Toast.makeText(context, R.string.ui_polish_setting_failed, Toast.LENGTH_SHORT).show()
++            }
++        },
++    )
++}
++
+ @Composable
+ private fun SuCompatRowMiuix(uiState: SettingsUiState, actions: SettingsScreenActions) {
+     val items = listOf(
+diff -ruN '--exclude=assets' '--exclude=build' a/manager/src/main/java/com/maplesu/core/ui/screen/superuser/SuperUserMaterial.kt b/manager/src/main/java/com/maplesu/core/ui/screen/superuser/SuperUserMaterial.kt
+--- a/manager/src/main/java/com/maplesu/core/ui/screen/superuser/SuperUserMaterial.kt	2026-12-02 00:28:04.456095571 +0800
++++ b/manager/src/main/java/com/maplesu/core/ui/screen/superuser/SuperUserMaterial.kt	2026-12-01 22:37:26.165459000 +0800
+@@ -132,20 +132,20 @@
+                             CheckableDropdownMenuItem(
+                                 text = { Text("显示系统应用") },
+                                 checked = uiState.showSystemApps,
+-                                shapes = MenuDefaults.itemShape(index = 0, count = 2),
+                                 onCheckedChange = {
+                                     actions.onToggleShowSystemApps()
+                                     showFilterMenu = false
+                                 },
++                                shapes = MenuDefaults.itemShape(index = 0, count = 2),
+                             )
+                             CheckableDropdownMenuItem(
+                                 text = { Text("仅显示主用户应用") },
+                                 checked = uiState.showOnlyPrimaryUserApps,
+-                                shapes = MenuDefaults.itemShape(index = 1, count = 2),
+                                 onCheckedChange = {
+                                     actions.onToggleShowOnlyPrimaryUserApps()
+                                     showFilterMenu = false
+                                 },
++                                shapes = MenuDefaults.itemShape(index = 1, count = 2),
+                             )
+                         }
+                     }
+diff -ruN '--exclude=assets' '--exclude=build' a/manager/src/main/java/com/maplesu/core/ui/screen/superuser/SuperUserMiuix.kt b/manager/src/main/java/com/maplesu/core/ui/screen/superuser/SuperUserMiuix.kt
+--- a/manager/src/main/java/com/maplesu/core/ui/screen/superuser/SuperUserMiuix.kt	2026-12-02 00:28:04.455095562 +0800
++++ b/manager/src/main/java/com/maplesu/core/ui/screen/superuser/SuperUserMiuix.kt	2026-12-01 18:34:45.414567000 +0800
+@@ -75,7 +75,6 @@
+ import com.maplesu.core.ui.component.miuix.SearchPager
+ import com.maplesu.core.ui.component.statustag.StatusTag
+ import com.maplesu.core.ui.theme.LocalEnableBlur
+-import com.maplesu.core.ui.theme.isInDarkTheme
+ import com.maplesu.core.ui.util.BlurredBar
+ import com.maplesu.core.ui.util.ownerNameForUid
+ import com.maplesu.core.ui.util.rememberBlurBackdrop
+@@ -553,12 +552,10 @@
+     onToggleExpand: () -> Unit,
+     onClickPrimary: () -> Unit,
+ ) {
+-    val isInDarkTheme = isInDarkTheme()
+     val bg = colorScheme.secondaryContainer.copy(alpha = 0.8f)
+     val rootBg = colorScheme.tertiaryContainer.copy(alpha = 0.6f)
+     val fg = colorScheme.onSecondaryContainer
+     val rootFg = colorScheme.onTertiaryContainer.copy(alpha = 0.8f)
+-    val unmountFg = if (isInDarkTheme) Color.Black.copy(alpha = 0.4f) else Color.White.copy(alpha = 0.8f)
+ 
+     val userId = group.uid / 100000
+     val tags = remember(group.anyAllowSu, group.anyCustom, userId) {
+diff -ruN '--exclude=assets' '--exclude=build' a/manager/src/main/java/com/maplesu/core/ui/security/A0HideState.kt b/manager/src/main/java/com/maplesu/core/ui/security/A0HideState.kt
+--- a/manager/src/main/java/com/maplesu/core/ui/security/A0HideState.kt	1970-01-01 07:30:00.000000000 +0730
++++ b/manager/src/main/java/com/maplesu/core/ui/security/A0HideState.kt	2026-12-01 21:51:57.929291000 +0800
+@@ -0,0 +1,53 @@
++package com.maplesu.core.ui.security
++
++import android.content.ComponentName
++import android.content.Context
++import android.content.pm.PackageManager
++
++/**
++ * A0 是**显式开关**，不是自动隐藏：
++ * - 默认 false，用户打开才禁用桌面 alias；
++ * - 关闭立即恢复 alias；
++ * - 不给 App 自己留“启动后自动恢复”的路径，MainActivity 只按开关状态应用。
++ *
++ * 恢复入口不是 alias：应用信息仍然存在（App 无法移除它），
++ * 必要时也可用 `adb shell am start -n com.bluefish.ultra/.ui.MainActivity`。
++ */
++object A0HideState {
++    private const val PREFS = "bluefish_a0_hide"
++    private const val KEY = "hide_launcher_enabled"
++    private const val ALIAS = "com.maplesu.core.ui.LauncherAlias"
++
++    fun isEnabled(context: Context): Boolean =
++        runCatching {
++            context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
++                .getBoolean(KEY, false)
++        }.getOrDefault(false)
++
++    /** 只改 alias；失败不改存储、不报成功。 */
++    fun setEnabled(context: Context, enabled: Boolean): Boolean {
++        val ok = apply(context, enabled)
++        if (ok) {
++            runCatching {
++                context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
++                    .edit().putBoolean(KEY, enabled).commit()
++            }
++        }
++        return ok
++    }
++
++    /** 启动、开机、升级后按持久化状态重新应用；不改变用户选择。 */
++    fun ensureApplied(context: Context): Boolean = apply(context, isEnabled(context))
++
++    private fun apply(context: Context, enabled: Boolean): Boolean = runCatching {
++        val pm = context.applicationContext.packageManager
++        val alias = ComponentName(context.packageName, ALIAS)
++        val state = if (enabled) {
++            PackageManager.COMPONENT_ENABLED_STATE_DISABLED
++        } else {
++            PackageManager.COMPONENT_ENABLED_STATE_ENABLED
++        }
++        pm.setComponentEnabledSetting(alias, state, PackageManager.DONT_KILL_APP)
++        true
++    }.getOrDefault(false)
++}
+diff -ruN '--exclude=assets' '--exclude=build' a/manager/src/main/java/com/maplesu/core/ui/security/StealthBootReceiver.kt b/manager/src/main/java/com/maplesu/core/ui/security/StealthBootReceiver.kt
+--- a/manager/src/main/java/com/maplesu/core/ui/security/StealthBootReceiver.kt	2026-11-26 09:06:42.000000000 +0800
++++ b/manager/src/main/java/com/maplesu/core/ui/security/StealthBootReceiver.kt	2026-12-01 21:52:06.245840000 +0800
+@@ -1,24 +1,25 @@
+-package com.maplesu.core.ui.security
+-
+-import android.content.BroadcastReceiver
+-import android.content.Context
+-import android.content.Intent
+-
+-/**
+- * 开机后：
+- *  1. 确保桌面图标在（顺便治好旧版本藏起来的图标）；
+- *  2. 如果用户开过「网页管理器」，把它重新起来（开关存在 prefs 里，重启后仍生效）。
+- */
+-class StealthBootReceiver : BroadcastReceiver() {
+-    override fun onReceive(context: Context, intent: Intent) {
+-        if (intent.action != Intent.ACTION_BOOT_COMPLETED &&
+-            intent.action != Intent.ACTION_LOCKED_BOOT_COMPLETED
+-        ) {
+-            return
+-        }
+-        Stealth.ensureLauncherVisible(context)
+-
+-        // 网页管理器不在这里管：它跑在 ksud 里，由 ksud 的 post-fs-data 钩子自启，
+-        // 跟 App 进程、开机广播都没关系（App 被划掉/一键清理也不影响）。
+-    }
+-}
++package com.maplesu.core.ui.security
++
++import android.content.BroadcastReceiver
++import android.content.Context
++import android.content.Intent
++
++/**
++ * 开机后：
++ *  1. 确保桌面图标在（顺便治好旧版本藏起来的图标）；
++ *  2. 如果用户开过「网页管理器」，把它重新起来（开关存在 prefs 里，重启后仍生效）。
++ */
++class StealthBootReceiver : BroadcastReceiver() {
++    override fun onReceive(context: Context, intent: Intent) {
++        if (intent.action != Intent.ACTION_BOOT_COMPLETED &&
++            intent.action != Intent.ACTION_LOCKED_BOOT_COMPLETED &&
++            intent.action != Intent.ACTION_MY_PACKAGE_REPLACED
++        ) {
++            return
++        }
++        Stealth.ensureLauncherVisible(context)
++
++        // 网页管理器不在这里管：它跑在 ksud 里，由 ksud 的 post-fs-data 钩子自启，
++        // 跟 App 进程、开机广播都没关系（App 被划掉/一键清理也不影响）。
++    }
++}
+diff -ruN '--exclude=assets' '--exclude=build' a/manager/src/main/java/com/maplesu/core/ui/security/Stealth.kt b/manager/src/main/java/com/maplesu/core/ui/security/Stealth.kt
+--- a/manager/src/main/java/com/maplesu/core/ui/security/Stealth.kt	2026-11-26 09:06:42.000000000 +0800
++++ b/manager/src/main/java/com/maplesu/core/ui/security/Stealth.kt	2026-12-01 21:51:58.036967000 +0800
+@@ -1,236 +1,244 @@
+-package com.maplesu.core.ui.security
+-
+-import android.app.Activity
+-import android.content.ComponentName
+-import android.content.Context
+-import android.content.pm.PackageManager
+-import androidx.compose.ui.platform.LocalContext
+-import com.maplesu.core.Natives
+-
+-/**
+- * 隐身模式 = **只伪装界面**,不动桌面图标。
+- *
+- * 开启后:内核在 GET_INFO 时不再上报 MANAGER 标志 -> [Natives.isManager] 变 false,
+- * 管理器整个界面自动变成"未安装 / 点击安装",超级用户、模块、设置里的 root 项
+- * 全部消失。内核真实权限不变,所以本 App 还能自己把这个开关关掉。
+- *
+- * 关掉之后界面立即恢复成正常的管理器。
+- *
+- * 关于"隐藏桌面图标"(v0.8~v0.13 的二级隐身):
+- * 已废弃。部分定制桌面在入口组件被禁用后不会刷新应用列表,会留下一个
+- * 点不动的死图标(点它只会跳到"应用详情"),体验很差,还有把用户锁在
+- * 外面的风险。现在改为启动/开机时**主动把桌面入口恢复成启用**,
+- * 顺便治好历史上被藏起来的图标。
+- */
+-object Stealth {
+-
+-    private const val LAUNCHER_ALIAS = "com.maplesu.core.ui.LauncherAlias"
+-
+-    /**
+-     * 内核 UAPI 里**隐身功能**是哪一版加进来的。
+-     *
+-     * 依据:`uapi/supercall.h` 的版本注释 `5: add stealth get/set`,
+-     * 同文件 `KERNEL_SU_UAPI_VERSION = 5`。
+-     * 用来把"内核太旧、根本没这个功能"和"内核有、但本 App 没被认主"分开
+-     * (审计 P0-2 要求拨号密令的三种文案说真话)。
+-     */
+-    private const val UAPI_WITH_STEALTH = 5
+-
+-    /**
+-     * 🟢 v2.7：磁盘上那份**持久化**隐身标志（内核写，掉电/卸载重装都不丢）。
+-     *
+-     * 必须与内核侧 `kernel/manager/stealth.c` 的 `KSU_STEALTH_PATH` **逐字符一致**；
+-     * 内核在 POST_FS_DATA 时就是按它加载的（`ksu_stealth_load`）。
+-     *
+-     * **P1 修复（模式感知）**：A（Lite）内核仍在 `/data/adb/sevenk/stealth`；
+-     * B（KSU 分支）内核用 `/data/adb/ksu/stealth`。**不要直接用本常量做 B 的读取**——
+-     * 统一走 [StealthPathPolicy.flagPaths]（见 `KsuCli.getPersistedStealthFlag`）。
+-     * 本常量保留为 **A 的默认值 / 外部源码兼容**（值不变）。
+-     */
+-    const val STEALTH_FLAG_PATH: String = "/data/adb/sevenk/stealth"
+-
+-    /** 当前模式下 flag 的主路径（B=ksu / A=sevenk；未判定按 A）。 */
+-    fun persistedFlagPath(): String =
+-        StealthPathPolicy.flagPrimaryPath(dev.maplesu.manager.workmode.ModeRuntime.active)
+-
+-    /** 当前模式下 flag 的兜底读取顺序（B 优先 ksu、A 保持 sevenk 优先）。 */
+-    fun persistedFlagPaths(): List<String> =
+-        StealthPathPolicy.flagPaths(dev.maplesu.manager.workmode.ModeRuntime.active)
+-
+-    /** 内核里的开关:1 = 开启,0 = 关闭,其它(-1) = 内核不支持 / 读取失败 / 没被认主 */
+-    fun kernelState(): Int = runCatching { Natives.stealthState() }.getOrDefault(-1)
+-
+-    /**
+-     * 隐身的**三态**(v2.1,审计 P0-2)。
+-     *
+-     * 以前只有 [isEnabled] 一个布尔(`kernelState() == 1`),把
+-     * 「明确读到 0(关着)」和「读失败 / 内核不支持」**压成了同一个 false**。
+-     * 后果很危险:一次 ioctl 读失败 → 界面以为"隐身没开" → 把
+-     * 「直接安装」「越狱」这些**只有 root 管理器才有的东西**露出来 → 隐身当场穿帮。
+-     */
+-    enum class State {
+-        /** 明确读到 1:隐身开着 */
+-        ON,
+-
+-        /** 明确读到 0:隐身关着 */
+-        OFF,
+-
+-        /** 读失败 / 内核没这个功能 / 本 App 没被认主 —— **不知道**,一律按"可能开着"办 */
+-        UNKNOWN,
+-    }
+-
+-    /**
+-     * 读三态。
+-     *
+-     * ⚠️ **安全方向**(用户 2026-09-21 审计 P0-2 定的准则):
+-     * 拿不准时**按"可能开着"处理** —— 宁可不露馅。
+-     * "以为没隐身 → 露出 root 特征"比"以为隐身了 → 用户多点一下"严重得多。
+-     */
+-    fun state(): State = when (kernelState()) {
+-        1 -> State.ON
+-        0 -> State.OFF
+-        else -> State.UNKNOWN
+-    }
+-
+-    /**
+-     * 界面上要不要**藏起 root 特征**(安装页的「直接安装」、越狱按钮、SELinux 卡…)。
+-     *
+-     * =「KSU 内核 stealth 不是明确读到 0」**或**「Lite 模式隐藏生效」。
+-     * 两者后端**完全独立**：KSU 走内核 ioctl，Lite 走 `/data/adb/maplesu/lite_hidden`
+-     * 的 App 级状态（见 [LiteHiddenRuntime]）；这里只统一回答"UI 要不要藏 root 特征"，
+-     * 不代表两者能力等价。
+-     */
+-    fun looksStealthy(): Boolean = state() != State.OFF || LiteHiddenRuntime.isMaskingLite()
+-
+-    /** ⚠️ 语义是"读不到就当没开",**不要**用它决定该不该藏 root 特征,用 [looksStealthy] */
+-    fun isEnabled(): Boolean = kernelState() == 1
+-
+-    /**
+-     * 内核到底**有没有**隐身功能(和"认不认主"无关)。
+-     *
+-     * 判据是 UAPI 版本:>= [UAPI_WITH_STEALTH] 就说明内核是带隐身那一代。
+-     * `stealth_get()` 失败时靠它区分两种失败原因(见 [StealthReceiver.prepareRestore]):
+-     *   · 内核 UAPI < 5 → 「内核太旧,不支持隐身模式」;
+-     *   · 内核 UAPI >= 5 → 「本 App 现在没被内核认主」。
+-     * 读不到 UAPI(原生库没加载等)按"没有"处理 —— 给出更保守的那句文案。
+-     */
+-    fun kernelHasStealthFeature(): Boolean =
+-        runCatching { Natives.kernelUAPIVersion >= UAPI_WITH_STEALTH }.getOrDefault(false)
+-
+-    /**
+-     * 内核到底**是不是 7kimisu 的**（不看功能新旧）—— 只看"内核认不认这个 App 当管理器"。
+-     *
+-     * 🟡4（v2.4）用途：拨号密令关隐身失败时，把两种失败原因分开说：
+-     *   · [kernelHasStealthFeature] 为 false **且**本函数为 false → 内核**不是 7kimisu 的**
+-     *     （官方 KernelSU / 别的 root 方案）。以前这里一律说成「内核太旧」，是**误导**；
+-     *   · [kernelHasStealthFeature] 为 false 但本函数为 true → 内核是我们的，只是**太旧**。
+-     *
+-     * 为什么在这条分支上 `isManager` 是可信的（不会被隐身压掉）：
+-     *   隐身功能本身就是 UAPI 5 才有的；能走到"没有隐身功能"这条分支，说明内核
+-     *   **报不出 UAPI 5**，也就不可能正开着隐身，于是内核不会去隐藏 MANAGER 标志。
+-     *
+-     * 拿不准（JNI 没加载 / ioctl 失败）一律按 false —— 宁可说"内核不是 7kimisu
+-     * （请重启或卸载另一个管理器）"，那也是安全且正确的下一步。
+-     */
+-    fun kernelLooksOurs(): Boolean = runCatching { Natives.isManager }.getOrDefault(false)
+-
+-    fun setEnabled(enabled: Boolean): Boolean =
+-        runCatching { Natives.stealthSet(enabled) }.getOrDefault(false)
+-            .also { success ->
+-                if (success && dev.maplesu.manager.workmode.ModeRuntime.active == dev.maplesu.manager.workmode.WorkMode.KSU) {
+-                    runCatching { HiddenStartupConfirm.rememberNormalState(com.maplesu.core.ksuApp, if (enabled) 1 else 0) }
+-                }
+-                HiddenFactsSignal.notifyChanged()
+-            }
+-
+-    /**
+-     * 设置页用:开/关隐身并**把成败说出来**(v2.1,审计 P0-2)。
+-     *
+-     * 以前调用点直接 `Stealth.setEnabled(true)` 就接着重建界面 ——
+-     * 开关失败(内核太旧 / 没被认主)时**一个字都不说**,用户以为开了,
+-     * 其实界面根本没隐身;更糟的是界面还照常显示成"开着"的样子。
+-     *
+-     * @return null = 成功;非 null = 给用户看的原因(调用方必须弹出来)
+-     */
+-    fun setEnabledReporting(enabled: Boolean): String? {
+-        if (setEnabled(enabled)) return null
+-        val action = if (enabled) "开启" else "关闭"
+-        // 🟡4（v2.4）：与拨号密令那边**同一套四态判据** ——
+-        // 「内核不是 7kimisu」和「内核是我们的但太旧」以前会被混成同一句"内核太旧"。
+-        return when {
+-            kernelHasStealthFeature() ->
+-                "${action}隐身失败:本 App 现在没被内核认主。请重启设备,或卸载另一个 MapleSU 管理器后再试"
+-            kernelLooksOurs() -> "内核太旧,不支持隐身模式"
+-            else -> "内核不是 MapleSU(当前 root 由别的方案提供):请重启设备,或卸载另一个 root 管理器后再试"
+-        }
+-    }
+-
+-    /**
+-     * 确保桌面图标在。每次启动、开机都调一次 ——
+-     * 既保证正常状态下图标一定存在,也顺手把旧版本藏起来的图标找回来。
+-     */
+-    fun ensureLauncherVisible(context: Context) {
+-        Thread {
+-            runCatching {
+-                val pm = context.packageManager
+-                val component = ComponentName(context.packageName, LAUNCHER_ALIAS)
+-                if (pm.getComponentEnabledSetting(component) !=
+-                    PackageManager.COMPONENT_ENABLED_STATE_ENABLED
+-                ) {
+-                    pm.setComponentEnabledSetting(
+-                        component,
+-                        PackageManager.COMPONENT_ENABLED_STATE_ENABLED,
+-                        PackageManager.DONT_KILL_APP
+-                    )
+-                }
+-            }
+-        }.start()
+-    }
+-}
+-
+-/*
+- * ⚠️ 2026-09-21(v0.13.157):这里原来有个 `StealthLook.isPlain()`("隐身期间素颜"),**已删除**。
+- *
+- * 用户给的判据(原话):
+- *   「我指的是背景图片、动画公告这些,这些都是一个**没有 root 的用户**点进来才有的界面」
+- * —— 隐身时要等于「一个没有 root 的用户打开这个 App」的**完整体验**:
+- *     · 没有 root 的人也看得到 → 壁纸 / 透明度 / 动画 / 字体 / 扁平化 / 主题配色、公告弹窗、
+- *       「关于 7kimisu / 支持开发 / 了解 KernelSU」三张卡、点「内核未就绪」弹出的原说明;
+- *     · 只有有 root 的人才看得到 → 安装页里的「直接安装(推荐)」「安装到未使用槽位」。
+- *
+- * 所以"素颜"是**做反了**:个性化和 root 无关,一个没 root 的用户照样有壁纸、有动画。
+- * 隐身时**只该改"显示什么内容",不该改"长什么样"**。
+- * v0.13.157 起,隐身与正常的外观**完全同一条代码路径**:全工程不再有任何
+- * 「隐身 → 不画壁纸 / 关透明 / 关特效 / 关扁平 / 换默认配色」的判断
+- * (原来 8 处 `StealthLook.isPlain()` 调用点已逐条撤掉)。
+- *
+- * 判定隐身与否仍然只看 [Stealth.isEnabled](内容侧用),它内部 runCatching,读不到 = false。
+- */
+-
+-/**
+- * 「重建界面」的推荐姿势:先清 ViewModelStore,再 recreate。
+- *
+- * 为什么要清 ViewModel:ViewModel 会跨 Activity.recreate() 存活(官方设计),
+- * 而 MainActivityViewModel / HomeViewModel 的状态都是构造时算一次的 ——
+- * 不清的话,界面会拿【旧 VM 的旧状态】重新渲染。
+- * 典型症状:关掉隐身/切换界面风格后,界面还是旧样子,要等某次 refresh 才对。
+- */
+-fun restartUiFresh(context: Context) {
+-    val activity = context.findActivity()
+-    (activity as? androidx.lifecycle.ViewModelStoreOwner)?.let {
+-        runCatching { it.viewModelStore.clear() }
+-    }
+-    activity?.recreate()
+-}
+-
+-/**
+- * 从任意 Context 里挖出真正的 Activity。
+- * Compose 的 LocalContext 有时是 ContextThemeWrapper 而不是 Activity,
+- * `context as? Activity` 会直接失败(recreate 静默不执行),所以必须解包。
+- */
+-tailrec fun Context.findActivity(): Activity? = when (this) {
+-    is Activity -> this
+-    is android.content.ContextWrapper -> baseContext.findActivity()
+-    else -> null
+-}
+-
++package com.maplesu.core.ui.security
++
++import android.app.Activity
++import android.content.ComponentName
++import android.content.Context
++import android.content.pm.PackageManager
++import androidx.compose.ui.platform.LocalContext
++import com.maplesu.core.Natives
++
++/**
++ * 隐身模式 = **只伪装界面**,不动桌面图标。
++ *
++ * 开启后:内核在 GET_INFO 时不再上报 MANAGER 标志 -> [Natives.isManager] 变 false,
++ * 管理器整个界面自动变成"未安装 / 点击安装",超级用户、模块、设置里的 root 项
++ * 全部消失。内核真实权限不变,所以本 App 还能自己把这个开关关掉。
++ *
++ * 关掉之后界面立即恢复成正常的管理器。
++ *
++ * 关于"隐藏桌面图标"(v0.8~v0.13 的二级隐身):
++ * 已废弃。部分定制桌面在入口组件被禁用后不会刷新应用列表,会留下一个
++ * 点不动的死图标(点它只会跳到"应用详情"),体验很差,还有把用户锁在
++ * 外面的风险。现在改为启动/开机时**主动把桌面入口恢复成启用**,
++ * 顺便治好历史上被藏起来的图标。
++ */
++object Stealth {
++
++    private const val LAUNCHER_ALIAS = "com.maplesu.core.ui.LauncherAlias"
++
++    /**
++     * 内核 UAPI 里**隐身功能**是哪一版加进来的。
++     *
++     * 依据:`uapi/supercall.h` 的版本注释 `5: add stealth get/set`,
++     * 同文件 `KERNEL_SU_UAPI_VERSION = 5`。
++     * 用来把"内核太旧、根本没这个功能"和"内核有、但本 App 没被认主"分开
++     * (审计 P0-2 要求拨号密令的三种文案说真话)。
++     */
++    private const val UAPI_WITH_STEALTH = 5
++
++    /**
++     * 🟢 v2.7：磁盘上那份**持久化**隐身标志（内核写，掉电/卸载重装都不丢）。
++     *
++     * 必须与内核侧 `kernel/manager/stealth.c` 的 `KSU_STEALTH_PATH` **逐字符一致**；
++     * 内核在 POST_FS_DATA 时就是按它加载的（`ksu_stealth_load`）。
++     *
++     * **P1 修复（模式感知）**：A（Lite）内核仍在 `/data/adb/sevenk/stealth`；
++     * B（KSU 分支）内核用 `/data/adb/ksu/stealth`。**不要直接用本常量做 B 的读取**——
++     * 统一走 [StealthPathPolicy.flagPaths]（见 `KsuCli.getPersistedStealthFlag`）。
++     * 本常量保留为 **A 的默认值 / 外部源码兼容**（值不变）。
++     */
++    const val STEALTH_FLAG_PATH: String = "/data/adb/sevenk/stealth"
++
++    /** 当前模式下 flag 的主路径（B=ksu / A=sevenk；未判定按 A）。 */
++    fun persistedFlagPath(): String =
++        StealthPathPolicy.flagPrimaryPath(dev.maplesu.manager.workmode.ModeRuntime.active)
++
++    /** 当前模式下 flag 的兜底读取顺序（B 优先 ksu、A 保持 sevenk 优先）。 */
++    fun persistedFlagPaths(): List<String> =
++        StealthPathPolicy.flagPaths(dev.maplesu.manager.workmode.ModeRuntime.active)
++
++    /** 内核里的开关:1 = 开启,0 = 关闭,其它(-1) = 内核不支持 / 读取失败 / 没被认主 */
++    fun kernelState(): Int = runCatching { Natives.stealthState() }.getOrDefault(-1)
++
++    /**
++     * 隐身的**三态**(v2.1,审计 P0-2)。
++     *
++     * 以前只有 [isEnabled] 一个布尔(`kernelState() == 1`),把
++     * 「明确读到 0(关着)」和「读失败 / 内核不支持」**压成了同一个 false**。
++     * 后果很危险:一次 ioctl 读失败 → 界面以为"隐身没开" → 把
++     * 「直接安装」「越狱」这些**只有 root 管理器才有的东西**露出来 → 隐身当场穿帮。
++     */
++    enum class State {
++        /** 明确读到 1:隐身开着 */
++        ON,
++
++        /** 明确读到 0:隐身关着 */
++        OFF,
++
++        /** 读失败 / 内核没这个功能 / 本 App 没被认主 —— **不知道**,一律按"可能开着"办 */
++        UNKNOWN,
++    }
++
++    /**
++     * 读三态。
++     *
++     * ⚠️ **安全方向**(用户 2026-09-21 审计 P0-2 定的准则):
++     * 拿不准时**按"可能开着"处理** —— 宁可不露馅。
++     * "以为没隐身 → 露出 root 特征"比"以为隐身了 → 用户多点一下"严重得多。
++     */
++    fun state(): State = when (kernelState()) {
++        1 -> State.ON
++        0 -> State.OFF
++        else -> State.UNKNOWN
++    }
++
++    /**
++     * 界面上要不要**藏起 root 特征**(安装页的「直接安装」、越狱按钮、SELinux 卡…)。
++     *
++     * =「KSU 内核 stealth 不是明确读到 0」**或**「Lite 模式隐藏生效」。
++     * 两者后端**完全独立**：KSU 走内核 ioctl，Lite 走 `/data/adb/maplesu/lite_hidden`
++     * 的 App 级状态（见 [LiteHiddenRuntime]）；这里只统一回答"UI 要不要藏 root 特征"，
++     * 不代表两者能力等价。
++     */
++    fun looksStealthy(): Boolean = state() != State.OFF || LiteHiddenRuntime.isMaskingLite()
++
++    /** ⚠️ 语义是"读不到就当没开",**不要**用它决定该不该藏 root 特征,用 [looksStealthy] */
++    fun isEnabled(): Boolean = kernelState() == 1
++
++    /**
++     * 内核到底**有没有**隐身功能(和"认不认主"无关)。
++     *
++     * 判据是 UAPI 版本:>= [UAPI_WITH_STEALTH] 就说明内核是带隐身那一代。
++     * `stealth_get()` 失败时靠它区分两种失败原因(见 [StealthReceiver.prepareRestore]):
++     *   · 内核 UAPI < 5 → 「内核太旧,不支持隐身模式」;
++     *   · 内核 UAPI >= 5 → 「本 App 现在没被内核认主」。
++     * 读不到 UAPI(原生库没加载等)按"没有"处理 —— 给出更保守的那句文案。
++     */
++    fun kernelHasStealthFeature(): Boolean =
++        runCatching { Natives.kernelUAPIVersion >= UAPI_WITH_STEALTH }.getOrDefault(false)
++
++    /**
++     * 内核到底**是不是 7kimisu 的**（不看功能新旧）—— 只看"内核认不认这个 App 当管理器"。
++     *
++     * 🟡4（v2.4）用途：拨号密令关隐身失败时，把两种失败原因分开说：
++     *   · [kernelHasStealthFeature] 为 false **且**本函数为 false → 内核**不是 7kimisu 的**
++     *     （官方 KernelSU / 别的 root 方案）。以前这里一律说成「内核太旧」，是**误导**；
++     *   · [kernelHasStealthFeature] 为 false 但本函数为 true → 内核是我们的，只是**太旧**。
++     *
++     * 为什么在这条分支上 `isManager` 是可信的（不会被隐身压掉）：
++     *   隐身功能本身就是 UAPI 5 才有的；能走到"没有隐身功能"这条分支，说明内核
++     *   **报不出 UAPI 5**，也就不可能正开着隐身，于是内核不会去隐藏 MANAGER 标志。
++     *
++     * 拿不准（JNI 没加载 / ioctl 失败）一律按 false —— 宁可说"内核不是 7kimisu
++     * （请重启或卸载另一个管理器）"，那也是安全且正确的下一步。
++     */
++    fun kernelLooksOurs(): Boolean = runCatching { Natives.isManager }.getOrDefault(false)
++
++    fun setEnabled(enabled: Boolean): Boolean =
++        runCatching { Natives.stealthSet(enabled) }.getOrDefault(false)
++            .also { success ->
++                if (success && dev.maplesu.manager.workmode.ModeRuntime.active == dev.maplesu.manager.workmode.WorkMode.KSU) {
++                    runCatching { HiddenStartupConfirm.rememberNormalState(com.maplesu.core.ksuApp, if (enabled) 1 else 0) }
++                }
++                HiddenFactsSignal.notifyChanged()
++            }
++
++    /**
++     * 设置页用:开/关隐身并**把成败说出来**(v2.1,审计 P0-2)。
++     *
++     * 以前调用点直接 `Stealth.setEnabled(true)` 就接着重建界面 ——
++     * 开关失败(内核太旧 / 没被认主)时**一个字都不说**,用户以为开了,
++     * 其实界面根本没隐身;更糟的是界面还照常显示成"开着"的样子。
++     *
++     * @return null = 成功;非 null = 给用户看的原因(调用方必须弹出来)
++     */
++    fun setEnabledReporting(enabled: Boolean): String? {
++        if (setEnabled(enabled)) return null
++        val action = if (enabled) "开启" else "关闭"
++        // 🟡4（v2.4）：与拨号密令那边**同一套四态判据** ——
++        // 「内核不是 7kimisu」和「内核是我们的但太旧」以前会被混成同一句"内核太旧"。
++        return when {
++            kernelHasStealthFeature() ->
++                "${action}隐身失败:本 App 现在没被内核认主。请重启设备,或卸载另一个 MapleSU 管理器后再试"
++            kernelLooksOurs() -> "内核太旧,不支持隐身模式"
++            else -> "内核不是 MapleSU(当前 root 由别的方案提供):请重启设备,或卸载另一个 root 管理器后再试"
++        }
++    }
++
++    /**
++     * 确保桌面图标在。每次启动、开机都调一次 ——
++     * 既保证正常状态下图标一定存在,也顺手把旧版本藏起来的图标找回来。
++     */
++    fun ensureLauncherVisible(context: Context) {
++        // 崩溃修复（2026-12-01）：这里以前无条件 `Thread { ... }.start()`。
++        // BOOT_COMPLETED 时进程可能已接近 native 线程上限，`pthread_create` 失败会把
++        // `OutOfMemoryError` 直接抛到 BroadcastReceiver.onReceive（1040KB stack: Try again）。
++        // 这段只做一次 PackageManager 查询/写入，本身就是 binder 调用；直接在调用线程执行，
++        // 并用 runCatching 兜住任何异常，绝不再因为「恢复桌面图标」这种非核心操作崩溃。
++        runCatching {
++            // A0 是显式开关：打开时不得在这里“顺手恢复”桌面图标。
++            if (A0HideState.isEnabled(context)) {
++                A0HideState.ensureApplied(context)
++                return
++            }
++            val pm = context.packageManager
++            val component = ComponentName(context.packageName, LAUNCHER_ALIAS)
++            if (pm.getComponentEnabledSetting(component) !=
++                PackageManager.COMPONENT_ENABLED_STATE_ENABLED
++            ) {
++                pm.setComponentEnabledSetting(
++                    component,
++                    PackageManager.COMPONENT_ENABLED_STATE_ENABLED,
++                    PackageManager.DONT_KILL_APP
++                )
++            }
++        }
++    }
++}
++
++/*
++ * ⚠️ 2026-09-21(v0.13.157):这里原来有个 `StealthLook.isPlain()`("隐身期间素颜"),**已删除**。
++ *
++ * 用户给的判据(原话):
++ *   「我指的是背景图片、动画公告这些,这些都是一个**没有 root 的用户**点进来才有的界面」
++ * —— 隐身时要等于「一个没有 root 的用户打开这个 App」的**完整体验**:
++ *     · 没有 root 的人也看得到 → 壁纸 / 透明度 / 动画 / 字体 / 扁平化 / 主题配色、公告弹窗、
++ *       「关于 7kimisu / 支持开发 / 了解 KernelSU」三张卡、点「内核未就绪」弹出的原说明;
++ *     · 只有有 root 的人才看得到 → 安装页里的「直接安装(推荐)」「安装到未使用槽位」。
++ *
++ * 所以"素颜"是**做反了**:个性化和 root 无关,一个没 root 的用户照样有壁纸、有动画。
++ * 隐身时**只该改"显示什么内容",不该改"长什么样"**。
++ * v0.13.157 起,隐身与正常的外观**完全同一条代码路径**:全工程不再有任何
++ * 「隐身 → 不画壁纸 / 关透明 / 关特效 / 关扁平 / 换默认配色」的判断
++ * (原来 8 处 `StealthLook.isPlain()` 调用点已逐条撤掉)。
++ *
++ * 判定隐身与否仍然只看 [Stealth.isEnabled](内容侧用),它内部 runCatching,读不到 = false。
++ */
++
++/**
++ * 「重建界面」的推荐姿势:先清 ViewModelStore,再 recreate。
++ *
++ * 为什么要清 ViewModel:ViewModel 会跨 Activity.recreate() 存活(官方设计),
++ * 而 MainActivityViewModel / HomeViewModel 的状态都是构造时算一次的 ——
++ * 不清的话,界面会拿【旧 VM 的旧状态】重新渲染。
++ * 典型症状:关掉隐身/切换界面风格后,界面还是旧样子,要等某次 refresh 才对。
++ */
++fun restartUiFresh(context: Context) {
++    val activity = context.findActivity()
++    (activity as? androidx.lifecycle.ViewModelStoreOwner)?.let {
++        runCatching { it.viewModelStore.clear() }
++    }
++    activity?.recreate()
++}
++
++/**
++ * 从任意 Context 里挖出真正的 Activity。
++ * Compose 的 LocalContext 有时是 ContextThemeWrapper 而不是 Activity,
++ * `context as? Activity` 会直接失败(recreate 静默不执行),所以必须解包。
++ */
++tailrec fun Context.findActivity(): Activity? = when (this) {
++    is Activity -> this
++    is android.content.ContextWrapper -> baseContext.findActivity()
++    else -> null
++}
++
+diff -ruN '--exclude=assets' '--exclude=build' a/manager/src/main/java/dev/maplesu/manager/hide/HideEngine.kt b/manager/src/main/java/dev/maplesu/manager/hide/HideEngine.kt
+--- a/manager/src/main/java/dev/maplesu/manager/hide/HideEngine.kt	2026-12-01 13:18:32.476319000 +0800
++++ b/manager/src/main/java/dev/maplesu/manager/hide/HideEngine.kt	2026-12-01 21:53:07.240987000 +0800
+@@ -1,6 +1,9 @@
+ package dev.maplesu.manager.hide
+ 
+ import java.io.File
++import java.nio.file.Files
++import java.nio.file.LinkOption
++import java.nio.file.Path
+ import java.util.UUID
+ 
+ /** 单模式下的能力层级；只由 BluefishSU 自身实际获得的 root 能力决定。 */
+@@ -131,9 +134,7 @@
+     )
+ 
+     fun isProtected(path: String): Boolean {
+-        val p = runCatching { java.nio.file.Paths.get(path.trim()).normalize().toString() }
+-            .getOrDefault(path.trim())
+-            .trimEnd('/')
++        val p = path.trim().trimEnd('/')
+         if (!p.startsWith("/")) return true
+         if (protectedPrefixes.any { p == it || p.startsWith("$it/") }) return true
+         // 其他 App 的私有目录一律不碰；只允许 BluefishSU 自己的目录。
+@@ -174,6 +175,7 @@
+                 if (out.size >= maxEntries) return@forEach
+                 val path = f.absolutePath
+                 if (f == root) return@forEach
++                if (runCatching { Files.isSymbolicLink(Path.of(path)) }.getOrDefault(true)) return@forEach
+                 val registered = ledger.contains(path)
+                 val protected = SensitiveGuard.isProtected(path)
+                 out += AuditItem(
+@@ -201,6 +203,7 @@
+     private val trashDir: File,
+     private val ledger: PathLedger,
+     private val retentionDays: Int = 3,
++    private val protectedPaths: () -> Set<String> = { emptySet() },
+ ) {
+     init {
+         trashDir.mkdirs()
+@@ -214,6 +217,10 @@
+                 DeletePlan(entry, false, "受保护路径")
+             canonical != null && SensitiveGuard.isProtected(canonical) ->
+                 DeletePlan(entry, false, "受保护路径（符号链接解析后）")
++            runCatching { Files.isSymbolicLink(Path.of(entry.path)) }.getOrDefault(true) ->
++                DeletePlan(entry, false, "符号链接不删")
++            canonical != null && canonical in protectedPaths() ->
++                DeletePlan(entry, false, "受保护文件（当前 APK/root 后端）")
+             !ledger.contains(entry.path) ->
+                 DeletePlan(entry, false, "未登记，只审计")
+             entry.minLevel.ordinal > level.ordinal ->
+@@ -231,8 +238,13 @@
+             if (!plan.allowed) continue
+             val src = File(plan.entry.path)
+             if (!src.exists()) continue
++            if (runCatching { Files.isSymbolicLink(Path.of(src.absolutePath)) }.getOrDefault(true)) continue
+             val canonical = runCatching { src.canonicalPath }.getOrNull() ?: continue
+-            if (SensitiveGuard.isProtected(canonical)) continue
++            if (SensitiveGuard.isProtected(canonical) || canonical in protectedPaths()) continue
++            val nlink = runCatching {
++                (Files.getAttribute(Path.of(src.absolutePath), "unix:nlink", LinkOption.NOFOLLOW_LINKS) as Number).toLong()
++            }.getOrDefault(1L)
++            if (nlink > 1L) continue
+             val target = File(trashDir, "${System.currentTimeMillis()}-${UUID.randomUUID()}-${src.name}")
+             val origin = originFile(target.name)
+             val ok = runCatching {
+diff -ruN '--exclude=assets' '--exclude=build' a/manager/src/main/java/dev/maplesu/manager/hide/HideRuntime.kt b/manager/src/main/java/dev/maplesu/manager/hide/HideRuntime.kt
+--- a/manager/src/main/java/dev/maplesu/manager/hide/HideRuntime.kt	2026-12-02 00:28:04.353094631 +0800
++++ b/manager/src/main/java/dev/maplesu/manager/hide/HideRuntime.kt	2026-12-01 21:53:15.865500000 +0800
+@@ -1,6 +1,7 @@
+ package dev.maplesu.manager.hide
+ 
+ import android.content.Context
++import dev.maplesu.manager.runtime.RootExec
+ import java.io.File
+ 
+ /** Android 侧装配：所有状态都在 app-private，不依赖 root 后端。 */
+@@ -11,7 +12,7 @@
+     val engine: HideEngine = HideEngine(
+         ledger = ledger,
+         audit = PathAudit(ledger),
+-        deleter = DeleteEngine(trashDir, ledger, retentionDays = 3),
++        deleter = DeleteEngine(trashDir, ledger, retentionDays = 3) { protectedPaths() },
+     )
+ 
+     fun purgeExpired(): Int = engine.purgeExpired()
+@@ -33,7 +34,12 @@
+      * 也不碰当前 root provider 的 su/ksud/daemon。
+      */
+     fun cleanOwn(level: HideLevel = HideLevel.A0): Int {
+-        val roots = listOf(context.cacheDir, File(context.filesDir, "logs"), File(context.filesDir, "tmp"))
++        val roots = buildList {
++            add(context.cacheDir)
++            add(File(context.filesDir, "logs"))
++            add(File(context.filesDir, "tmp"))
++            if (level.ordinal >= HideLevel.A1.ordinal) add(File(context.filesDir, "old_apk"))
++        }
+         val entries = ArrayList<PathEntry>()
+         for (item in engine.audit(roots)) {
+             if (!item.exists || item.protected) continue
+@@ -42,7 +48,7 @@
+                 path = item.path,
+                 owner = context.packageName,
+                 kind = item.suggestedKind,
+-                minLevel = HideLevel.A0,
++                minLevel = level,
+                 note = "self-sweep",
+             )
+             ledger.record(entry)
+@@ -52,6 +58,13 @@
+     }
+ 
+     /** 只登记自有 cache/files/外部私有目录下的文件；调用方必须传入真实存在路径。 */
++    /** 只有 root 能力确认后才跑 A1；没有 root 不碰外部痕迹，也不把 A1 文案当已执行。 */
++    fun cleanA1IfRoot(): Int {
++        val capability = runCatching { RootExec.capability(context) }.getOrNull() ?: return 0
++        if (!capability.available) return 0
++        return cleanOwn(HideLevel.A1)
++    }
++
+     fun recordOwn(path: File, kind: PathKind, level: HideLevel = HideLevel.A0): Boolean {
+         val canonical = runCatching { path.canonicalPath }.getOrNull() ?: return false
+         val roots = listOf(
+@@ -75,6 +88,14 @@
+         context.cacheDir,
+         File(context.filesDir, "logs"),
+         File(context.filesDir, "tmp"),
++        File(context.filesDir, "old_apk"),
+         context.getExternalFilesDir(null),
+     )
++
++    /** 当前 APK/root 后端不可删；按 canonical 精确比较，避免误杀同前缀目录。 */
++    fun protectedPaths(): Set<String> = buildSet {
++        val info = context.applicationInfo
++        listOfNotNull(info.sourceDir, info.publicSourceDir, *(info.splitSourceDirs ?: emptyArray()))
++            .forEach { path -> runCatching { File(path).canonicalPath }.getOrNull()?.let(::add) }
++    }
+ }
+Binary files a/manager/src/main/jniLibs/arm64-v8a/libadbroot.so and b/manager/src/main/jniLibs/arm64-v8a/libadbroot.so differ
+Binary files a/manager/src/main/jniLibs/arm64-v8a/libandroidx.graphics.path.so and b/manager/src/main/jniLibs/arm64-v8a/libandroidx.graphics.path.so differ
+Binary files a/manager/src/main/jniLibs/arm64-v8a/libdfroot.so and b/manager/src/main/jniLibs/arm64-v8a/libdfroot.so differ
+Binary files a/manager/src/main/jniLibs/arm64-v8a/libksud_ksu.so and b/manager/src/main/jniLibs/arm64-v8a/libksud_ksu.so differ
+Binary files a/manager/src/main/jniLibs/arm64-v8a/libmaplesu_bootstrap.so and b/manager/src/main/jniLibs/arm64-v8a/libmaplesu_bootstrap.so differ
+Binary files a/manager/src/main/jniLibs/arm64-v8a/libmaplesu_busybox.so and b/manager/src/main/jniLibs/arm64-v8a/libmaplesu_busybox.so differ
+Binary files a/manager/src/main/jniLibs/arm64-v8a/libmaplesu_dirtyfrag_bootstrap.so and b/manager/src/main/jniLibs/arm64-v8a/libmaplesu_dirtyfrag_bootstrap.so differ
+Binary files a/manager/src/main/jniLibs/arm64-v8a/libmaplesu_ghostlock_extract.so and b/manager/src/main/jniLibs/arm64-v8a/libmaplesu_ghostlock_extract.so differ
+Binary files a/manager/src/main/jniLibs/arm64-v8a/libmaplesu_ghostlock_provider.so and b/manager/src/main/jniLibs/arm64-v8a/libmaplesu_ghostlock_provider.so differ
+Binary files a/manager/src/main/jniLibs/arm64-v8a/libmaplesu_ksu.so and b/manager/src/main/jniLibs/arm64-v8a/libmaplesu_ksu.so differ
+Binary files a/manager/src/main/jniLibs/arm64-v8a/libmaplesu_parasite.so and b/manager/src/main/jniLibs/arm64-v8a/libmaplesu_parasite.so differ
+Binary files a/manager/src/main/jniLibs/arm64-v8a/libmaplesu_patch.so and b/manager/src/main/jniLibs/arm64-v8a/libmaplesu_patch.so differ
+Binary files a/manager/src/main/jniLibs/arm64-v8a/libmaplesu_policy_boot.so and b/manager/src/main/jniLibs/arm64-v8a/libmaplesu_policy_boot.so differ
+Binary files a/manager/src/main/jniLibs/arm64-v8a/libmaplesu_policy.so and b/manager/src/main/jniLibs/arm64-v8a/libmaplesu_policy.so differ
+Binary files a/manager/src/main/jniLibs/arm64-v8a/libmaplesu_root_consumer.so and b/manager/src/main/jniLibs/arm64-v8a/libmaplesu_root_consumer.so differ
+Binary files a/manager/src/main/jniLibs/arm64-v8a/libmaplesu_runtime.so and b/manager/src/main/jniLibs/arm64-v8a/libmaplesu_runtime.so differ
+Binary files a/manager/src/main/jniLibs/arm64-v8a/libmaplesu_su.so and b/manager/src/main/jniLibs/arm64-v8a/libmaplesu_su.so differ
+Binary files a/manager/src/main/jniLibs/arm64-v8a/libmaplesu_tools.so and b/manager/src/main/jniLibs/arm64-v8a/libmaplesu_tools.so differ
+Binary files a/manager/src/main/jniLibs/arm64-v8a/libmaplesu_ultra_bridge.so and b/manager/src/main/jniLibs/arm64-v8a/libmaplesu_ultra_bridge.so differ
+diff -ruN '--exclude=assets' '--exclude=build' a/manager/src/main/res/values/strings.xml b/manager/src/main/res/values/strings.xml
+--- a/manager/src/main/res/values/strings.xml	2026-12-02 00:28:03.890090404 +0800
++++ b/manager/src/main/res/values/strings.xml	2026-12-01 21:52:47.221160000 +0800
+@@ -247,6 +247,8 @@
+     <string name="settings_sucompat_summary">Let apps gain root through /system/bin/su (new processes only)</string>
+     <string name="settings_kernel_umount">Kernel umount</string>
+     <string name="settings_kernel_umount_summary">Unmount modules from kernel in App Profile</string>
++    <string name="settings_a0_hide">A0 hidden desktop entry</string>
++    <string name="settings_a0_hide_summary">Hide the launcher icon, name, and recent task; turn off to restore immediately. After hiding, open the app via app info or ADB to turn it off.</string>
+     <string name="settings_selinux_hide">Hide SELinux modification</string>
+     <string name="settings_selinux_hide_summary">Prevent applications from detecting SELinux modifications</string>
+     <string name="settings_selinux_hide_reboot_required">Reboot to take effect</string>
+diff -ruN '--exclude=assets' '--exclude=build' a/manager/src/main/res/values-zh-rCN/strings.xml b/manager/src/main/res/values-zh-rCN/strings.xml
+--- a/manager/src/main/res/values-zh-rCN/strings.xml	2026-12-02 00:28:03.899090486 +0800
++++ b/manager/src/main/res/values-zh-rCN/strings.xml	2026-12-01 21:52:47.239998000 +0800
+@@ -332,6 +332,8 @@
+     <string name="settings_adb_root_summary">以 root 身份运行 ADB</string>
+     <string name="settings_shell_su_adb_only">限制 Shell 仅可通过 ADB 获取 Root</string>
+     <string name="settings_shell_su_adb_only_summary">授权 Shell 后的额外检查：仅由 adbd 或BluefishSU Ultra Root 进程（如 ADB 模块）启动的 shell 进程可获取 Root，防止应用提权到 shell 后进一步获取 Root</string>
++    <string name="settings_a0_hide">A0 隐藏桌面入口</string>
++    <string name="settings_a0_hide_summary">打开后隐藏桌面图标、名称和最近任务；关闭立即恢复。隐藏后可从应用信息或 ADB 打开本应用关闭开关。</string>
+     <string name="settings_selinux_hide">隐藏 SELinux 修改</string>
+     <string name="settings_selinux_hide_summary">阻止应用检测 SELinux 修改</string>
+     <string name="settings_selinux_hide_reboot_required">重启后生效</string>
