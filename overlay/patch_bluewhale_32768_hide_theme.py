@@ -90,7 +90,7 @@ for rel, tag, block in [
         continue
     if block not in s:
         raise SystemExit(f"FATAL {tag}: anchor not found in {p}")
-    p.write_text(s.replace(block, "            // 单模式：首页不再渲染「切换工作模式」入口。\\n", 1), encoding="utf-8")
+    p.write_text(s.replace(block, "            // 单模式：首页不再渲染「切换工作模式」入口。\n", 1), encoding="utf-8")
     print(f"patch {tag}")
 
 # 2. 主题商店入口/路由/页面全部下架。
@@ -103,7 +103,7 @@ if "R.string.theme_store" in s:
 '''
     if old not in s:
         raise SystemExit("FATAL theme.store group: anchor not found")
-    s = s.replace(old, '            // 主题商店已下架：这里只保留本地主题/外观设置，不再提供任何在线主题入口。\\n', 1)
+    s = s.replace(old, '            // 主题商店已下架：这里只保留本地主题/外观设置，不再提供任何在线主题入口。\n', 1)
     write(p, s)
     print("patch theme.store.entry")
 else:
